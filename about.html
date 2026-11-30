@@ -7,10 +7,12 @@
 <meta name="description" content="Cardiff Catering Co. is a family-owned business providing exceptional catering in Cardiff and the surrounding areas for over 10 years.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
+<div class="topstrip"><div class="wrap">Croeso — welcome to Cardiff Catering Co.</div></div>
 
 <header class="site-header">
   <div class="wrap">
@@ -20,7 +22,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="menus.html">Menus</a></li>
         <li><a href="finger-buffet-menus.html">Finger Buffet</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="about.html" class="active">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -33,43 +35,43 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb">About</div>
+    <div class="crumb">About</div>
     <h1>A family business, ten years in the making</h1>
   </div>
 </section>
 
 <section>
-  <div class="wrap grid-2" style="align-items:center;">
+  <div class="wrap about-grid">
     <div>
-      <span class="eyebrow">About us</span>
+      <span class="kicker">About us</span>
       <h2>Cooking Cardiff proud since day one</h2>
       <p>Cardiff Catering Co. is a family-owned business dedicated to providing exceptional catering services in Cardiff and the surrounding areas. With over 10 years of experience in the industry, we are committed to creating delicious dishes using the freshest ingredients sourced locally.</p>
       <p>From intimate private dinners to full-scale corporate events, we bring the same care and attention to every plate we serve.</p>
       <a class="btn" href="contact.html">Book now</a>
     </div>
-    <div class="card" style="padding:36px;">
-      <h3>Why Cardiff Catering Co.?</h3>
-      <ul style="color:var(--ink-soft); padding-left: 20px;">
-        <li>Family-run with 10+ years of experience</li>
-        <li>Fresh, locally-sourced Welsh ingredients</li>
-        <li>Wood-fired pizza oven on site</li>
-        <li>Vegetarian, vegan, gluten-free &amp; allergy-aware menus</li>
-        <li>Event, corporate and private chef catering</li>
+    <div>
+      <h3 style="margin-bottom:6px;">Why Cardiff Catering Co.</h3>
+      <ul class="ledger-list">
+        <li><span>Experience</span><span>10+ years</span></li>
+        <li><span>Ingredients</span><span>Local &amp; Welsh</span></li>
+        <li><span>Oven</span><span>Wood-fired</span></li>
+        <li><span>Diets</span><span>All catered for</span></li>
+        <li><span>Service</span><span>Event · corporate · private</span></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap band" style="padding:56px 48px; text-align:center;">
-    <span class="eyebrow">Our promise</span>
+<section class="band" style="text-align:left;">
+  <div class="wrap">
+    <span class="kicker">Our promise</span>
     <h2>Fresh, local, and delicious</h2>
-    <p style="max-width:60ch; margin:0 auto;">We work closely with local suppliers like Farmers Pantry Butchers, Ashtons Fishmongers, and local veg suppliers to ensure fresh, seasonal variety in all our menus.</p>
+    <p style="max-width:60ch;">We work closely with local suppliers like Farmers Pantry Butchers, Ashtons Fishmongers, and local veg suppliers to ensure fresh, seasonal variety in all our menus.</p>
   </div>
 </section>
 
 <section>
-  <div class="wrap" style="text-align:center;">
+  <div class="wrap">
     <h2>Let's plan your next event</h2>
     <a class="btn" href="contact.html">Contact us</a>
   </div>
@@ -77,27 +79,25 @@
 
 <footer>
   <div class="wrap">
-    <div class="grid-3">
-      <div>
-        <img src="assets/logo.svg" alt="Cardiff Catering Co." style="height:36px; filter:brightness(2);">
-        <p style="margin-top:14px; color:#CFC8B4;">Family-owned catering, serving Cardiff and the surrounding areas for over 10 years.</p>
-      </div>
-      <div>
-        <h3 style="color:#fff; font-size:1rem;">Explore</h3>
-        <p><a href="menus.html">Menus</a></p>
-        <p><a href="finger-buffet-menus.html">Finger buffet menus</a></p>
-        <p><a href="about.html">About us</a></p>
-      </div>
-      <div>
-        <h3 style="color:#fff; font-size:1rem;">Get in touch</h3>
-        <p><a href="contact.html">Contact form</a></p>
-        <p>Cardiff, Wales, UK</p>
-      </div>
+    <div>
+      <img src="assets/logo.svg" alt="Cardiff Catering Co." style="height:40px; filter:brightness(2.4);">
+      <p style="margin-top:14px;">Family-owned catering, serving Cardiff and the surrounding areas for over 10 years.</p>
     </div>
-    <div class="foot-bottom">
-      <small>&copy; <span data-year></span> Cardiff Catering Co. All rights reserved.</small>
-      <small>Design concept — not affiliated with the original cardiffcateringcompany.co.uk</small>
+    <div>
+      <h3>Explore</h3>
+      <p><a href="menus.html">Menus</a></p>
+      <p><a href="finger-buffet-menus.html">Finger buffet menus</a></p>
+      <p><a href="about.html">About us</a></p>
     </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p><a href="contact.html">Contact form</a></p>
+      <p>Cardiff, Wales, UK</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <small>&copy; <span data-year></span> Cardiff Catering Co. All rights reserved.</small>
+    <small>Design concept — not affiliated with the original cardiffcateringcompany.co.uk</small>
   </div>
 </footer>
 

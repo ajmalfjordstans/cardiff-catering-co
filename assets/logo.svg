@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-label="Cardiff Catering Co.">
-  <defs>
-    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D4A657"/>
-      <stop offset="100%" stop-color="#B9863A"/>
-    </linearGradient>
-  </defs>
-  <g transform="translate(2,8)">
-    <path d="M24 2C11 2 2 12 2 24c0 10 7 18 16 21-1-6 0-12 4-17 3-4 8-7 13-8-2 7-1 14 3 20 7-3 10-11 10-18C48 10 38 2 24 2z" fill="url(#leafGrad)"/>
-    <path d="M24 44c6-6 8-13 7-20" stroke="#16342B" stroke-width="2" fill="none" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 60" width="360" height="60" role="img" aria-label="Cardiff Catering Co.">
+  <g transform="translate(0,6)">
+    <path d="M24 2 C15 2 9 9 9 18 c0 7 4 13 10 17 l0 10 c0 2 2 4 5 4 s5 -2 5 -4 l0 -10 c6 -4 10 -10 10 -17 C39 9 33 2 24 2 Z"
+          fill="none" stroke="#6E1F23" stroke-width="2.6"/>
+    <path d="M24 10 L24 32 M17 16 c3 2 11 2 14 0 M16 23 c4 2 12 2 16 0" stroke="#6E1F23" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
-  <text x="62" y="30" font-family="'Fraunces', 'Georgia', serif" font-size="26" font-weight="600" fill="#16342B">Cardiff Catering</text>
-  <text x="62" y="52" font-family="'Fraunces', 'Georgia', serif" font-size="26" font-weight="600" fill="#B9863A">Co.</text>
+  <text x="56" y="26" font-family="'Big Shoulders Display', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="0.5" fill="#241E1A" text-transform="uppercase">CARDIFF CATERING</text>
+  <text x="56" y="48" font-family="'Big Shoulders Display', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="0.5" fill="#6E1F23">CO.</text>
 </svg>
