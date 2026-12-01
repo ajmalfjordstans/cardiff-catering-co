@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { useCart, useCartBump } from '@/context/CartContext';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -16,6 +17,8 @@ const links = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { itemCount } = useCart();
+  const bump = useCartBump();
 
   return (
     <>
@@ -39,6 +42,13 @@ export default function Header() {
             </ul>
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <Link href="/cart" className={`cart-link${bump ? ' bump' : ''}`} aria-label={`Your order, ${itemCount} ${itemCount === 1 ? 'head' : 'heads'}`}>
+              <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" strokeWidth="1.6" width="22" height="22">
+                <path d="M6 11h22l-2 15H8L6 11z" />
+                <path d="M11 11V8a6 6 0 0112 0v3" />
+              </svg>
+              {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
+            </Link>
             <Link className="btn" href="/contact">
               Book now
             </Link>

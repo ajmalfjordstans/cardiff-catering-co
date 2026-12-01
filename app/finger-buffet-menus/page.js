@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
+import AddToOrder from '@/components/AddToOrder';
 
 export const metadata = {
   title: 'Finger Buffet Menus',
@@ -32,7 +33,7 @@ export default function FingerBuffetPage() {
             <div className="price-tag">
               <b>£8.50</b>
               <span>Per head</span>
-              <Link className="btn" href="/contact">Enquire</Link>
+              <AddToOrder boardId="board-1" name="Finger buffet menu one" pricePerHead={8.5} />
             </div>
           </Reveal>
 
@@ -45,7 +46,7 @@ export default function FingerBuffetPage() {
             <div className="price-tag">
               <b>£10.00</b>
               <span>Per head</span>
-              <Link className="btn" href="/contact">Enquire</Link>
+              <AddToOrder boardId="board-2" name="Finger buffet menu two" pricePerHead={10} />
             </div>
           </Reveal>
 
@@ -58,7 +59,7 @@ export default function FingerBuffetPage() {
             <div className="price-tag">
               <b>£12.50</b>
               <span>Per head</span>
-              <Link className="btn" href="/contact">Enquire</Link>
+              <AddToOrder boardId="board-3" name="Finger buffet menu three" pricePerHead={12.5} />
             </div>
           </Reveal>
 
