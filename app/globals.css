@@ -493,13 +493,13 @@ form.enquiry input:focus, form.enquiry textarea:focus { outline: 2px solid var(-
     .primary-close:hover { border-color: var(--oxblood); color: var(--oxblood); }
   }
 
-  .primary-grid {
-    display: grid; grid-template-columns: 1fr 1fr;
+  nav.primary .primary-grid {
+    display: grid; grid-template-columns: 1fr 1fr; align-content: start;
     list-style: none; margin: 0; padding: 20px 24px; gap: 0;
     flex: 1; overflow-y: auto;
   }
-  .primary-grid li { border: 1px solid var(--paper-line); margin: -1px 0 0 -1px; }
-  .primary-grid a {
+  nav.primary .primary-grid li { border: 1px solid var(--paper-line); margin: -1px 0 0 -1px; }
+  nav.primary .primary-grid a {
     display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     height: 92px; padding: 14px;
     font-family: var(--font-display-stack); font-weight: 700; font-size: 0.95rem;
@@ -508,14 +508,14 @@ form.enquiry input:focus, form.enquiry textarea:focus { outline: 2px solid var(-
     transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
   }
   .primary-grid-arrow { font-family: var(--font-serif-stack); font-style: italic; opacity: 0.6; }
-  .primary-grid a.active, .primary-grid a:active { background: var(--oxblood); color: var(--cream-white); }
-  .primary-grid a.active .primary-grid-arrow { opacity: 1; }
+  nav.primary .primary-grid a.active, nav.primary .primary-grid a:active { background: var(--oxblood); color: var(--cream-white); }
+  nav.primary .primary-grid a.active .primary-grid-arrow { opacity: 1; }
   @media (hover: hover) and (pointer: fine) {
-    .primary-grid a:hover { background: var(--oxblood); color: var(--cream-white); }
+    nav.primary .primary-grid a:hover { background: var(--oxblood); color: var(--cream-white); }
   }
 
   .primary-foot { display: block; border-top: 1px solid var(--paper-line); padding: 18px 24px 24px; }
-  .primary-cart-row {
+  nav.primary .primary-foot .primary-cart-row {
     display: flex; align-items: center; justify-content: space-between;
     padding: 12px 2px; margin-bottom: 14px;
     font-family: var(--font-display-stack); font-weight: 700; font-size: 0.9rem;
