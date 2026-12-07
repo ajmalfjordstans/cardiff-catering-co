@@ -4,55 +4,146 @@ import Reveal from '@/components/Reveal';
 import ScrollCookHero from '@/components/ScrollCookHero';
 import AddToOrder from '@/components/AddToOrder';
 import GalleryLightbox from '@/components/GalleryLightbox';
-import ServiceSelect from '@/components/ServiceSelect';
+import EnquiryForm from '@/components/EnquiryForm';
+import { SITE_URL, ASSET_URL } from '@/lib/site';
 
 // Only photos not used anywhere above the gallery. `area` places each tile in the collage.
-// Dish photos after the hero: clustered collage round a big centre tile (lamb). `area` places each tile.
-const FOOD_PHOTOS = [
+// Structured data for Google: the business, its services/prices, and the FAQ section below.
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['LocalBusiness', 'FoodEstablishment'],
+      '@id': `${SITE_URL}/#business`,
+      name: 'Cardiff Catering Company',
+      alternateName: 'Cardiff Catering Co.',
+      description:
+        'Family-owned catering in Cardiff and the surrounding areas: event and wedding catering, corporate catering, private chef hire and finger buffets.',
+      url: SITE_URL,
+      logo: `${ASSET_URL}/logo-crest.svg`,
+      image: `${ASSET_URL}/opengraph-image.jpg`,
+      telephone: '+447340345288',
+      email: 'info@cardiffcatering.co.uk',
+      priceRange: '£8.50–£12.50 per head',
+      address: { '@type': 'PostalAddress', addressLocality: 'Cardiff', addressRegion: 'Wales', addressCountry: 'GB' },
+      areaServed: { '@type': 'City', name: 'Cardiff' },
+      sameAs: ['https://www.instagram.com/chef_jackjones/'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Catering services',
+        itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Event catering' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Corporate catering' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Private chef hire' } },
+          { '@type': 'Offer', name: 'Finger buffet menu one', price: '8.50', priceCurrency: 'GBP', unitText: 'per head' },
+          { '@type': 'Offer', name: 'Finger buffet menu two', price: '10.00', priceCurrency: 'GBP', unitText: 'per head' },
+          { '@type': 'Offer', name: 'Finger buffet menu three', price: '12.50', priceCurrency: 'GBP', unitText: 'per head' },
+        ],
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Do you offer vegetarian/vegan options?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Yes, we offer a variety of vegetarian and vegan options to accommodate all dietary preferences.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can you cater to dietary restrictions?',
+          acceptedAnswer: { '@type': 'Answer', text: "Absolutely — let us know about any allergies or dietary requirements when booking and we'll tailor your menu accordingly." },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is your booking process?',
+          acceptedAnswer: { '@type': 'Answer', text: "Get in touch via the enquiry form with your event details, and we'll come back to you with a tailored quote." },
+        },
+      ],
+    },
+  ],
+};
+
+// Gallery: clustered collage round a big centre tile (lamb). `area` places each tile; tap opens it full size.
+const GALLERY_PHOTOS = [
   { src: '/gallery/lamb-tenderstem.jpg', area: 'f-a', alt: 'Roast lamb with tenderstem broccoli and jus', caption: 'Roast lamb, tenderstem & jus' },
   { src: '/gallery/pasta-pansy.jpg', area: 'f-c', alt: 'Tagliatelle with herbs and an edible pansy', caption: 'Herb tagliatelle' },
   { src: '/gallery/meringue-strawberry.jpg', area: 'f-b', alt: 'Meringue with strawberry, cream and chocolate sticks', caption: 'Strawberry meringue' },
   { src: '/gallery/eggs-hollandaise.jpg', area: 'f-d', alt: 'Poached eggs with hollandaise and edible flowers', caption: 'Eggs with hollandaise' },
   { src: '/gallery/seared-steak-grill.jpg', area: 'f-e', alt: 'Seared steak slices fresh off the grill', caption: 'Seared steak off the grill' },
   { src: '/gallery/ragu-parmesan.jpg', area: 'f-f', alt: 'Pasta ragu topped with parmesan and micro herbs', caption: 'Ragù with parmesan' },
-];
-
-const GALLERY_PHOTOS = [
-  { src: '/photos/home-4.png', alt: 'Roast beef plated with carrots and tenderstem broccoli', area: 'g-a' },
-  { src: '/gallery/mushrooms-on-toast.jpg', alt: 'Roasted mushrooms on toast with a pansy', area: 'g-b' },
-  { src: '/gallery/waffle-stack-bacon.jpg', alt: 'Waffle stack with bacon and honey', area: 'g-c' },
-  { src: '/photos/home-3.png', alt: 'Hot buffet trays of rice and tomato sauce', area: 'g-d' },
-  { src: '/photos/buffet-1.jpg', alt: 'Sandwich platters with crisps', area: 'g-e' },
-  { src: '/photos/buffet-2.jpg', alt: 'Finger buffet spread with spring rolls and sandwiches', area: 'g-f' },
+  { src: '/gallery/mushrooms-on-toast.jpg', area: 'f-g', alt: 'Roasted mushrooms on toast with a pansy', caption: 'Mushrooms on toast' },
+  { src: '/gallery/waffle-stack-bacon.jpg', area: 'f-h', alt: 'Waffle stack with bacon and honey', caption: 'Waffles with bacon' },
+  { src: '/photos/home-4.png', area: 'f-i', alt: 'Roast beef plated with carrots and tenderstem broccoli', caption: 'Roast beef & tenderstem' },
+  { src: '/photos/home-3.png', area: 'f-j', alt: 'Hot buffet trays of rice and tomato sauce', caption: 'Hot buffet' },
+  { src: '/photos/buffet-1.jpg', area: 'f-k', alt: 'Sandwich platters with crisps', caption: 'Sandwich platters' },
+  { src: '/photos/buffet-2.jpg', area: 'f-l', alt: 'Finger buffet spread with spring rolls and sandwiches', caption: 'Finger buffet spread' },
+  { src: '/photos/buffet-3.jpg', area: 'f-m', alt: 'Afternoon tea stand with cakes and pastries', caption: 'Afternoon tea' },
 ];
 
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div id="top" />
       <ScrollCookHero />
 
-      <section id="food">
+      <section id="about" className="band">
+        <div className="wrap about-grid">
+          <Reveal>
+            <span className="kicker">About us</span>
+            <h2>Cooking Cardiff proud since day one</h2>
+            <p>Cardiff Catering Co. is a family-owned business dedicated to providing exceptional catering services in Cardiff and the surrounding areas. With over 10 years of experience in the industry, we are committed to creating delicious dishes using the freshest ingredients sourced locally.</p>
+            <p>From intimate private dinners to full-scale corporate events, we bring the same care and attention to every plate we serve.</p>
+            <Link className="btn on-dark" href="/#contact">Talk to us</Link>
+          </Reveal>
+          <Reveal as="div" className="about-photos stagger">
+            <div className="photo p1">
+              <Image src="/gallery/chef-live-fire-grill.jpg" alt="Chef cooking over a live-fire grill" fill sizes="(max-width: 860px) 50vw, 22vw" />
+            </div>
+            <div className="photo p2">
+              <Image src="/photos/about-1.jpg" alt="Chef pouring sauce over plated roasted potatoes" fill sizes="(max-width: 860px) 50vw, 22vw" />
+            </div>
+            <div className="photo p3">
+              <Image src="/gallery/roast-pork-gravy.jpg" alt="Gravy poured over roast pork, sprouts and potatoes" fill sizes="(max-width: 860px) 50vw, 22vw" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="gallery">
         <div className="wrap">
           <Reveal as="div" className="section-head">
             <span className="kicker">Our food</span>
             <h2>An experience worth savouring</h2>
             <p>Beautifully prepared food, thoughtfully presented and made to bring people together.</p>
           </Reveal>
-          <Reveal as="div" className="food-plates stagger">
-            {FOOD_PHOTOS.map((f) => (
-              <figure key={f.src} className={`photo ${f.area}`}>
-                <Image src={f.src} alt={f.alt} fill sizes="(max-width: 700px) 60vw, 35vw" />
-                <figcaption>{f.caption}</figcaption>
-              </figure>
-            ))}
-          </Reveal>
+          <GalleryLightbox photos={GALLERY_PHOTOS} />
+          <div className="insta-cta">
+            <p>View more of our gallery on Instagram.</p>
+            <a className="btn on-dark" href="https://www.instagram.com/chef_jackjones/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+              </svg>
+              Follow on Instagram
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="band-quote">
-        <Image src="/photos/home-band.png" alt="" fill sizes="100vw" style={{ objectPosition: 'center 55%' }} />
-        <Reveal as="h2">Served with pride. Remembered long after.</Reveal>
+      <section>
+        <div className="wrap">
+          <h3 style={{ marginBottom: 6 }}>Why Cardiff Catering Co.</h3>
+          <Reveal as="ul" className="ledger-list">
+            <li><span>Experience</span><span>10+ years</span></li>
+            <li><span>Ingredients</span><span>Local &amp; Welsh</span></li>
+            <li><span>Oven</span><span>Wood-fired</span></li>
+            <li><span>Diets</span><span>All catered for</span></li>
+            <li><span>Service</span><span>Event · corporate · private</span></li>
+          </Reveal>
+        </div>
       </section>
 
       <section id="services">
@@ -80,45 +171,6 @@ export default function HomePage() {
               <span className="enquire-btn">Enquire</span>
               <Image className="svc-photo" src="/photos/home-3.png" alt="" width={150} height={105} />
             </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="about" className="band">
-        <div className="wrap about-grid">
-          <Reveal>
-            <span className="kicker">About us</span>
-            <h2>Cooking Cardiff proud since day one</h2>
-            <p>Cardiff Catering Co. is a family-owned business dedicated to providing exceptional catering services in Cardiff and the surrounding areas. With over 10 years of experience in the industry, we are committed to creating delicious dishes using the freshest ingredients sourced locally.</p>
-            <p>From intimate private dinners to full-scale corporate events, we bring the same care and attention to every plate we serve.</p>
-            <Link className="btn on-dark" href="/#contact">Talk to us</Link>
-          </Reveal>
-          <Reveal as="div" className="about-photos stagger">
-            <div className="photo p1">
-              <Image src="/photos/about-1.jpg" alt="Chef plating roasted potatoes and sausages" fill sizes="(max-width: 860px) 60vw, 28vw" />
-            </div>
-            <div className="photo p2">
-              <Image src="/gallery/chef-live-fire-grill.jpg" alt="Chef cooking over a live-fire grill" fill sizes="(max-width: 860px) 45vw, 20vw" />
-            </div>
-            <div className="photo p3">
-              <Image src="/photos/buffet-3.jpg" alt="Afternoon tea stand with cakes and pastries" fill sizes="(max-width: 860px) 60vw, 28vw" />
-            </div>
-            <div className="photo p4">
-              <Image src="/gallery/roast-pork-gravy.jpg" alt="Gravy poured over roast pork, sprouts and potatoes" fill sizes="(max-width: 860px) 45vw, 20vw" />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section>
-        <div className="wrap">
-          <h3 style={{ marginBottom: 6 }}>Why Cardiff Catering Co.</h3>
-          <Reveal as="ul" className="ledger-list">
-            <li><span>Experience</span><span>10+ years</span></li>
-            <li><span>Ingredients</span><span>Local &amp; Welsh</span></li>
-            <li><span>Oven</span><span>Wood-fired</span></li>
-            <li><span>Diets</span><span>All catered for</span></li>
-            <li><span>Service</span><span>Event · corporate · private</span></li>
           </Reveal>
         </div>
       </section>
@@ -176,38 +228,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="gallery" className="band">
-        <div className="wrap">
-          <Reveal as="div" className="section-head">
-            <span className="kicker">Gallery</span>
-            <h2>The kitchen&apos;s work</h2>
-          </Reveal>
-          <GalleryLightbox photos={GALLERY_PHOTOS} />
-          <div className="insta-cta">
-            <p>View more of our gallery on Instagram.</p>
-            <a className="btn on-dark" href="https://www.instagram.com/chef_jackjones/" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-              </svg>
-              Follow on Instagram
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="kind">
-        <div className="wrap">
-          <Reveal as="div" className="section-head">
-            <span className="kicker">Kind words</span>
-            <h2>What clients say</h2>
-          </Reveal>
-          <Reveal className="testimonial">
-            <p className="quote">&ldquo;Fantastic food, will definitely be ordering again.&rdquo;</p>
-            <p className="by">Almanita Weston</p>
-          </Reveal>
-        </div>
+      <section className="band-quote">
+        <Image src="/photos/home-band.png" alt="" fill sizes="100vw" style={{ objectPosition: 'center 55%' }} />
+        <Reveal as="h2">Served with pride. Remembered long after.</Reveal>
       </section>
 
       <section>
@@ -241,25 +264,7 @@ export default function HomePage() {
             <p>Have a question or ready to book our services? Fill out the form below and we&apos;ll get back to you as soon as possible.</p>
           </Reveal>
           <div className="contact-grid">
-            <Reveal as="form" className="enquiry" action="#" method="post">
-              <div>
-                <label htmlFor="name">Name *</label>
-                <input id="name" name="name" type="text" required />
-              </div>
-              <div>
-                <label htmlFor="email">Email address *</label>
-                <input id="email" name="email" type="email" required />
-              </div>
-              <ServiceSelect />
-              <div>
-                <label htmlFor="message">Message *</label>
-                <textarea id="message" name="message" rows={6} required />
-              </div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 500, textTransform: 'none', letterSpacing: 0 }}>
-                <input type="checkbox" name="copy" style={{ width: 'auto' }} /> Send me a copy
-              </label>
-              <button className="btn" type="submit">Submit</button>
-            </Reveal>
+            <EnquiryForm />
             <Reveal>
               <div className="contact-card">
                 <h3>Cardiff Catering Co.</h3>
@@ -271,7 +276,7 @@ export default function HomePage() {
               </div>
               <div className="contact-card">
                 <h3>Prefer to plan ahead?</h3>
-                <p>Browse our <Link href="/#menu" className="link-arrow">finger buffet menus</Link> or see the <Link href="/#food" className="link-arrow">food gallery</Link> before you get in touch.</p>
+                <p>Browse our <Link href="/#menu" className="link-arrow">finger buffet menus</Link> or see the <Link href="/#gallery" className="link-arrow">food gallery</Link> before you get in touch.</p>
               </div>
             </Reveal>
           </div>

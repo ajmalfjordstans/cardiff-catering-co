@@ -26,7 +26,6 @@ export default function Footer() {
       </div>
       <div className="wrap foot-bottom">
         <small>&copy; {new Date().getFullYear()} Cardiff Catering Co. All rights reserved.</small>
-        <small>Design concept — not affiliated with the original cardiffcateringcompany.co.uk</small>
       </div>
     </footer>
   );

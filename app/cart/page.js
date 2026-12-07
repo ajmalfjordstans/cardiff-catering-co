@@ -4,6 +4,7 @@ import CartClient from '@/components/CartClient';
 export const metadata = {
   title: 'Your Order',
   description: 'Review the finger buffet boards you have added and the estimated cost.',
+  robots: { index: false, follow: true },
 };
 
 export default function CartPage() {

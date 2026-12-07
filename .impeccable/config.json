@@ -1,0 +1,19 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "app/api/enquiry/route.js",
+          "app/api/order/route.js",
+          "lib/mail.js"
+        ],
+        "createdAt": "2026-12-07T12:00:32.703Z",
+        "reason": "Claude: HTML email body; email clients don't load web fonts, so Arial/Georgia are the email-safe stacks"
+      }
+    ]
+  }
+}

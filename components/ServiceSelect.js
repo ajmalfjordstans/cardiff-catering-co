@@ -2,14 +2,8 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { SERVICES } from '@/lib/services';
 
-export const SERVICES = [
-  { value: 'event-catering', label: 'Event catering' },
-  { value: 'corporate-catering', label: 'Corporate catering' },
-  { value: 'private-chef-hire', label: 'Private chef hire' },
-  { value: 'finger-buffet', label: 'Finger buffet' },
-  { value: 'other', label: 'Something else' },
-];
 
 function Field({ preset }) {
   const [value, setValue] = useState(preset);

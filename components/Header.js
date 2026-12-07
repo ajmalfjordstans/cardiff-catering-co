@@ -7,9 +7,7 @@ import { useCart, useCartBump } from '@/context/CartContext';
 
 const links = [
   { href: '/#services', label: 'Services', desktopOnly: true },
-  { href: '/#menu', label: 'Menu' },
   { href: '/#gallery', label: 'Gallery' },
-  { href: '/#menu', label: 'Order now' },
   { href: '/#contact', label: 'Contact' },
 ];
 
@@ -121,8 +119,8 @@ export default function Header() {
                 <a href="tel:+447340345288">Call 07340 345288</a>
                 <a href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a>
               </div>
-              <Link className="btn on-dark" href="/#contact" onClick={close}>
-                Book now
+              <Link className="btn on-dark" href="/#menu" onClick={close}>
+                Menu
               </Link>
             </div>
           </nav>
@@ -134,8 +132,8 @@ export default function Header() {
               </svg>
               {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
             </Link>
-            <Link className="btn" href="/#contact">
-              Book now
+            <Link className="btn" href="/#menu">
+              Menu
             </Link>
             <button
               className="nav-toggle"

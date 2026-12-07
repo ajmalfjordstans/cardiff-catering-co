@@ -123,7 +123,7 @@ export default function ScrollCookHero() {
         <video
           ref={bgVideoRef}
           className="cook-video-bg"
-          src="/videos/hero-cook.mp4"
+          src="/videos/hero-cook-bg.mp4"
           muted
           playsInline
           preload="none"
@@ -159,7 +159,8 @@ export default function ScrollCookHero() {
             <video
               ref={videoRef}
               className="cook-video"
-              src="/videos/hero-cook.mp4"
+              src="/videos/hero-cook-hq.mp4"
+              poster="/videos/hero-cook-poster.jpg"
               muted
               playsInline
               preload="auto"
