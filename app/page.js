@@ -94,11 +94,17 @@ const CATERING_STYLES = ['BBQ', 'Wood-fired pizza oven', 'Finger buffets', 'Hot 
 
 // Signature dishes: names and descriptions exactly as in the client's reference design.
 const SIGNATURE_DISHES = [
-  { src: '/gallery/roast-pork-gravy.jpg', name: 'Roast Pork & Gravy', text: 'Tender sliced pork, glossy gravy, roasted sprouts and crisp potatoes.' },
   { src: '/gallery/green-risotto.jpg', name: 'Garden Green Risotto', text: 'Creamy green risotto, tenderstem broccoli and edible flowers.' },
   { src: '/gallery/prawn-avocado-toast.jpg', name: 'Spiced Prawn Toast', text: 'Seared prawns on avocado and toasted bread, finished with a smoky pink sauce.' },
   { src: '/gallery/waffle-stack-bacon.jpg', name: 'Waffle, Bacon & Honey', text: 'Crisp waffle and bacon with a golden drizzle and fresh pea shoots.' },
   { src: '/gallery/pavlova-berries.jpg', name: 'Berry Pavlova', text: 'Soft meringue, cream, fresh berries and a berry coulis.' },
+];
+
+// "Our specialities" from the old site's Menus page: its wording and photos.
+const SPECIALITIES = [
+  { src: '/specialities/finger-buffet.jpg', alt: 'Canapés of cheese, cherry tomatoes and gherkins on cocktail sticks', name: 'Finger buffet', text: 'A selection of tasty finger foods perfect for informal gatherings and events.' },
+  { src: '/specialities/hot-buffet.jpg', alt: 'Steaming pans of hot food on a buffet', name: 'Hot buffet', text: 'Hearty and satisfying hot dishes, ideal for larger events and celebrations.' },
+  { src: '/specialities/corporate-breakfast.jpg', alt: 'Breakfast table with biscuits and fruit skewers', name: 'Corporate breakfast', text: 'Start the day right with our delicious and energising corporate breakfast options.' },
 ];
 
 export default function HomePage() {
@@ -187,7 +193,25 @@ export default function HomePage() {
             {SIGNATURE_DISHES.map((d) => (
               <figure className="sig-dish" key={d.name}>
                 <div className="sig-photo">
-                  <Image src={d.src} alt={d.name} fill quality={90} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 34vw, 20vw" />
+                  <Image src={d.src} alt={d.name} fill quality={90} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 34vw, 25vw" />
+                </div>
+                <figcaption>
+                  <h3>{d.name}</h3>
+                  <p>{d.text}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </Reveal>
+
+          <Reveal as="div" className="section-head sig-sub">
+            <h3>Our specialities</h3>
+            <p>At Cardiff Catering Company, we specialise in a range of catering options, each designed to bring exceptional flavour and quality to your event. Our signature menu items, featuring the woodford pizza oven and expertly prepared bbq dishes, showcase our dedication to culinary excellence.</p>
+          </Reveal>
+          <Reveal as="div" className="sig-grid sig-grid-3 stagger">
+            {SPECIALITIES.map((d) => (
+              <figure className="sig-dish" key={d.name}>
+                <div className="sig-photo">
+                  <Image src={d.src} alt={d.alt} fill quality={90} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 34vw, 33vw" />
                 </div>
                 <figcaption>
                   <h3>{d.name}</h3>
