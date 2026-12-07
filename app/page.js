@@ -86,8 +86,8 @@ const GALLERY_PHOTOS = [
 // Services rows: each opens its own page; Enquire jumps to the form with the service preselected.
 const SERVICES_ROWS = [
   { slug: 'event-catering', label: 'Event catering', photo: '/photos/home-4.png', text: 'Bespoke event catering for unforgettable experiences. Fresh, local ingredients. Book now!' },
-  { slug: 'corporate-catering', label: 'Corporate catering', photo: '/photos/about-1.jpg', text: 'Tailored catering for your business needs. Professional service. Enquire today!' },
-  { slug: 'private-chef-hire', label: 'Private chef hire', photo: '/photos/home-3.png', text: 'Personalized dining experiences in your own home. Exceptional chefs. Contact us now!' },
+  { slug: 'corporate-catering', label: 'Corporate catering', photo: '/photos/home-3.png', text: 'Tailored catering for your business needs. Professional service. Enquire today!' },
+  { slug: 'private-chef-hire', label: 'Private chef hire', photo: '/photos/about-1.jpg', text: 'Personalized dining experiences in your own home. Exceptional chefs. Contact us now!' },
 ];
 
 const CATERING_STYLES = ['BBQ', 'Wood-fired pizza oven', 'Finger buffets', 'Hot buffets', 'Breakfast buffets'];
