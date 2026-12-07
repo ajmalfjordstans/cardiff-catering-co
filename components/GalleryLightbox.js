@@ -21,16 +21,14 @@ export default function GalleryLightbox({ photos }) {
 
   return (
     <>
-      <div className="gallery-masonry">
+      <div className="gallery-grid">
         {photos.map((p) => (
-          <button key={p.src} type="button" aria-label={`View ${p.alt}`} onClick={() => open(p)}>
+          <button key={p.src} type="button" className="photo" aria-label={`View ${p.alt}`} onClick={() => open(p)}>
             <Image
               src={p.src}
               alt={p.alt}
-              width={p.width}
-              height={p.height}
-              sizes="(max-width: 860px) 50vw, 33vw"
-              style={{ width: '100%', height: 'auto' }}
+              fill
+              sizes="(max-width: 860px) 50vw, 25vw"
             />
           </button>
         ))}

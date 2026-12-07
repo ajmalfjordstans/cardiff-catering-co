@@ -651,18 +651,26 @@ form.enquiry input:focus, form.enquiry textarea:focus { outline: 0; border-color
 .dish-photo img { object-fit: cover; }
 .dish-row h3 { font-size: 2.2rem; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
 
-/* -------- Gallery masonry + lightbox -------- */
-.gallery-masonry { columns: 2; column-gap: 12px; margin-top: 40px; }
-@media (min-width: 850px) {
-  .gallery-masonry { columns: 3; }
+/* -------- Gallery: a bounded grid, not a ragged masonry --------
+   Individual photos can be any aspect ratio (object-fit: cover crops
+   them to their cell), but the grid itself always resolves to a clean
+   rectangle — one wide feature tile plus uniform 1x1 cells, so nothing
+   overhangs the bottom edge. */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px; gap: 12px; margin-top: 40px;
 }
-.gallery-masonry button {
-  display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0;
-  background: none; cursor: zoom-in; break-inside: avoid;
+.gallery-grid .photo {
+  display: block; width: 100%; margin: 0; padding: 0; border: 0;
+  background: var(--grey); cursor: zoom-in; position: relative; overflow: hidden;
 }
-.gallery-masonry img { width: 100%; display: block; transition: filter 300ms ease; }
+.gallery-grid button.photo:nth-child(1) { grid-column: span 2; }
+.gallery-grid img { object-fit: cover; transition: filter 300ms ease; }
 @media (hover: hover) and (pointer: fine) {
-  .gallery-masonry button:hover img { filter: brightness(1.12); }
+  .gallery-grid button:hover img { filter: brightness(1.12); }
+}
+@media (max-width: 860px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
 }
 dialog.lightbox {
   border: 0; background: rgba(8,8,8,0.97); color: var(--cream);
