@@ -11,7 +11,7 @@ export const metadata = {
   },
   description:
     'Cardiff Catering Co. is a family-owned caterer in Cardiff, Wales, serving fresh, locally-sourced finger buffets, hot buffets, corporate breakfasts and private chef hire.',
-  icons: { icon: '/logo.svg' },
+  icons: { icon: '/logo-crest.svg' },
 };
 
 export default function RootLayout({ children }) {

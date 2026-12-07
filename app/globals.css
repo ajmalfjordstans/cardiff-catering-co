@@ -162,7 +162,7 @@ img { max-width: 100%; display: block; }
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brand img { height: 42px; width: auto; }
+.brand img { height: 54px; width: auto; }
 nav.primary ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; }
 nav.primary a {
   font-family: var(--font-serif-stack);

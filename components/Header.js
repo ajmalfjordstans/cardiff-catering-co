@@ -57,7 +57,7 @@ export default function Header() {
       <header className={`site-header${scrolled ? ' scrolled' : ''}${hidden ? ' hidden' : ''}`}>
         <div className="wrap">
           <Link className="brand" href="/">
-            <Image src="/logo.svg" alt="Cardiff Catering Co." width={160} height={46} priority />
+            <Image src="/logo-crest.svg" alt="Cardiff Catering Co." width={120} height={120} priority />
           </Link>
           <div className={`nav-backdrop${open ? ' open' : ''}`} onClick={close} />
           <nav className={`primary${open ? ' open' : ''}`}>
