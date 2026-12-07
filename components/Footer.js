@@ -6,7 +6,7 @@ export default function Footer() {
     <footer>
       <div className="wrap">
         <div>
-          <Image src="/logo-crest.svg" alt="Cardiff Catering Co." width={92} height={92} />
+          <Image src="/logo-crest.svg" alt="Cardiff Catering Company" width={92} height={92} />
           <p style={{ marginTop: 14 }}>Family-owned catering, serving Cardiff and the surrounding areas for over 10 years.</p>
         </div>
         <div>
@@ -15,7 +15,7 @@ export default function Footer() {
           <p><Link href="/corporate-catering">Corporate catering</Link></p>
           <p><Link href="/private-chef-hire">Private chef hire</Link></p>
           <p><Link href="/#menu">Finger buffet menu</Link></p>
-          <p><Link href="/#gallery">Gallery</Link></p>
+          <p><Link href="/#gallery">Our food</Link></p>
           <p><Link href="/#about">About us</Link></p>
         </div>
         <div>
@@ -27,7 +27,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap foot-bottom">
-        <small>&copy; {new Date().getFullYear()} Cardiff Catering Co. All rights reserved.</small>
+        <small>&copy; {new Date().getFullYear()} Cardiff Catering Company. All rights reserved.</small>
       </div>
     </footer>
   );

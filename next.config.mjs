@@ -15,6 +15,8 @@ const OLD_URLS = [
 
 const nextConfig = {
   agentRules: false,
+  // 90 = Our food collage (sharper photos); 75 = everything else.
+  images: { qualities: [75, 90] },
   async redirects() {
     return OLD_URLS.map(([source, destination]) => ({ source, destination, permanent: true }));
   },

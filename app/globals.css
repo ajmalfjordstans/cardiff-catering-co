@@ -415,10 +415,11 @@ footer p { color: var(--text-mute); font-size: 0.92rem; }
   padding: clamp(44px, 8vw, 84px) clamp(22px, 6vw, 64px);
 }
 .testimonial p.quote {
+  max-width: none;
   font-family: var(--font-display-stack); line-height: 1.2;
   font-size: clamp(1.8rem, 4.4vw, 3rem); color: var(--cream); margin: 0 0 22px;
 }
-.testimonial .by { margin: 0; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.85rem; color: var(--gold); }
+.testimonial .by { margin: 0 auto; max-width: none; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.85rem; color: var(--gold); }
 
 /* -------- FAQ -------- */
 .faq-item { border-bottom: 1px solid var(--line); padding: 20px 0; }
@@ -491,7 +492,7 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 
 /* -------- Mobile nav: right-hand drawer -------- */
 .nav-backdrop { display: none; }
-.primary-head, .primary-foot, .primary-services { display: none; }
+.primary-head, .primary-foot, .primary-services, .primary-cta { display: none; }
 
 @media (max-width: 860px) {
   .services-list, .menu-category-grid { grid-template-columns: 1fr; }
@@ -584,8 +585,9 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
     border-bottom: 1px solid var(--line);
   }
   .primary-cart-row span:first-child { display: flex; align-items: center; gap: 10px; }
-  .primary-foot .btn { width: 100%; justify-content: center; }
-  nav.primary .primary-foot .btn { color: var(--bg-deep); }
+  .primary-cta { display: block; padding: 20px 24px 0; }
+  .primary-cta .btn { width: 100%; justify-content: center; }
+  nav.primary .primary-cta .btn { color: var(--bg-deep); }
   nav.primary .primary-grid li.desktop-only { display: none; }
 
   .primary-services { display: block; padding: 20px 24px 0; }
@@ -637,7 +639,7 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 }
 
 /* -------- Scroll-scrubbed cook hero -------- */
-.cook-hero { height: 380vh; padding: 0; position: relative; background: var(--bg-deep); }
+.cook-hero { height: 240vh; padding: 0; position: relative; background: var(--bg-deep); }
 .cook-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg-deep); }
 .cook-video-bg {
   position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover;
@@ -708,7 +710,7 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   .cook-hero .sc { justify-content: center; text-align: left; padding: 0; }
 }
 @media (max-width: 860px) {
-  .cook-hero { height: 300vh; }
+  .cook-hero { height: 200vh; }
   .cook-prog { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -717,15 +719,15 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 }
 
 /* -------- Food mosaic -------- */
-/* Our food cluster: big centre tile, others staggered round it, ragged outer edge.
-   Desktop 16 cols x 13 rows (13 photos); mobile 6 cols x 12 rows (8 photos). Tap a tile for the full photo. */
+/* Our food cluster: logo tile in the centre, photos staggered round it, ragged outer edge.
+   Desktop 16 cols x 12 rows (11 photos); phone 6 cols x 10 rows (8 photos). Tap a tile for the full photo. */
 .food-plates {
   /* Whole cluster fits in 80% of the screen height; width scales with it so tiles keep their shape */
   --h: 80vh;
   display: grid; gap: 10px; margin: 36px auto 0;
   height: var(--h); width: min(100%, calc(var(--h) * 1.67));
   grid-template-columns: repeat(16, minmax(0, 1fr));
-  grid-template-rows: repeat(13, minmax(0, 1fr));
+  grid-template-rows: repeat(12, minmax(0, 1fr));
 }
 @supports (height: 1svh) { .food-plates { --h: 80svh; } }
 .food-plates .photo {
@@ -741,31 +743,43 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   padding: 26px 12px 10px; background: linear-gradient(transparent, rgba(8,8,8,0.85));
   font-family: var(--font-serif-stack); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream);
 }
-.food-plates .f-g { grid-column: 7 / 11;  grid-row: 1 / 4; }
+.food-plates .f-g { grid-column: 7 / 11;  grid-row: 1 / 5; }
 .food-plates .f-b { grid-column: 11 / 13; grid-row: 2 / 6; }
 .food-plates .f-h { grid-column: 13 / 16; grid-row: 2 / 6; }
 .food-plates .f-c { grid-column: 4 / 7;   grid-row: 3 / 6; }
 .food-plates .f-m { grid-column: 1 / 4;   grid-row: 4 / 9; }
-.food-plates .f-a { grid-column: 7 / 11;  grid-row: 4 / 9; }
+.food-plates .food-logo { grid-column: 7 / 11; grid-row: 5 / 9; }
 .food-plates .f-d { grid-column: 5 / 7;   grid-row: 6 / 9; }
 .food-plates .f-e { grid-column: 11 / 14; grid-row: 6 / 9; }
 .food-plates .f-k { grid-column: 14 / 17; grid-row: 6 / 10; }
-.food-plates .f-i { grid-column: 3 / 7;   grid-row: 9 / 12; }
-.food-plates .f-f { grid-column: 7 / 10;  grid-row: 9 / 12; }
-.food-plates .f-j { grid-column: 10 / 14; grid-row: 9 / 11; }
-.food-plates .f-l { grid-column: 10 / 15; grid-row: 11 / 14; }
-@media (max-width: 900px) {
-  .food-plates { gap: 5px; margin-top: 24px; width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(12, minmax(0, 1fr)); }
-  /* Too small to read at phone size: show 8 of the 13 */
-  .food-plates .f-g, .food-plates .f-h, .food-plates .f-j, .food-plates .f-k, .food-plates .f-m { display: none; }
-  .food-plates .f-b { grid-column: 1 / 3; grid-row: 1 / 4; }
-  .food-plates .f-a { grid-column: 3 / 7; grid-row: 1 / 5; }
-  .food-plates .f-c { grid-column: 1 / 3; grid-row: 4 / 7; }
-  .food-plates .f-e { grid-column: 3 / 6; grid-row: 5 / 8; }
-  .food-plates .f-d { grid-column: 1 / 3; grid-row: 7 / 9; }
-  .food-plates .f-f { grid-column: 3 / 7; grid-row: 8 / 11; }
-  .food-plates .f-l { grid-column: 1 / 3; grid-row: 9 / 13; }
-  .food-plates .f-i { grid-column: 3 / 6; grid-row: 11 / 13; }
+.food-plates .f-a { grid-column: 7 / 11;  grid-row: 9 / 13; }
+.food-plates .f-f { grid-column: 3 / 7;   grid-row: 9 / 12; }
+.food-plates .f-j { grid-column: 11 / 15; grid-row: 10 / 13; }
+.food-logo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: var(--bg-deep); border: 1px solid var(--line); padding: 10px; text-align: center;
+}
+.food-logo img { width: 46%; height: auto; max-width: 120px; }
+.food-logo span {
+  font-family: var(--font-serif-stack); font-size: clamp(0.5rem, 1vw, 0.72rem);
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); line-height: 1.4;
+}
+@media (max-width: 700px) {
+  .food-plates { gap: 5px; margin-top: 24px; width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 1fr)); }
+  /* Too small to read at phone size: show 8 of the 11 */
+  .food-plates .f-j, .food-plates .f-k, .food-plates .f-m { display: none; }
+  /* Phone: three flush bands — big tile + two stacked, logo between two photos, then mirrored */
+  .food-plates .f-a { grid-column: 1 / 5; grid-row: 1 / 5; }
+  .food-plates .f-b { grid-column: 5 / 7; grid-row: 1 / 3; }
+  .food-plates .f-c { grid-column: 5 / 7; grid-row: 3 / 5; }
+  .food-plates .f-e { grid-column: 1 / 3; grid-row: 5 / 7; }
+  .food-plates .food-logo { grid-column: 3 / 5; grid-row: 5 / 7; }
+  .food-plates .f-d { grid-column: 5 / 7; grid-row: 5 / 7; }
+  .food-plates .f-g { grid-column: 1 / 3; grid-row: 7 / 9; }
+  .food-plates .f-h { grid-column: 1 / 3; grid-row: 9 / 11; }
+  .food-plates .f-f { grid-column: 3 / 7; grid-row: 7 / 11; }
+  .food-logo { gap: 6px; padding: 6px; }
+  .food-logo span { font-size: 0.48rem; letter-spacing: 0.14em; }
   .food-plates .caption { padding: 16px 6px 5px; font-size: 0.55rem; letter-spacing: 0.06em; }
 }
 .food-mosaic {
@@ -786,18 +800,6 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   .food-mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
   .food-mosaic .photo { grid-column: auto !important; grid-row: span 1 !important; }
 }
-
-/* -------- Full-bleed band quote -------- */
-.band-quote {
-  position: relative; min-height: 380px; display: grid; place-items: center;
-  text-align: center; padding: 0; overflow: hidden;
-}
-.band-quote img { object-fit: cover; filter: brightness(0.62) saturate(1.05); }
-.band-quote::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(8,8,8,0.35) 0%, rgba(8,8,8,0.55) 45%, rgba(8,8,8,0.35) 100%);
-}
-.band-quote h2 { position: relative; z-index: 1; color: var(--cream); padding: 0 28px; max-width: 900px; margin: 0; text-shadow: 0 2px 20px rgba(0,0,0,0.6); }
 
 /* -------- Services: row list with hover preview --------
    The whole row opens the service page (stretched .svc-link); Enquire sits above it. */
@@ -870,6 +872,9 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 .svc-feature-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--grey); }
 .svc-feature .ledger-list, .svc-extra .ledger-list { margin-top: 18px; padding: 0; }
 
+.svc-sub { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.svc-sub h3 { margin: 0 0 8px; }
+.svc-sub p { margin: 0; }
 .svc-extra { display: grid; gap: 48px; }
 @media (min-width: 860px) { .svc-extra { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 64px; } }
 .svc-extra > :only-child { max-width: 760px; }
@@ -884,6 +889,28 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 .svc-others .svc-row { grid-template-columns: 1fr; }
 @media (min-width: 800px) { .svc-others .svc-row { grid-template-columns: 1fr 1.6fr auto; } }
 .svc-others .svc-rows p { padding-right: 0; }
+
+/* -------- Signature dishes: five across on desktop, swipeable row on smaller screens -------- */
+.sig-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.sig-dish { margin: 0; }
+.sig-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--grey); }
+.sig-photo img { object-fit: cover; transition: transform 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .sig-dish:hover .sig-photo img { transform: scale(1.04); }
+}
+.sig-dish figcaption { padding-top: 14px; }
+.sig-dish h3 { font-size: 1.35rem; margin: 0 0 6px; }
+.sig-dish p { margin: 0; font-size: 0.92rem; }
+@media (max-width: 1100px) {
+  .sig-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(240px, 34%);
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .sig-grid::-webkit-scrollbar { display: none; }
+  .sig-dish { scroll-snap-align: start; }
+}
+@media (max-width: 700px) { .sig-grid { grid-auto-columns: 75%; gap: 14px; } }
 
 /* -------- Finger buffet dish rows -------- */
 .dish-rows { margin-top: 50px; display: grid; gap: 60px; }

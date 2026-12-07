@@ -23,10 +23,14 @@ export default function GalleryLightbox({ photos }) {
       <Reveal as="div" className="food-plates stagger">
         {photos.map((p) => (
           <button key={p.src} type="button" className={`photo ${p.area}`} aria-label={`View ${p.alt}`} onClick={() => open(p)}>
-            <Image src={p.src} alt={p.alt} fill sizes="(max-width: 700px) 60vw, 35vw" />
+            <Image src={p.src} alt={p.alt} fill quality={90} sizes="(max-width: 700px) 70vw, 40vw" />
             <span className="caption">{p.caption}</span>
           </button>
         ))}
+        <div className="food-logo">
+          <Image src="/logo-crest.svg" alt="" width={120} height={120} aria-hidden="true" />
+          <span>Cardiff Catering Company</span>
+        </div>
       </Reveal>
       <dialog ref={dialogRef} className="lightbox" aria-label="Image viewer" onClick={(e) => e.target === dialogRef.current && close()}>
         <button type="button" className="lightbox-close" onClick={close}>Close</button>

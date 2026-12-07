@@ -7,7 +7,7 @@ import { useCart, useCartBump } from '@/context/CartContext';
 
 const links = [
   { href: '/#services', label: 'Services', desktopOnly: true },
-  { href: '/#gallery', label: 'Gallery' },
+  { href: '/#gallery', label: 'Our food' },
   { href: '/#contact', label: 'Contact' },
 ];
 
@@ -59,7 +59,7 @@ export default function Header() {
       <header className={`site-header${scrolled ? ' scrolled' : ''}${hidden ? ' hidden' : ''}`}>
         <div className="wrap">
           <Link className="brand" href="/">
-            <Image src="/logo-crest.svg" alt="Cardiff Catering Co." width={120} height={120} priority />
+            <Image src="/logo-crest.svg" alt="Cardiff Catering Company" width={120} height={120} priority />
             <span className="brand-text" aria-hidden="true">
               <span className="brand-name">Cardiff</span>
               <span className="brand-sub brand-sub-full">Catering Company</span>
@@ -77,6 +77,11 @@ export default function Header() {
               <button type="button" className="primary-close" aria-label="Close menu" onClick={close}>
                 &times;
               </button>
+            </div>
+            <div className="primary-cta">
+              <Link className="btn on-dark" href="/#menu" onClick={close}>
+                Menu
+              </Link>
             </div>
             <div className="primary-services">
               <Link href="/#services" className="primary-services-head" onClick={close}>
@@ -99,7 +104,6 @@ export default function Header() {
                 <li key={l.label} className={l.desktopOnly ? 'desktop-only' : undefined}>
                   <Link href={l.href} onClick={close}>
                     {l.label}
-                    <span className="primary-grid-arrow">&rarr;</span>
                   </Link>
                 </li>
               ))}
@@ -119,9 +123,6 @@ export default function Header() {
                 <a href="tel:+447340345288">Call 07340 345288</a>
                 <a href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a>
               </div>
-              <Link className="btn on-dark" href="/#menu" onClick={close}>
-                Menu
-              </Link>
             </div>
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>

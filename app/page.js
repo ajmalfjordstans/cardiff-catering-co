@@ -34,9 +34,9 @@ const JSON_LD = {
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Event catering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Corporate catering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Private chef hire' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu one' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu two' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu three' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu 1' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu 2' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu 3' } },
         ],
       },
     },
@@ -51,12 +51,12 @@ const JSON_LD = {
         {
           '@type': 'Question',
           name: 'Can you cater to dietary restrictions?',
-          acceptedAnswer: { '@type': 'Answer', text: "Absolutely — let us know about any allergies or dietary requirements when booking and we'll tailor your menu accordingly." },
+          acceptedAnswer: { '@type': 'Answer', text: 'Absolutely, we can cater to any dietary restrictions or allergies to ensure all guests are satisfied.' },
         },
         {
           '@type': 'Question',
           name: 'What is your booking process?',
-          acceptedAnswer: { '@type': 'Answer', text: "Get in touch via the enquiry form with your event details, and we'll come back to you with a tailored quote." },
+          acceptedAnswer: { '@type': 'Answer', text: 'To book our services, simply contact us via phone or email to discuss your event details and requirements.' },
         },
       ],
     },
@@ -73,21 +73,28 @@ const GALLERY_PHOTOS = [
   { src: '/gallery/ragu-parmesan.jpg', area: 'f-f', alt: 'Pasta ragu topped with parmesan and micro herbs', caption: 'Ragù with parmesan' },
   { src: '/gallery/mushrooms-on-toast.jpg', area: 'f-g', alt: 'Roasted mushrooms on toast with a pansy', caption: 'Mushrooms on toast' },
   { src: '/gallery/waffle-stack-bacon.jpg', area: 'f-h', alt: 'Waffle stack with bacon and honey', caption: 'Waffles with bacon' },
-  { src: '/photos/home-4.png', area: 'f-i', alt: 'Roast beef plated with carrots and tenderstem broccoli', caption: 'Roast beef & tenderstem' },
   { src: '/photos/home-3.png', area: 'f-j', alt: 'Hot buffet trays of rice and tomato sauce', caption: 'Hot buffet' },
   { src: '/photos/buffet-1.jpg', area: 'f-k', alt: 'Sandwich platters with crisps', caption: 'Sandwich platters' },
-  { src: '/photos/buffet-2.jpg', area: 'f-l', alt: 'Finger buffet spread with spring rolls and sandwiches', caption: 'Finger buffet spread' },
   { src: '/photos/buffet-3.jpg', area: 'f-m', alt: 'Afternoon tea stand with cakes and pastries', caption: 'Afternoon tea' },
 ];
 
 // Services rows: each opens its own page; Enquire jumps to the form with the service preselected.
 const SERVICES_ROWS = [
-  { slug: 'event-catering', label: 'Event catering', photo: '/photos/home-4.png', text: 'Weddings from canapés to a sit-down meal, corporate events, birthdays, hen and stag dos.' },
-  { slug: 'corporate-catering', label: 'Corporate catering', photo: '/photos/about-1.jpg', text: 'Meetings, conferences, seminars and company celebrations, delivered hot to your door.' },
-  { slug: 'private-chef-hire', label: 'Private chef hire', photo: '/photos/home-3.png', text: 'A private chef in your own home for birthdays, hen dos, canapés, Sunday roasts and afternoon tea.' },
+  { slug: 'event-catering', label: 'Event catering', photo: '/photos/home-4.png', text: 'Bespoke event catering for unforgettable experiences. Fresh, local ingredients. Book now!' },
+  { slug: 'corporate-catering', label: 'Corporate catering', photo: '/photos/about-1.jpg', text: 'Tailored catering for your business needs. Professional service. Enquire today!' },
+  { slug: 'private-chef-hire', label: 'Private chef hire', photo: '/photos/home-3.png', text: 'Personalized dining experiences in your own home. Exceptional chefs. Contact us now!' },
 ];
 
 const CATERING_STYLES = ['BBQ', 'Wood-fired pizza oven', 'Finger buffets', 'Hot buffets', 'Breakfast buffets'];
+
+// Signature dishes: names and descriptions exactly as in the client's reference design.
+const SIGNATURE_DISHES = [
+  { src: '/gallery/roast-pork-gravy.jpg', name: 'Roast Pork & Gravy', text: 'Tender sliced pork, glossy gravy, roasted sprouts and crisp potatoes.' },
+  { src: '/gallery/green-risotto.jpg', name: 'Garden Green Risotto', text: 'Creamy green risotto, tenderstem broccoli and edible flowers.' },
+  { src: '/gallery/prawn-avocado-toast.jpg', name: 'Spiced Prawn Toast', text: 'Seared prawns on avocado and toasted bread, finished with a smoky pink sauce.' },
+  { src: '/gallery/waffle-stack-bacon.jpg', name: 'Waffle, Bacon & Honey', text: 'Crisp waffle and bacon with a golden drizzle and fresh pea shoots.' },
+  { src: '/gallery/pavlova-berries.jpg', name: 'Berry Pavlova', text: 'Soft meringue, cream, fresh berries and a berry coulis.' },
+];
 
 export default function HomePage() {
   return (
@@ -99,11 +106,9 @@ export default function HomePage() {
       <section id="about" className="band">
         <div className="wrap about-grid">
           <Reveal>
-            <span className="kicker">About us</span>
-            <h2>Cooking Cardiff proud since day one</h2>
-            <p>Cardiff Catering Co. is a family-owned business dedicated to providing exceptional catering services in Cardiff and the surrounding areas. With over 10 years of experience in the industry, we are committed to creating delicious dishes using the freshest ingredients sourced locally.</p>
-            <p>From intimate private dinners to full-scale corporate events, we bring the same care and attention to every plate we serve.</p>
-            <Link className="btn on-dark" href="/#contact">Talk to us</Link>
+            <h2>About us</h2>
+            <p>Cardiff Catering Company is a family-owned business dedicated to providing exceptional catering services in Cardiff and the surrounding areas. With over 10 years of experience in the industry, we are committed to creating delicious dishes using the freshest ingredients sourced locally.</p>
+            <Link className="btn on-dark" href="/#contact">Book Now</Link>
           </Reveal>
           <Reveal as="div" className="about-photos stagger">
             <div className="photo p1">
@@ -115,6 +120,19 @@ export default function HomePage() {
             <div className="photo p3">
               <Image src="/gallery/roast-pork-gravy.jpg" alt="Gravy poured over roast pork, sprouts and potatoes" fill sizes="(max-width: 860px) 50vw, 22vw" />
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="kind">
+        <div className="wrap">
+          <Reveal as="div" className="section-head">
+            <span className="kicker">Kind words</span>
+            <h2>What clients say</h2>
+          </Reveal>
+          <Reveal className="testimonial">
+            <p className="quote">&ldquo;Fantastic food, will definitely be ordering again.&rdquo;</p>
+            <p className="by">Almanita Weston</p>
           </Reveal>
         </div>
       </section>
@@ -143,7 +161,7 @@ export default function HomePage() {
 
       <section>
         <div className="wrap">
-          <h3 style={{ marginBottom: 6 }}>Why Cardiff Catering Co.</h3>
+          <h3 style={{ marginBottom: 6 }}>Why Cardiff Catering Company</h3>
           <Reveal as="ul" className="ledger-list">
             <li><span>Experience</span><span>10+ years</span></li>
             <li><span>Ingredients</span><span>Local &amp; Welsh</span></li>
@@ -154,11 +172,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="signature">
+        <div className="wrap">
+          <Reveal as="div" className="section-head">
+            <span className="kicker">Signature Dishes</span>
+            <h2>From the pass.</h2>
+          </Reveal>
+          <Reveal as="div" className="sig-grid stagger">
+            {SIGNATURE_DISHES.map((d) => (
+              <figure className="sig-dish" key={d.name}>
+                <div className="sig-photo">
+                  <Image src={d.src} alt={d.name} fill quality={90} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 34vw, 20vw" />
+                </div>
+                <figcaption>
+                  <h3>{d.name}</h3>
+                  <p>{d.text}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
       <section id="services">
         <div className="wrap">
           <Reveal as="div" className="section-head">
-            <span className="kicker">Our services</span>
-            <h2>Catering, your way</h2>
+            <h2>Services</h2>
           </Reveal>
           <Reveal as="div" className="svc-rows">
             {SERVICES_ROWS.map((r) => (
@@ -185,8 +224,8 @@ export default function HomePage() {
         <div className="wrap">
           <Reveal as="div" className="section-head">
             <span className="kicker">Finger buffet menu</span>
-            <h2>Three boards to choose from</h2>
-            <p>A selection of tasty finger foods perfect for informal gatherings and events — all boards can be adapted for vegetarian, vegan, gluten-free and other dietary requirements.</p>
+            <h2>Finger buffet menus</h2>
+            <p>A selection of tasty finger foods perfect for informal gatherings and events.</p>
           </Reveal>
 
           <div className="dish-rows">
@@ -194,11 +233,11 @@ export default function HomePage() {
               <div className="dish-photo"><Image src="/gallery/prawn-avocado-toast.jpg" alt="Prawns with avocado and pink sauce on toast" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div>
                 <span className="tier-no">Board No. 1</span>
-                <h3>Finger buffet menu one</h3>
+                <h3>Finger buffet menu 1</h3>
                 <p className="items">Selection of 3 types of sandwich<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli<span className="sep">·</span>fruit platter.</p>
                 <div className="price-tag">
                   <span className="price-main">Guests</span>
-                  <AddToOrder boardId="board-1" name="Finger buffet menu one" />
+                  <AddToOrder boardId="board-1" name="Finger buffet menu 1" />
                 </div>
               </div>
             </Reveal>
@@ -207,11 +246,11 @@ export default function HomePage() {
               <div className="dish-photo"><Image src="/gallery/green-risotto.jpg" alt="Green risotto with tenderstem broccoli" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div>
                 <span className="tier-no">Board No. 2</span>
-                <h3>Finger buffet menu two</h3>
+                <h3>Finger buffet menu 2</h3>
                 <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter.</p>
                 <div className="price-tag">
                   <span className="price-main">Guests</span>
-                  <AddToOrder boardId="board-2" name="Finger buffet menu two" />
+                  <AddToOrder boardId="board-2" name="Finger buffet menu 2" />
                 </div>
               </div>
             </Reveal>
@@ -220,30 +259,24 @@ export default function HomePage() {
               <div className="dish-photo"><Image src="/gallery/pavlova-berries.jpg" alt="Pavlova with berries and edible flowers" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div>
                 <span className="tier-no">Board No. 3</span>
-                <h3>Finger buffet menu three</h3>
+                <h3>Finger buffet menu 3</h3>
                 <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>tandoori or peri peri chicken platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>cheese and pineapple skewers<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter<span className="sep">·</span>mini desserts platter.</p>
                 <div className="price-tag">
                   <span className="price-main">Guests</span>
-                  <AddToOrder boardId="board-3" name="Finger buffet menu three" />
+                  <AddToOrder boardId="board-3" name="Finger buffet menu 3" />
                 </div>
               </div>
             </Reveal>
           </div>
 
-          <p style={{ marginTop: 28 }} className="tagline">All boards can be adapted for vegetarian, vegan, gluten-free and other dietary requirements — just let us know when booking. Ask us too about hot buffet and corporate breakfast spreads.</p>
+          <p style={{ marginTop: 28 }} className="tagline">We are delighted to cater to specific dietary needs and preferences, including vegetarian, vegan, gluten-free, and allergies. Please inform us of any requirements when booking, and we will create a menu tailored to your needs.</p>
         </div>
-      </section>
-
-      <section className="band-quote">
-        <Image src="/photos/home-band.png" alt="" fill sizes="100vw" style={{ objectPosition: 'center 55%' }} />
-        <Reveal as="h2">Served with pride. Remembered long after.</Reveal>
       </section>
 
       <section>
         <div className="wrap" style={{ textAlign: 'center' }}>
           <Reveal as="div" className="section-head" style={{ margin: '0 auto 36px' }}>
-            <span className="kicker">Questions</span>
-            <h2>Frequently asked</h2>
+            <h2>Frequently Asked Questions</h2>
           </Reveal>
           <Reveal style={{ maxWidth: 720, margin: '0 auto' }}>
             <details className="faq-item" open>
@@ -252,11 +285,11 @@ export default function HomePage() {
             </details>
             <details className="faq-item">
               <summary>Can you cater to dietary restrictions?</summary>
-              <p>Absolutely — let us know about any allergies or dietary requirements when booking and we&apos;ll tailor your menu accordingly.</p>
+              <p>Absolutely, we can cater to any dietary restrictions or allergies to ensure all guests are satisfied.</p>
             </details>
             <details className="faq-item">
               <summary>What is your booking process?</summary>
-              <p>Get in touch via the <Link href="/#contact" className="link-arrow">enquiry form</Link> below with your event details, and we&apos;ll come back to you with a tailored quote.</p>
+              <p>To book our services, simply contact us via phone or email to discuss your event details and requirements.</p>
             </details>
           </Reveal>
         </div>
@@ -265,15 +298,14 @@ export default function HomePage() {
       <section id="contact">
         <div className="wrap">
           <Reveal as="div" className="section-head">
-            <span className="kicker">Enquire</span>
-            <h2>Let&apos;s plan your event</h2>
+            <h2>Contact us</h2>
             <p>Have a question or ready to book our services? Fill out the form below and we&apos;ll get back to you as soon as possible.</p>
           </Reveal>
           <div className="contact-grid">
             <EnquiryForm />
             <Reveal>
               <div className="contact-card">
-                <h3>Cardiff Catering Co.</h3>
+                <h3>Cardiff Catering Company</h3>
                 <p>Serving Cardiff and the surrounding areas.</p>
                 <div className="contact-actions">
                   <a className="btn" href="tel:+447340345288">Call 07340 345288</a>
@@ -282,7 +314,7 @@ export default function HomePage() {
               </div>
               <div className="contact-card">
                 <h3>Prefer to plan ahead?</h3>
-                <p>Browse our <Link href="/#menu" className="link-arrow">finger buffet menus</Link> or see the <Link href="/#gallery" className="link-arrow">food gallery</Link> before you get in touch.</p>
+                <p>Browse our <Link href="/#menu" className="link-arrow">finger buffet menus</Link> or see <Link href="/#gallery" className="link-arrow">our food</Link> before you get in touch.</p>
               </div>
             </Reveal>
           </div>

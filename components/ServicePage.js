@@ -4,6 +4,9 @@ import Reveal from '@/components/Reveal';
 import { SERVICE_PAGES, SERVICE_ORDER } from '@/lib/servicePages';
 import { SITE_URL } from '@/lib/site';
 
+const SHARE_IMAGE = '/opengraph-image.jpg';
+const SHARE_ALT = 'Cardiff Catering Company — event, corporate and private chef catering in Cardiff';
+
 export function serviceMetadata(slug) {
   const p = SERVICE_PAGES[slug];
   const url = `${SITE_URL}/${slug}`;
@@ -11,18 +14,32 @@ export function serviceMetadata(slug) {
     title: { absolute: `${p.label} in Cardiff | Cardiff Catering Company` },
     description: p.metaDescription,
     alternates: { canonical: url, languages: { 'en-GB': url } },
-    openGraph: { title: p.metaTitle, description: p.metaDescription, url },
-    twitter: { title: p.metaTitle, description: p.metaDescription },
+    // A page's openGraph/twitter replace the layout's rather than merging, so repeat the
+    // shared fields and the share image here.
+    openGraph: {
+      type: 'website',
+      locale: 'en_GB',
+      siteName: 'Cardiff Catering Company',
+      title: p.metaTitle,
+      description: p.metaDescription,
+      url,
+      images: [{ url: SHARE_IMAGE, width: 1200, height: 630, alt: SHARE_ALT }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: p.metaTitle,
+      description: p.metaDescription,
+      images: [{ url: SHARE_IMAGE, alt: SHARE_ALT }],
+    },
   };
 }
 
 function ItemList({ items }) {
   return (
     <ul className="ledger-list">
-      {items.map(([name, note]) => (
+      {items.map((name) => (
         <li key={name}>
           <span>{name}</span>
-          <span>{note}</span>
         </li>
       ))}
     </ul>
@@ -56,7 +73,7 @@ export default function ServicePage({ slug }) {
             <h1>{p.title}</h1>
             <p className="svc-intro">{p.intro}</p>
             <div className="svc-actions">
-              <Link className="enquire-btn" href={enquire}>Enquire</Link>
+              <Link className="enquire-btn" href={enquire}>{p.heroButton}</Link>
               <a className="link-arrow" href="tel:+447340345288">Call 07340 345288</a>
             </div>
           </div>
@@ -69,8 +86,8 @@ export default function ServicePage({ slug }) {
       <section>
         <div className="wrap">
           <Reveal as="div" className="section-head">
-            <span className="kicker">{p.occasionsKicker}</span>
             <h2>{p.occasionsTitle}</h2>
+            {p.occasionsText && <p>{p.occasionsText}</p>}
           </Reveal>
           <Reveal as="div" className="occasion-grid stagger">
             {p.occasions.map((o, i) => (
@@ -90,10 +107,15 @@ export default function ServicePage({ slug }) {
             <Image src={p.feature.photo.src} alt={p.feature.photo.alt} fill sizes="(max-width: 860px) 100vw, 45vw" />
           </Reveal>
           <Reveal>
-            <span className="kicker">{p.feature.kicker}</span>
             <h2>{p.feature.title}</h2>
             <p>{p.feature.text}</p>
-            <ItemList items={p.feature.items} />
+            {p.feature.items && <ItemList items={p.feature.items} />}
+            {p.feature.sub && (
+              <div className="svc-sub">
+                <h3>{p.feature.sub.title}</h3>
+                <p>{p.feature.sub.text}</p>
+              </div>
+            )}
           </Reveal>
         </div>
       </section>
@@ -103,22 +125,20 @@ export default function ServicePage({ slug }) {
           <div className="wrap svc-extra">
             {p.extra && (
               <Reveal>
-                <span className="kicker">{p.extra.kicker}</span>
                 <h2>{p.extra.title}</h2>
                 <p>{p.extra.text}</p>
-                <ItemList items={p.extra.items} />
               </Reveal>
             )}
             {p.steps && (
               <Reveal>
-                <span className="kicker">{p.steps.kicker}</span>
                 <h2>{p.steps.title}</h2>
+                {p.steps.text && <p>{p.steps.text}</p>}
                 <ol className="svc-steps">
                   {p.steps.items.map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ol>
-                <Link className="link-arrow" href="/#menu">Browse the finger buffet menus</Link>
+                <Link className="link-arrow" href="/#menu">Browse our menus</Link>
               </Reveal>
             )}
           </div>
@@ -127,11 +147,10 @@ export default function ServicePage({ slug }) {
 
       <section className="band svc-cta">
         <Reveal as="div" className="wrap">
-          <span className="kicker">Fresh, local, unforgettable</span>
-          <h2>{p.ctaTitle}</h2>
-          <p>Family-run, with over 10 years of experience cooking for Cardiff. Tell us what you have in mind and we&apos;ll come back to you with a tailored quote.</p>
+          <h2>{p.cta.title}</h2>
+          <p>{p.cta.text}</p>
           <div className="svc-actions">
-            <Link className="enquire-btn" href={enquire}>Enquire</Link>
+            <Link className="enquire-btn" href={enquire}>{p.cta.button}</Link>
             <a className="link-arrow" href="tel:+447340345288">Call 07340 345288</a>
           </div>
         </Reveal>
@@ -144,7 +163,7 @@ export default function ServicePage({ slug }) {
             {others.map((o) => (
               <div className="svc-row" key={o.slug}>
                 <h3><Link className="svc-link" href={`/${o.slug}`}>{o.label}</Link></h3>
-                <p>{o.metaDescription.split('. ')[0]}.</p>
+                <p>{o.blurb}</p>
                 <span className="svc-more" aria-hidden="true">More info &rarr;</span>
               </div>
             ))}

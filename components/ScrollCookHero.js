@@ -7,9 +7,9 @@ const CAPTIONS = [
   {
     a: 0,
     b: 0.22,
-    eyebrow: 'Cardiff Catering Co.',
-    heading: 'Great food from a Cardiff kitchen',
-    body: 'Fresh, local, family-cooked catering for weddings, offices and everything between — ten years of feeding Cardiff well.',
+    eyebrow: 'Cardiff Catering Company',
+    heading: 'Great food, Excellent service & Good times',
+    body: 'Cardiff Catering Company is your go-to caterer in Cardiff, UK. We are passionate about using fresh, local ingredients to create mouth-watering dishes for any event or occasion.',
   },
   {
     a: 0.22,
@@ -118,7 +118,7 @@ export default function ScrollCookHero() {
   }, []);
 
   return (
-    <section id="cook" className="cook-hero" aria-label="Cardiff Catering Co., scroll to play" ref={sectionRef}>
+    <section id="cook" className="cook-hero" aria-label="Cardiff Catering Company, scroll to play" ref={sectionRef}>
       <div className="cook-pin">
         <video
           ref={bgVideoRef}
