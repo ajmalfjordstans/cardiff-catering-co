@@ -46,13 +46,13 @@ export default function HomePage() {
             <Link href="/#contact">
               <h3>Event catering</h3>
               <p>Bespoke catering for weddings, birthdays and celebrations, built around fresh, local ingredients.</p>
-              <span className="link-arrow">Enquire</span>
+              <span className="link-arrow enquire-link">Enquire</span>
               <Image className="svc-photo" src="/photos/home-4.png" alt="" width={150} height={105} />
             </Link>
             <Link href="/#contact">
               <h3>Corporate catering</h3>
               <p>Tailored menus for meetings, conferences and corporate breakfasts, delivered on time, every time.</p>
-              <span className="link-arrow">Enquire</span>
+              <span className="link-arrow enquire-link">Enquire</span>
               <Image className="svc-photo" src="/photos/about-1.jpg" alt="" width={150} height={105} />
             </Link>
             <Link href="/#contact">

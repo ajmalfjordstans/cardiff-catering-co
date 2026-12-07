@@ -62,7 +62,11 @@ export default function Header() {
           <div className={`nav-backdrop${open ? ' open' : ''}`} onClick={close} />
           <nav className={`primary${open ? ' open' : ''}`}>
             <div className="primary-head">
-              <span className="kicker">Menu</span>
+              <span className="primary-brand">
+                <Image src="/logo-crest.svg" alt="" width={36} height={36} aria-hidden="true" />
+                <span className="primary-brand-full">Cardiff Catering Company</span>
+                <span className="primary-brand-short">Cardiff Catering Co.</span>
+              </span>
               <button type="button" className="primary-close" aria-label="Close menu" onClick={close}>
                 &times;
               </button>

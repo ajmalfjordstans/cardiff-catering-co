@@ -143,20 +143,27 @@ img { max-width: 100%; display: block; }
 @media (hover: hover) and (pointer: fine) {
   .link-arrow:hover { color: var(--gold); border-color: var(--cream); }
 }
+.enquire-link { color: #F2C14E; border-color: #F2C14E; }
+@media (hover: hover) and (pointer: fine) {
+  .enquire-link:hover { color: #F7D877; border-color: #F7D877; }
+}
 
 /* -------- Header: fixed, transparent over the hero, solid once scrolled -------- */
 .site-header {
+  /* No `transform` here: it would create a new containing block for any
+     position: fixed descendant (the mobile nav drawer included), pinning
+     it to this header's own small box instead of the viewport. Slide the
+     header with `top` instead, which has no such side effect. */
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   background: linear-gradient(var(--bg-deep), transparent);
-  transition: background var(--dur-base) ease, border-color var(--dur-base) ease, transform var(--dur-base) var(--ease-out);
+  transition: background var(--dur-base) ease, border-color var(--dur-base) ease, top var(--dur-base) var(--ease-out);
   border-bottom: 1px solid transparent;
-  transform: translateY(0);
 }
 .site-header.scrolled {
   background: rgba(8, 8, 8, 0.92);
   border-bottom-color: var(--line);
 }
-.site-header.hidden { transform: translateY(-100%); }
+.site-header.hidden { top: -120px; }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition-duration: 1ms; }
 }
@@ -448,6 +455,18 @@ form.enquiry input:focus, form.enquiry textarea:focus { outline: 0; border-color
     display: flex; align-items: center; justify-content: space-between;
     padding: 20px 24px;
     border-bottom: 1px solid var(--line);
+  }
+  .primary-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display-stack); font-size: 1rem;
+    color: var(--cream); white-space: nowrap; overflow: hidden;
+    min-width: 0;
+  }
+  .primary-brand img { width: 36px; height: 36px; flex-shrink: 0; }
+  .primary-brand-short { display: none; }
+  @media (max-width: 360px) {
+    .primary-brand-full { display: none; }
+    .primary-brand-short { display: inline; }
   }
   .primary-close {
     background: none; border: 1px solid var(--line); color: var(--cream);
