@@ -148,12 +148,17 @@ img { max-width: 100%; display: block; }
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   background: linear-gradient(var(--bg-deep), transparent);
-  transition: background var(--dur-base) ease, border-color var(--dur-base) ease;
+  transition: background var(--dur-base) ease, border-color var(--dur-base) ease, transform var(--dur-base) var(--ease-out);
   border-bottom: 1px solid transparent;
+  transform: translateY(0);
 }
 .site-header.scrolled {
   background: rgba(8, 8, 8, 0.92);
   border-bottom-color: var(--line);
+}
+.site-header.hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition-duration: 1ms; }
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; }
@@ -602,8 +607,12 @@ form.enquiry input:focus, form.enquiry textarea:focus { outline: 0; border-color
   position: relative; min-height: 380px; display: grid; place-items: center;
   text-align: center; padding: 0; overflow: hidden;
 }
-.band-quote img { object-fit: cover; filter: brightness(0.38); }
-.band-quote h2 { position: relative; color: var(--cream); padding: 0 28px; max-width: 900px; margin: 0; }
+.band-quote img { object-fit: cover; filter: brightness(0.62) saturate(1.05); }
+.band-quote::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,8,8,0.35) 0%, rgba(8,8,8,0.55) 45%, rgba(8,8,8,0.35) 100%);
+}
+.band-quote h2 { position: relative; z-index: 1; color: var(--cream); padding: 0 28px; max-width: 900px; margin: 0; text-shadow: 0 2px 20px rgba(0,0,0,0.6); }
 
 /* -------- Services: row list with hover preview -------- */
 .svc-rows { display: grid; gap: 0; margin-top: 40px; border-top: 1px solid var(--line); }
@@ -624,6 +633,7 @@ form.enquiry input:focus, form.enquiry textarea:focus { outline: 0; border-color
 }
 @media (min-width: 1000px) {
   .svc-rows .svc-photo { display: block; }
+  .svc-rows p { padding-right: 180px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .svc-rows a:hover h3 { color: var(--gold); }

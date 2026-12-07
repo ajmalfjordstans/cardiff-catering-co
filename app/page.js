@@ -39,7 +39,7 @@ export default function HomePage() {
       </section>
 
       <section className="band-quote">
-        <Image src="/photos/home-band.png" alt="" fill sizes="100vw" style={{ objectPosition: 'center 15%' }} />
+        <Image src="/photos/home-band.png" alt="" fill sizes="100vw" style={{ objectPosition: 'center 55%' }} />
         <Reveal as="h2">Served with pride. Remembered long after.</Reveal>
       </section>
 
@@ -115,7 +115,7 @@ export default function HomePage() {
 
           <div className="dish-rows">
             <Reveal as="div" className="dish-row">
-              <div className="dish-photo"><Image src="/photos/buffet-1.jpg" alt="Tray of finger sandwiches" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <div className="dish-photo"><Image src="/gallery/prawn-avocado-toast.jpg" alt="Prawns with avocado and pink sauce on toast" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div>
                 <span className="tier-no">Board No. 1</span>
                 <h3>Finger buffet menu one</h3>
@@ -129,7 +129,7 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal as="div" className="dish-row">
-              <div className="dish-photo"><Image src="/photos/buffet-2.jpg" alt="Platters of sausage rolls, spring rolls and samosas" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <div className="dish-photo"><Image src="/gallery/green-risotto.jpg" alt="Green risotto with tenderstem broccoli" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div>
                 <span className="tier-no">Board No. 2</span>
                 <h3>Finger buffet menu two</h3>
@@ -143,7 +143,7 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal as="div" className="dish-row">
-              <div className="dish-photo"><Image src="/photos/buffet-3.jpg" alt="Tiered stand of petit fours and desserts" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <div className="dish-photo"><Image src="/gallery/pavlova-berries.jpg" alt="Pavlova with berries and edible flowers" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div>
                 <span className="tier-no">Board No. 3</span>
                 <h3>Finger buffet menu three</h3>
