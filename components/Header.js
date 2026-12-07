@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useCart, useCartBump } from '@/context/CartContext';
 
 const links = [
-  { href: '/#services', label: 'Services', desktopOnly: true },
-  { href: '/#gallery', label: 'Our food', mobileLabel: 'Chef’s gallery' },
+  { href: '/#services', label: 'Services', desktopOnly: true, dropdown: true },
+  { href: '/#gallery', label: 'Chef’s Gallery' },
   { href: '/#contact', label: 'Contact' },
 ];
 
@@ -101,17 +101,23 @@ export default function Header() {
             </div>
             <ul className="primary-grid">
               {links.map((l) => (
-                <li key={l.label} className={l.desktopOnly ? 'desktop-only' : undefined}>
-                  <Link href={l.href} onClick={close}>
-                    {l.mobileLabel ? (
-                      <>
-                        <span className="label-desktop">{l.label}</span>
-                        <span className="label-mobile">{l.mobileLabel}</span>
-                      </>
-                    ) : (
-                      l.label
-                    )}
+                <li
+                  key={l.label}
+                  className={[l.desktopOnly && 'desktop-only', l.dropdown && 'has-dropdown'].filter(Boolean).join(' ') || undefined}
+                >
+                  <Link href={l.href} onClick={close} aria-haspopup={l.dropdown ? 'true' : undefined}>
+                    {l.label}
+                    {l.dropdown && <span className="nav-caret" aria-hidden="true" />}
                   </Link>
+                  {l.dropdown && (
+                    <ul className="nav-dropdown">
+                      {services.map((sv) => (
+                        <li key={sv.slug}>
+                          <Link href={`/${sv.slug}`} onClick={close}>{sv.label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

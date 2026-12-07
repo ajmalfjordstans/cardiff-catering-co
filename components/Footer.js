@@ -15,7 +15,7 @@ export default function Footer() {
           <p><Link href="/corporate-catering">Corporate catering</Link></p>
           <p><Link href="/private-chef-hire">Private chef hire</Link></p>
           <p><Link href="/#menu">Finger buffet menu</Link></p>
-          <p><Link href="/#gallery">Our food</Link></p>
+          <p><Link href="/#gallery">Chef’s Gallery</Link></p>
           <p><Link href="/#about">About us</Link></p>
         </div>
         <div>

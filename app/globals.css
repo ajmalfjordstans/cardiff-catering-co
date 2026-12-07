@@ -121,9 +121,6 @@ img { max-width: 100%; display: block; }
   .hero-in { animation: none; opacity: 1; transform: none; }
 }
 
-/* Nav labels that differ on phones (see Header.js mobileLabel) */
-.label-mobile { display: none; }
-
 /* -------- Buttons -------- */
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
@@ -225,6 +222,34 @@ nav.primary a {
 }
 nav.primary a:hover, nav.primary a.active { color: var(--gold); }
 .primary-grid-arrow { display: none; }
+/* Desktop: Services opens a dropdown of the three service pages (hover or keyboard focus).
+   On phones the drawer lists them instead, and this item is hidden. */
+nav.primary li.has-dropdown { position: relative; }
+nav.primary .has-dropdown > a { display: inline-flex; align-items: center; gap: 7px; }
+.nav-caret {
+  width: 6px; height: 6px; margin-top: -3px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: rotate(45deg); transition: transform var(--dur-fast) var(--ease-out);
+}
+nav.primary ul.nav-dropdown {
+  position: absolute; top: 100%; left: -18px; z-index: 60;
+  display: block; min-width: 230px; margin: 0; padding: 8px 0;
+  background: var(--bg-deep); border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+}
+/* invisible bridge so the pointer can travel from the link to the menu */
+nav.primary ul.nav-dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+nav.primary .has-dropdown:hover > ul.nav-dropdown,
+nav.primary .has-dropdown:focus-within > ul.nav-dropdown {
+  opacity: 1; visibility: visible; transform: translateY(12px);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out), visibility 0s;
+}
+nav.primary .has-dropdown:hover .nav-caret,
+nav.primary .has-dropdown:focus-within .nav-caret { transform: rotate(225deg); margin-top: 3px; }
+nav.primary ul.nav-dropdown a { display: block; padding: 11px 18px; }
+nav.primary ul.nav-dropdown a:hover, nav.primary ul.nav-dropdown a:focus-visible { color: var(--gold); background: rgba(198,164,106,0.08); }
 .nav-toggle { display: none; background: none; border: 1px solid var(--line); padding: 6px 10px; font-size: 1.2rem; color: var(--cream); cursor: pointer; }
 
 .cart-link {
@@ -622,8 +647,6 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   .primary-cta .btn { width: 100%; justify-content: center; }
   nav.primary .primary-cta .btn { color: var(--bg-deep); }
   nav.primary .primary-grid li.desktop-only { display: none; }
-  .label-desktop { display: none; }
-  .label-mobile { display: inline; }
 
   .primary-services { display: block; padding: 20px 24px 0; }
   nav.primary .primary-services-head {

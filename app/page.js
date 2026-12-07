@@ -155,13 +155,13 @@ export default function HomePage() {
       <section id="gallery">
         <div className="wrap">
           <Reveal as="div" className="section-head">
-            <span className="kicker">Chef&rsquo;s gallery</span>
+            <span className="kicker">Chef&rsquo;s Gallery</span>
             <h2>An experience worth savouring</h2>
             <p>Beautifully prepared food, thoughtfully presented and made to bring people together.</p>
           </Reveal>
           <GalleryLightbox photos={GALLERY_PHOTOS} />
           <div className="insta-cta">
-            <p>View more of our gallery on Instagram.</p>
+            <p>View more of the Chef&rsquo;s Gallery on Instagram.</p>
             <a className="btn on-dark" href="https://www.instagram.com/chef_jackjones/" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -250,7 +250,7 @@ export default function HomePage() {
 
           <div className="dish-rows">
             <Reveal as="div" className="dish-row">
-              <Link className="dish-photo" href={boardPath(BOARDS['board-1'])}><Image src={BOARDS['board-1'].photo.src} alt={BOARDS['board-1'].photo.alt} fill sizes="(max-width: 800px) 100vw, 50vw" /></Link>
+              <Link className="dish-photo" href={boardPath(BOARDS['board-1'])}><Image src={BOARDS['board-1'].cover.src} alt={BOARDS['board-1'].cover.alt} fill quality={90} sizes="(max-width: 800px) 100vw, 50vw" /></Link>
               <div>
                 <span className="tier-no">Board No. 1</span>
                 <h3><Link href={boardPath(BOARDS['board-1'])}>Finger buffet menu 1</Link></h3>
@@ -263,7 +263,7 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal as="div" className="dish-row">
-              <Link className="dish-photo" href={boardPath(BOARDS['board-2'])}><Image src={BOARDS['board-2'].photo.src} alt={BOARDS['board-2'].photo.alt} fill sizes="(max-width: 800px) 100vw, 50vw" /></Link>
+              <Link className="dish-photo" href={boardPath(BOARDS['board-2'])}><Image src={BOARDS['board-2'].cover.src} alt={BOARDS['board-2'].cover.alt} fill quality={90} sizes="(max-width: 800px) 100vw, 50vw" /></Link>
               <div>
                 <span className="tier-no">Board No. 2</span>
                 <h3><Link href={boardPath(BOARDS['board-2'])}>Finger buffet menu 2</Link></h3>
@@ -276,7 +276,7 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal as="div" className="dish-row">
-              <Link className="dish-photo" href={boardPath(BOARDS['board-3'])}><Image src={BOARDS['board-3'].photo.src} alt={BOARDS['board-3'].photo.alt} fill sizes="(max-width: 800px) 100vw, 50vw" /></Link>
+              <Link className="dish-photo" href={boardPath(BOARDS['board-3'])}><Image src={BOARDS['board-3'].cover.src} alt={BOARDS['board-3'].cover.alt} fill quality={90} sizes="(max-width: 800px) 100vw, 50vw" /></Link>
               <div>
                 <span className="tier-no">Board No. 3</span>
                 <h3><Link href={boardPath(BOARDS['board-3'])}>Finger buffet menu 3</Link></h3>
@@ -338,7 +338,7 @@ export default function HomePage() {
               </div>
               <div className="contact-card">
                 <h3>Prefer to plan ahead?</h3>
-                <p>Browse our <Link href="/#menu" className="link-arrow">finger buffet menus</Link> or see <Link href="/#gallery" className="link-arrow">our food</Link> before you get in touch.</p>
+                <p>Browse our <Link href="/#menu" className="link-arrow">finger buffet menus</Link> or see the <Link href="/#gallery" className="link-arrow">Chef&rsquo;s Gallery</Link> before you get in touch.</p>
               </div>
             </Reveal>
           </div>
