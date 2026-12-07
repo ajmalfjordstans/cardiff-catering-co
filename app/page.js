@@ -28,13 +28,6 @@ export default function HomePage() {
             <h2>An experience worth savouring</h2>
             <p>Beautifully prepared food, thoughtfully presented and made to bring people together.</p>
           </Reveal>
-          <Reveal as="div" className="food-mosaic stagger">
-            <div className="photo"><Image src="/photos/home-2.png" alt="Chef grilling meat and sausages on an outdoor charcoal grill" fill sizes="(max-width: 860px) 100vw, 50vw" /></div>
-            <div className="photo"><Image src="/photos/buffet-3.jpg" alt="Tiered stand of petit fours and desserts" fill sizes="(max-width: 860px) 50vw, 25vw" /></div>
-            <div className="photo"><Image src="/photos/about-2.jpg" alt="Fresh scallops served on the half shell" fill sizes="(max-width: 860px) 50vw, 25vw" /></div>
-            <div className="photo"><Image src="/photos/buffet-1.jpg" alt="Tray of finger sandwiches" fill sizes="(max-width: 860px) 50vw, 25vw" /></div>
-            <div className="photo"><Image src="/photos/home-4.png" alt="Plated fine dining main course" fill sizes="(max-width: 860px) 50vw, 35vw" /></div>
-          </Reveal>
         </div>
       </section>
 
