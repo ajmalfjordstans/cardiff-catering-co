@@ -515,7 +515,7 @@ form.enquiry input:focus, form.enquiry textarea:focus { outline: 0; border-color
 }
 
 /* -------- Scroll-scrubbed cook hero -------- */
-.cook-hero { height: 380vh; position: relative; background: var(--bg-deep); }
+.cook-hero { height: 380vh; padding: 0; position: relative; background: var(--bg-deep); }
 .cook-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg-deep); }
 .cook-video-bg {
   position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover;
