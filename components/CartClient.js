@@ -4,10 +4,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 
-function money(n) {
-  return `£${n.toFixed(2)}`;
-}
-
 function tomorrow() {
   const d = new Date();
   d.setDate(d.getDate() + 1);
@@ -15,7 +11,7 @@ function tomorrow() {
 }
 
 export default function CartClient() {
-  const { items, setHeads, removeItem, clearCart, itemCount, subtotal, hydrated } = useCart();
+  const { items, setHeads, removeItem, clearCart, itemCount, hydrated } = useCart();
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState('');
 
@@ -55,7 +51,7 @@ export default function CartClient() {
         <div className="wrap cart-empty" role="status">
           <span className="kicker">Order sent</span>
           <h2>Thank you — we&apos;ve got your order</h2>
-          <p>We&apos;ve emailed you a copy and will be in touch shortly to confirm availability and the final price. Nothing has been charged.</p>
+          <p>We&apos;ve emailed you a copy and will be in touch shortly to confirm availability and pricing. Nothing has been charged.</p>
           <Link className="btn" href="/">Back to home</Link>
         </div>
       </section>
@@ -83,14 +79,13 @@ export default function CartClient() {
             <div className="cart-row" key={item.boardId}>
               <div className="cart-row-info">
                 <p className="cart-row-name">{item.name}</p>
-                <p className="cart-row-price">{money(item.pricePerHead)} per head</p>
+                <p className="cart-row-price">{item.heads} {item.heads === 1 ? 'guest' : 'guests'}</p>
               </div>
               <div className="stepper" role="group" aria-label={`Heads for ${item.name}`}>
                 <button type="button" onClick={() => setHeads(item.boardId, item.heads - 1)} aria-label="Decrease heads">&minus;</button>
                 <span>{item.heads}</span>
                 <button type="button" onClick={() => setHeads(item.boardId, item.heads + 1)} aria-label="Increase heads">+</button>
               </div>
-              <p className="cart-row-total">{money(item.pricePerHead * item.heads)}</p>
               <button type="button" className="cart-remove" onClick={() => removeItem(item.boardId)} aria-label={`Remove ${item.name}`}>
                 Remove
               </button>
@@ -100,12 +95,8 @@ export default function CartClient() {
 
         <div className="cart-summary">
           <div>
-            <span>Heads, total</span>
+            <span>Guests, total</span>
             <span>{itemCount}</span>
-          </div>
-          <div className="cart-summary-total">
-            <span>Estimated total</span>
-            <span>{money(subtotal)}</span>
           </div>
         </div>
 
@@ -147,10 +138,10 @@ export default function CartClient() {
             <p className="enquiry-error" role="alert">{error}</p>
           )}
           <button className="btn" type="submit" disabled={status === 'sending' || !hydrated}>
-            {status === 'sending' ? 'Sending…' : `Send order · ${money(subtotal)}`}
+            {status === 'sending' ? 'Sending…' : 'Send order request'}
           </button>
           <p className="checkout-notice">
-            No payment is taken online. We&apos;ll confirm availability and the final price by email or phone before your event.
+            No payment is taken online. We&apos;ll confirm availability and pricing by email or phone before your event.
           </p>
         </form>
       </div>

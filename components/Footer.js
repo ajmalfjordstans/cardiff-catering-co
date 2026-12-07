@@ -11,7 +11,9 @@ export default function Footer() {
         </div>
         <div>
           <h3>Explore</h3>
-          <p><Link href="/#services">Our services</Link></p>
+          <p><Link href="/event-catering">Event catering</Link></p>
+          <p><Link href="/corporate-catering">Corporate catering</Link></p>
+          <p><Link href="/private-chef-hire">Private chef hire</Link></p>
           <p><Link href="/#menu">Finger buffet menu</Link></p>
           <p><Link href="/#gallery">Gallery</Link></p>
           <p><Link href="/#about">About us</Link></p>

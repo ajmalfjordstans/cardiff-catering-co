@@ -4,10 +4,6 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useS
 
 const STORAGE_KEY = 'cardiff_catering_cart';
 
-function itemTotal(item) {
-  return item.pricePerHead * item.heads;
-}
-
 function reducer(state, action) {
   switch (action.type) {
     case 'LOAD':
@@ -74,16 +70,11 @@ export function CartProvider({ children }) {
   const removeItem = useCallback((boardId) => dispatch({ type: 'REMOVE', boardId }), []);
   const clearCart = useCallback(() => dispatch({ type: 'CLEAR' }), []);
 
-  const { itemCount, subtotal } = useMemo(() => {
-    return {
-      itemCount: items.reduce((s, i) => s + i.heads, 0),
-      subtotal: items.reduce((s, i) => s + itemTotal(i), 0),
-    };
-  }, [items]);
+  const itemCount = useMemo(() => items.reduce((s, i) => s + i.heads, 0), [items]);
 
   const value = useMemo(
-    () => ({ items, addItem, setHeads, removeItem, clearCart, itemCount, subtotal, hydrated }),
-    [items, addItem, setHeads, removeItem, clearCart, itemCount, subtotal, hydrated]
+    () => ({ items, addItem, setHeads, removeItem, clearCart, itemCount, hydrated }),
+    [items, addItem, setHeads, removeItem, clearCart, itemCount, hydrated]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

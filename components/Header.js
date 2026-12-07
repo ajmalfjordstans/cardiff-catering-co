@@ -86,7 +86,7 @@ export default function Header() {
               <ul>
                 {services.map((sv) => (
                   <li key={sv.slug}>
-                    <Link href={`/?service=${sv.slug}#contact`} onClick={close}>
+                    <Link href={`/${sv.slug}`} onClick={close}>
                       {sv.label}
                       <span className="primary-grid-arrow">&rarr;</span>
                     </Link>

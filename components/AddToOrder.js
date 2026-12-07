@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { useCart } from '@/context/CartContext';
 
-export default function AddToOrder({ boardId, name, pricePerHead }) {
+export default function AddToOrder({ boardId, name }) {
   const { addItem } = useCart();
   const [heads, setHeads] = useState(10);
   const [justAdded, setJustAdded] = useState(false);
@@ -14,7 +14,7 @@ export default function AddToOrder({ boardId, name, pricePerHead }) {
   }
 
   function handleAdd() {
-    addItem({ boardId, name, pricePerHead, heads });
+    addItem({ boardId, name, heads });
     setJustAdded(true);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setJustAdded(false), 1400);

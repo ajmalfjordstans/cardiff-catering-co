@@ -76,6 +76,22 @@ export async function POST(request) {
   </table>`;
   const linesText = lines.map((l) => `- ${l.name}: ${l.heads} × ${money(l.pricePerHead)} = ${money(l.total)}`).join('\n');
 
+  // Customer copy: what they ordered, without prices (pricing is confirmed with the quote).
+  const guests = (n) => `${n} ${n === 1 ? 'guest' : 'guests'}`;
+  const customerRowsHtml = lines
+    .map(
+      (l) => `<tr>
+      <td style="padding:8px 0;border-bottom:1px solid #2a251e">${esc(l.name)}</td>
+      <td style="padding:8px 0;border-bottom:1px solid #2a251e;text-align:right;white-space:nowrap">${guests(l.heads)}</td>
+    </tr>`
+    )
+    .join('');
+  const customerTableHtml = `<table style="width:100%;font-family:Arial,sans-serif;font-size:15px;color:#d9d1bf;border-collapse:collapse">
+    ${customerRowsHtml}
+    <tr><td style="padding:10px 0 0;color:#F1EBDD"><strong>Guests, total</strong></td><td style="padding:10px 0 0;text-align:right;color:#C6A46A"><strong>${heads}</strong></td></tr>
+  </table>`;
+  const customerLinesText = lines.map((l) => `- ${l.name}: ${guests(l.heads)}`).join('\n');
+
   const { transporter, from, to } = mail;
   try {
     // 1. The order to the business inbox; Reply goes to the customer.
@@ -83,7 +99,7 @@ export async function POST(request) {
       from,
       to,
       replyTo: { name, address: email },
-      subject: `New order: ${heads} heads for ${when} — ${name}`,
+      subject: `New order: ${heads} guests for ${when} — ${name}`,
       text:
         `New finger buffet order from the website\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\n` +
         `Event date: ${when}\nVenue / delivery address: ${venue}\n\n${linesText}\n\nHeads, total: ${heads}\n` +
@@ -110,15 +126,15 @@ export async function POST(request) {
       subject: 'We’ve received your order — Cardiff Catering Company',
       text:
         `Hi ${firstName},\n\nThank you for your order for ${when}. We've received it and will get back to you ` +
-        `as soon as possible to confirm availability and the final price. Nothing has been charged.\n\n` +
-        `${linesText}\n\nHeads, total: ${heads}\nEstimated total: ${money(total)}\n\n` +
+        `as soon as possible to confirm availability and pricing. Nothing has been charged.\n\n` +
+        `${customerLinesText}\n\nGuests, total: ${heads}\n\n` +
         `If anything is urgent, call us on 07340 345288.\n\nCardiff Catering Company\n`,
       html: layout(`
   <h2 style="margin:0 0 16px;font-weight:normal;font-size:24px;color:#F1EBDD">Thank you, ${esc(firstName)}</h2>
   <p style="margin:0 0 18px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#d9d1bf">
-    We’ve received your order for <strong style="color:#F1EBDD">${esc(when)}</strong> and will get back to you as soon as possible to confirm availability and the final price. Nothing has been charged.
+    We’ve received your order for <strong style="color:#F1EBDD">${esc(when)}</strong> and will get back to you as soon as possible to confirm availability and pricing. Nothing has been charged.
   </p>
-  ${tableHtml}
+  ${customerTableHtml}
   <p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#d9d1bf">
     If anything is urgent, call us on <a style="color:#C6A46A" href="tel:+447340345288">07340 345288</a>.
   </p>`),

@@ -1,6 +1,23 @@
 /** @type {import('next').NextConfig} */
+
+// Old site (Webador) addresses that Google has indexed. Permanent redirects keep their
+// rankings and any shared links pointing at the right part of the new site.
+const OLD_URLS = [
+  ['/about', '/#about'],
+  ['/about-us', '/#about'],
+  ['/catering-services', '/#services'],
+  ['/gallery', '/#gallery'],
+  ['/contact', '/#contact'],
+  ['/menus', '/#menu'],
+  ['/finger-buffet-menus', '/#menu'],
+  ['/product/:path*', '/#menu'],
+];
+
 const nextConfig = {
   agentRules: false,
+  async redirects() {
+    return OLD_URLS.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
 };
 
 export default nextConfig;

@@ -24,7 +24,6 @@ const JSON_LD = {
       image: `${ASSET_URL}/opengraph-image.jpg`,
       telephone: '+447340345288',
       email: 'info@cardiffcatering.co.uk',
-      priceRange: '£8.50–£12.50 per head',
       address: { '@type': 'PostalAddress', addressLocality: 'Cardiff', addressRegion: 'Wales', addressCountry: 'GB' },
       areaServed: { '@type': 'City', name: 'Cardiff' },
       sameAs: ['https://www.instagram.com/chef_jackjones/'],
@@ -35,9 +34,9 @@ const JSON_LD = {
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Event catering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Corporate catering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Private chef hire' } },
-          { '@type': 'Offer', name: 'Finger buffet menu one', price: '8.50', priceCurrency: 'GBP', unitText: 'per head' },
-          { '@type': 'Offer', name: 'Finger buffet menu two', price: '10.00', priceCurrency: 'GBP', unitText: 'per head' },
-          { '@type': 'Offer', name: 'Finger buffet menu three', price: '12.50', priceCurrency: 'GBP', unitText: 'per head' },
+          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu one' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu two' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu three' } },
         ],
       },
     },
@@ -80,6 +79,15 @@ const GALLERY_PHOTOS = [
   { src: '/photos/buffet-2.jpg', area: 'f-l', alt: 'Finger buffet spread with spring rolls and sandwiches', caption: 'Finger buffet spread' },
   { src: '/photos/buffet-3.jpg', area: 'f-m', alt: 'Afternoon tea stand with cakes and pastries', caption: 'Afternoon tea' },
 ];
+
+// Services rows: each opens its own page; Enquire jumps to the form with the service preselected.
+const SERVICES_ROWS = [
+  { slug: 'event-catering', label: 'Event catering', photo: '/photos/home-4.png', text: 'Weddings from canapés to a sit-down meal, corporate events, birthdays, hen and stag dos.' },
+  { slug: 'corporate-catering', label: 'Corporate catering', photo: '/photos/about-1.jpg', text: 'Meetings, conferences, seminars and company celebrations, delivered hot to your door.' },
+  { slug: 'private-chef-hire', label: 'Private chef hire', photo: '/photos/home-3.png', text: 'A private chef in your own home for birthdays, hen dos, canapés, Sunday roasts and afternoon tea.' },
+];
+
+const CATERING_STYLES = ['BBQ', 'Wood-fired pizza oven', 'Finger buffets', 'Hot buffets', 'Breakfast buffets'];
 
 export default function HomePage() {
   return (
@@ -153,24 +161,22 @@ export default function HomePage() {
             <h2>Catering, your way</h2>
           </Reveal>
           <Reveal as="div" className="svc-rows">
-            <Link href="/?service=event-catering#contact">
-              <h3>Event catering</h3>
-              <p>Bespoke catering for weddings, birthdays and celebrations, built around fresh, local ingredients.</p>
-              <span className="enquire-btn">Enquire</span>
-              <Image className="svc-photo" src="/photos/home-4.png" alt="" width={150} height={105} />
-            </Link>
-            <Link href="/?service=corporate-catering#contact">
-              <h3>Corporate catering</h3>
-              <p>Tailored menus for meetings, conferences and corporate breakfasts, delivered on time, every time.</p>
-              <span className="enquire-btn">Enquire</span>
-              <Image className="svc-photo" src="/photos/about-1.jpg" alt="" width={150} height={105} />
-            </Link>
-            <Link href="/?service=private-chef-hire#contact">
-              <h3>Private chef hire</h3>
-              <p>A personalised dining experience in your own home, with an exceptional chef at the stove.</p>
-              <span className="enquire-btn">Enquire</span>
-              <Image className="svc-photo" src="/photos/home-3.png" alt="" width={150} height={105} />
-            </Link>
+            {SERVICES_ROWS.map((r) => (
+              <div className="svc-row" key={r.slug}>
+                <h3><Link className="svc-link" href={`/${r.slug}`}>{r.label}</Link></h3>
+                <p>{r.text} <span className="svc-more" aria-hidden="true">More info &rarr;</span></p>
+                <Link className="enquire-btn" href={`/?service=${r.slug}#contact`} aria-label={`Enquire about ${r.label.toLowerCase()}`}>Enquire</Link>
+                <Image className="svc-photo" src={r.photo} alt="" width={150} height={105} />
+              </div>
+            ))}
+          </Reveal>
+          <Reveal as="div" className="styles-strip">
+            <span className="kicker">Catering styles</span>
+            <ul>
+              {CATERING_STYLES.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>
@@ -179,7 +185,7 @@ export default function HomePage() {
         <div className="wrap">
           <Reveal as="div" className="section-head">
             <span className="kicker">Finger buffet menu</span>
-            <h2>Three boards, priced per head</h2>
+            <h2>Three boards to choose from</h2>
             <p>A selection of tasty finger foods perfect for informal gatherings and events — all boards can be adapted for vegetarian, vegan, gluten-free and other dietary requirements.</p>
           </Reveal>
 
@@ -191,8 +197,8 @@ export default function HomePage() {
                 <h3>Finger buffet menu one</h3>
                 <p className="items">Selection of 3 types of sandwich<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli<span className="sep">·</span>fruit platter.</p>
                 <div className="price-tag">
-                  <div className="price-main"><b>£8.50</b><span>per head</span></div>
-                  <AddToOrder boardId="board-1" name="Finger buffet menu one" pricePerHead={8.5} />
+                  <span className="price-main">Guests</span>
+                  <AddToOrder boardId="board-1" name="Finger buffet menu one" />
                 </div>
               </div>
             </Reveal>
@@ -204,8 +210,8 @@ export default function HomePage() {
                 <h3>Finger buffet menu two</h3>
                 <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter.</p>
                 <div className="price-tag">
-                  <div className="price-main"><b>£10.00</b><span>per head</span></div>
-                  <AddToOrder boardId="board-2" name="Finger buffet menu two" pricePerHead={10} />
+                  <span className="price-main">Guests</span>
+                  <AddToOrder boardId="board-2" name="Finger buffet menu two" />
                 </div>
               </div>
             </Reveal>
@@ -217,8 +223,8 @@ export default function HomePage() {
                 <h3>Finger buffet menu three</h3>
                 <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>tandoori or peri peri chicken platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>cheese and pineapple skewers<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter<span className="sep">·</span>mini desserts platter.</p>
                 <div className="price-tag">
-                  <div className="price-main"><b>£12.50</b><span>per head</span></div>
-                  <AddToOrder boardId="board-3" name="Finger buffet menu three" pricePerHead={12.5} />
+                  <span className="price-main">Guests</span>
+                  <AddToOrder boardId="board-3" name="Finger buffet menu three" />
                 </div>
               </div>
             </Reveal>

@@ -7,7 +7,7 @@ import './globals.css';
 
 const SITE_NAME = 'Cardiff Catering Company';
 const DESCRIPTION =
-  'Family-owned caterer in Cardiff, Wales. Event and wedding catering, corporate catering, private chef hire and finger buffets from £8.50 per head, made with fresh, local ingredients.';
+  'Family-owned caterer in Cardiff, Wales. Event and wedding catering, corporate catering, private chef hire and finger buffets, made with fresh, local ingredients.';
 
 export const metadata = {
   metadataBase: new URL(ASSET_URL),

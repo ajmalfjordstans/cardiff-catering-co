@@ -1,6 +1,11 @@
 import { SITE_URL } from '@/lib/site';
+import { SERVICE_ORDER } from '@/lib/servicePages';
 
-// Single-page site: the other routes (/about, /menus, /contact…) redirect to sections of /.
+// Home plus the three service pages. Other old addresses redirect (see next.config.mjs).
 export default function sitemap() {
-  return [{ url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 1 }];
+  const now = new Date();
+  return [
+    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'monthly', priority: 1 },
+    ...SERVICE_ORDER.map((slug) => ({ url: `${SITE_URL}/${slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 })),
+  ];
 }
