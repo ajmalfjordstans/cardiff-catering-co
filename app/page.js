@@ -1,131 +1,183 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
+import ScrollCookHero from '@/components/ScrollCookHero';
+import AddToOrder from '@/components/AddToOrder';
+import GalleryLightbox from '@/components/GalleryLightbox';
+
+/* home-2/3/4.png and home-band.png have a solid black band baked into the top of the
+   file, invisible only when cropped via object-fit: cover in a fixed-height container
+   (hero/mosaic). Shown at their natural aspect ratio in an uncropped masonry grid, that
+   band is visible, so the gallery sticks to the cleanly-shot photos instead. */
+const GALLERY_PHOTOS = [
+  { src: '/photos/buffet-3.jpg', alt: 'Tiered stand of petit fours and desserts', width: 1000, height: 1329 },
+  { src: '/photos/about-1.jpg', alt: 'Chef plating roasted potatoes and sausages', width: 1290, height: 882 },
+  { src: '/photos/buffet-1.jpg', alt: 'Tray of finger sandwiches', width: 1000, height: 1307 },
+  { src: '/photos/about-2.jpg', alt: 'Fresh scallops served on the half shell', width: 1290, height: 1706 },
+  { src: '/photos/buffet-2.jpg', alt: 'Platters of sausage rolls, spring rolls and samosas', width: 1000, height: 1343 },
+];
 
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <div className="hero-grid">
-          <div className="hero-copy-wrap wrap">
-            <h1 className="hero-in">Great food from a Cardiff kitchen</h1>
-            <p className="tagline hero-in hero-in-delay-1">
-              Fresh, local, family-cooked catering for weddings, offices and everything between — ten years of feeding Cardiff well.
-            </p>
-            <div className="cta-row hero-in hero-in-delay-2">
-              <Link className="btn on-dark" href="/contact">Book your event</Link>
-              <Link className="link-arrow" href="/finger-buffet-menus" style={{ color: 'var(--cream-white)', borderColor: 'var(--brass)' }}>
-                View the finger buffet menus
-              </Link>
-            </div>
-          </div>
-          <div className="hero-photo hero-in hero-in-delay-2">
-            <Image
-              src="/photos/home-2.png"
-              alt="Chef grilling meat and sausages on an outdoor charcoal grill"
-              fill
-              sizes="(max-width: 860px) 100vw, 45vw"
-              priority
-            />
-          </div>
-        </div>
-        <div className="stamp-row hero-in hero-in-delay-3">
-          <div className="stamp"><b>10+ yrs</b><span>Family-run in Cardiff</span></div>
-          <div className="stamp"><b>Welsh suppliers</b><span>Farmers Pantry &amp; Ashtons</span></div>
-          <div className="stamp"><b>Wood-fired</b><span>Pizza cooked on site</span></div>
-          <div className="stamp"><b>Any diet</b><span>Veggie, vegan, gluten-free</span></div>
+      <div id="top" />
+      <ScrollCookHero />
+
+      <section id="food">
+        <div className="wrap">
+          <Reveal as="div" className="section-head">
+            <span className="kicker">Our food</span>
+            <h2>An experience worth savouring</h2>
+            <p>Beautifully prepared food, thoughtfully presented and made to bring people together.</p>
+          </Reveal>
+          <Reveal as="div" className="food-mosaic stagger">
+            <div className="photo"><Image src="/photos/home-2.png" alt="Chef grilling meat and sausages on an outdoor charcoal grill" fill sizes="(max-width: 860px) 100vw, 50vw" /></div>
+            <div className="photo"><Image src="/photos/buffet-3.jpg" alt="Tiered stand of petit fours and desserts" fill sizes="(max-width: 860px) 50vw, 25vw" /></div>
+            <div className="photo"><Image src="/photos/about-2.jpg" alt="Fresh scallops served on the half shell" fill sizes="(max-width: 860px) 50vw, 25vw" /></div>
+            <div className="photo"><Image src="/photos/buffet-1.jpg" alt="Tray of finger sandwiches" fill sizes="(max-width: 860px) 50vw, 25vw" /></div>
+            <div className="photo"><Image src="/photos/home-4.png" alt="Plated fine dining main course" fill sizes="(max-width: 860px) 50vw, 35vw" /></div>
+          </Reveal>
         </div>
       </section>
 
-      <section>
+      <section className="band-quote">
+        <Image src="/photos/home-band.png" alt="" fill sizes="100vw" style={{ objectPosition: 'center 15%' }} />
+        <Reveal as="h2">Served with pride. Remembered long after.</Reveal>
+      </section>
+
+      <section id="services">
         <div className="wrap">
           <Reveal as="div" className="section-head">
-            <span className="kicker">What we do</span>
-            <h2>Catering for every occasion</h2>
+            <span className="kicker">Our services</span>
+            <h2>Catering, your way</h2>
           </Reveal>
-          <Reveal as="div" className="services-list stagger">
-            <div className="service-row">
-              <svg className="mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M7 4v12a3 3 0 003 3v11M11 4v12M15 4v12M26 4c-5 0-5 7-5 7v19"/></svg>
+          <Reveal as="div" className="svc-rows">
+            <Link href="/#contact">
               <h3>Event catering</h3>
               <p>Bespoke catering for weddings, birthdays and celebrations, built around fresh, local ingredients.</p>
-              <Link className="link-arrow" href="/contact">Enquire</Link>
-            </div>
-            <div className="service-row">
-              <svg className="mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="6" y="10" width="22" height="20" /><path d="M12 10V6h10v4M12 17h2M20 17h2M12 22h2M20 22h2"/></svg>
+              <span className="link-arrow">Enquire</span>
+              <Image className="svc-photo" src="/photos/home-4.png" alt="" width={150} height={105} />
+            </Link>
+            <Link href="/#contact">
               <h3>Corporate catering</h3>
               <p>Tailored menus for meetings, conferences and corporate breakfasts, delivered on time, every time.</p>
-              <Link className="link-arrow" href="/contact">Enquire</Link>
-            </div>
-            <div className="service-row">
-              <svg className="mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M17 4c-4 0-6 3-6 6 0 2 1 3 2 4h8c1-1 2-2 2-4 0-3-2-6-6-6z"/><path d="M14 14v4h6v-4M17 22v8"/></svg>
+              <span className="link-arrow">Enquire</span>
+              <Image className="svc-photo" src="/photos/about-1.jpg" alt="" width={150} height={105} />
+            </Link>
+            <Link href="/#contact">
               <h3>Private chef hire</h3>
               <p>A personalised dining experience in your own home, with an exceptional chef at the stove.</p>
-              <Link className="link-arrow" href="/contact">Enquire</Link>
-            </div>
+              <span className="link-arrow">Enquire</span>
+              <Image className="svc-photo" src="/photos/home-3.png" alt="" width={150} height={105} />
+            </Link>
           </Reveal>
         </div>
       </section>
 
-      <hr className="rule" />
+      <section id="about" className="band">
+        <div className="wrap about-grid">
+          <Reveal>
+            <span className="kicker">About us</span>
+            <h2>Cooking Cardiff proud since day one</h2>
+            <p>Cardiff Catering Co. is a family-owned business dedicated to providing exceptional catering services in Cardiff and the surrounding areas. With over 10 years of experience in the industry, we are committed to creating delicious dishes using the freshest ingredients sourced locally.</p>
+            <p>From intimate private dinners to full-scale corporate events, we bring the same care and attention to every plate we serve.</p>
+            <Link className="btn on-dark" href="/#contact">Talk to us</Link>
+          </Reveal>
+          <Reveal as="div" className="about-photos stagger">
+            <div className="photo">
+              <Image src="/photos/about-1.jpg" alt="Chef plating roasted potatoes and sausages" fill sizes="(max-width: 860px) 50vw, 25vw" />
+            </div>
+            <div className="photo">
+              <Image src="/photos/about-2.jpg" alt="Fresh scallops served on the half shell" fill sizes="(max-width: 860px) 50vw, 25vw" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <section>
         <div className="wrap">
-          <Reveal as="div" className="section-head">
-            <span className="kicker">Our menus</span>
-            <h2>Explore what we serve</h2>
-          </Reveal>
-          <Reveal as="div" className="menu-category-grid stagger">
-            <div className="menu-category">
-              <div className="photo">
-                <Image src="/photos/buffet-1.jpg" alt="Tray of finger sandwiches" fill sizes="(max-width: 860px) 100vw, 33vw" />
-              </div>
-              <div className="body">
-                <h3>Finger buffet</h3>
-                <p>A selection of tasty finger foods perfect for informal gatherings and events.</p>
-                <Link className="link-arrow" href="/finger-buffet-menus">See menus from £8.50pp</Link>
-              </div>
-            </div>
-            <div className="menu-category">
-              <div className="photo">
-                <Image src="/photos/home-3.png" alt="Hot buffet trays of rice and sauces" fill sizes="(max-width: 860px) 100vw, 33vw" />
-              </div>
-              <div className="body">
-                <h3>Hot buffet</h3>
-                <p>Hearty, satisfying hot dishes, ideal for larger events and celebrations.</p>
-                <Link className="link-arrow" href="/contact">Ask about hot buffet</Link>
-              </div>
-            </div>
-            <div className="menu-category">
-              <div className="photo">
-                <Image src="/photos/home-4.png" alt="Plated fine dining main course" fill sizes="(max-width: 860px) 100vw, 33vw" />
-              </div>
-              <div className="body">
-                <h3>Corporate breakfast</h3>
-                <p>Start the day right with delicious, energising breakfast spreads for the office.</p>
-                <Link className="link-arrow" href="/contact">Ask about breakfast</Link>
-              </div>
-            </div>
+          <h3 style={{ marginBottom: 6 }}>Why Cardiff Catering Co.</h3>
+          <Reveal as="ul" className="ledger-list">
+            <li><span>Experience</span><span>10+ years</span></li>
+            <li><span>Ingredients</span><span>Local &amp; Welsh</span></li>
+            <li><span>Oven</span><span>Wood-fired</span></li>
+            <li><span>Diets</span><span>All catered for</span></li>
+            <li><span>Service</span><span>Event · corporate · private</span></li>
           </Reveal>
         </div>
       </section>
 
-      <section className="photo-band">
-        <Image
-          src="/photos/home-band.png"
-          alt="Tiered dessert stand with pavlovas and berries"
-          fill
-          sizes="100vw"
-          style={{ objectPosition: 'center 20%' }}
-        />
+      <section id="menu">
+        <div className="wrap">
+          <Reveal as="div" className="section-head">
+            <span className="kicker">Finger buffet menu</span>
+            <h2>Three boards, priced per head</h2>
+            <p>A selection of tasty finger foods perfect for informal gatherings and events — all boards can be adapted for vegetarian, vegan, gluten-free and other dietary requirements.</p>
+          </Reveal>
+
+          <div className="dish-rows">
+            <Reveal as="div" className="dish-row">
+              <div className="dish-photo"><Image src="/photos/buffet-1.jpg" alt="Tray of finger sandwiches" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <div>
+                <span className="tier-no">Board No. 1</span>
+                <h3>Finger buffet menu one</h3>
+                <p className="items">Selection of 3 types of sandwich<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli<span className="sep">·</span>fruit platter.</p>
+                <div className="price-tag" style={{ display: 'inline-block' }}>
+                  <b>£8.50</b>
+                  <span>Per head</span>
+                  <AddToOrder boardId="board-1" name="Finger buffet menu one" pricePerHead={8.5} />
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal as="div" className="dish-row">
+              <div className="dish-photo"><Image src="/photos/buffet-2.jpg" alt="Platters of sausage rolls, spring rolls and samosas" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <div>
+                <span className="tier-no">Board No. 2</span>
+                <h3>Finger buffet menu two</h3>
+                <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter.</p>
+                <div className="price-tag" style={{ display: 'inline-block' }}>
+                  <b>£10.00</b>
+                  <span>Per head</span>
+                  <AddToOrder boardId="board-2" name="Finger buffet menu two" pricePerHead={10} />
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal as="div" className="dish-row">
+              <div className="dish-photo"><Image src="/photos/buffet-3.jpg" alt="Tiered stand of petit fours and desserts" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <div>
+                <span className="tier-no">Board No. 3</span>
+                <h3>Finger buffet menu three</h3>
+                <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>tandoori or peri peri chicken platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>cheese and pineapple skewers<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter<span className="sep">·</span>mini desserts platter.</p>
+                <div className="price-tag" style={{ display: 'inline-block' }}>
+                  <b>£12.50</b>
+                  <span>Per head</span>
+                  <AddToOrder boardId="board-3" name="Finger buffet menu three" pricePerHead={12.5} />
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          <p style={{ marginTop: 28 }} className="tagline">All boards can be adapted for vegetarian, vegan, gluten-free and other dietary requirements — just let us know when booking. Ask us too about hot buffet and corporate breakfast spreads.</p>
+        </div>
       </section>
 
-      <section className="band">
-        <div className="wrap about-grid">
-          <Reveal>
-            <span className="kicker">Fresh, local, delicious</span>
-            <h2>Sourced from trusted Welsh suppliers</h2>
-            <p>We work closely with Farmers Pantry Butchers, Ashtons Fishmongers and local veg suppliers to bring fresh, seasonal variety to every menu — plus our wood-fired oven for pizza cooked on site.</p>
-            <Link className="btn on-dark" href="/about">About us</Link>
+      <section id="gallery" className="band">
+        <div className="wrap">
+          <Reveal as="div" className="section-head">
+            <span className="kicker">Gallery</span>
+            <h2>The kitchen&apos;s work</h2>
+          </Reveal>
+          <GalleryLightbox photos={GALLERY_PHOTOS} />
+        </div>
+      </section>
+
+      <section id="kind">
+        <div className="wrap">
+          <Reveal as="div" className="section-head">
+            <span className="kicker">Kind words</span>
+            <h2>What clients say</h2>
           </Reveal>
           <Reveal className="testimonial">
             <p className="quote">&ldquo;Fantastic food, will definitely be ordering again.&rdquo;</p>
@@ -151,18 +203,51 @@ export default function HomePage() {
             </details>
             <details className="faq-item">
               <summary>What is your booking process?</summary>
-              <p>Get in touch via our <Link href="/contact" className="link-arrow">contact form</Link> with your event details, and we&apos;ll come back to you with a tailored quote.</p>
+              <p>Get in touch via the <Link href="/#contact" className="link-arrow">enquiry form</Link> below with your event details, and we&apos;ll come back to you with a tailored quote.</p>
             </details>
           </Reveal>
         </div>
       </section>
 
-      <section style={{ textAlign: 'left' }}>
-        <Reveal className="wrap">
-          <h2>Ready to book your event?</h2>
-          <p>Fill out a short form and we&apos;ll get back to you as soon as possible.</p>
-          <Link className="btn" href="/contact">Contact us</Link>
-        </Reveal>
+      <section id="contact">
+        <div className="wrap">
+          <Reveal as="div" className="section-head">
+            <span className="kicker">Enquire</span>
+            <h2>Let&apos;s plan your event</h2>
+            <p>Have a question or ready to book our services? Fill out the form below and we&apos;ll get back to you as soon as possible.</p>
+          </Reveal>
+          <div className="contact-grid">
+            <Reveal as="form" className="enquiry" action="#" method="post">
+              <div>
+                <label htmlFor="name">Name *</label>
+                <input id="name" name="name" type="text" required />
+              </div>
+              <div>
+                <label htmlFor="email">Email address *</label>
+                <input id="email" name="email" type="email" required />
+              </div>
+              <div>
+                <label htmlFor="message">Message *</label>
+                <textarea id="message" name="message" rows={6} required />
+              </div>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 500, textTransform: 'none', letterSpacing: 0 }}>
+                <input type="checkbox" name="copy" style={{ width: 'auto' }} /> Send me a copy
+              </label>
+              <button className="btn" type="submit">Submit</button>
+            </Reveal>
+            <Reveal>
+              <div className="contact-card">
+                <h3>Cardiff Catering Co.</h3>
+                <p>Serving Cardiff and the surrounding areas.</p>
+                <p>Cardiff, Wales, UK</p>
+              </div>
+              <div className="contact-card">
+                <h3>Prefer to plan ahead?</h3>
+                <p>Browse our <Link href="/#menu" className="link-arrow">finger buffet menus</Link> or see the <Link href="/#food" className="link-arrow">food gallery</Link> before you get in touch.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
       </section>
     </>
   );

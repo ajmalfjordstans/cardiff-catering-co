@@ -11,13 +11,15 @@ export default function Footer() {
         </div>
         <div>
           <h3>Explore</h3>
-          <p><Link href="/menus">Menus</Link></p>
-          <p><Link href="/finger-buffet-menus">Finger buffet menus</Link></p>
-          <p><Link href="/about">About us</Link></p>
+          <p><Link href="/#food">Our food</Link></p>
+          <p><Link href="/#services">Our services</Link></p>
+          <p><Link href="/#menu">Finger buffet menu</Link></p>
+          <p><Link href="/#gallery">Gallery</Link></p>
+          <p><Link href="/#about">About us</Link></p>
         </div>
         <div>
           <h3>Get in touch</h3>
-          <p><Link href="/contact">Contact form</Link></p>
+          <p><Link href="/#contact">Contact form</Link></p>
           <p>Cardiff, Wales, UK</p>
         </div>
       </div>

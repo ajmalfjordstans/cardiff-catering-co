@@ -17,7 +17,7 @@ export default function CartClient() {
           <span className="kicker">Your order</span>
           <h2>Nothing added yet</h2>
           <p>Browse the finger buffet boards and add the ones you&apos;d like a quote for.</p>
-          <Link className="btn" href="/finger-buffet-menus">View finger buffet menus</Link>
+          <Link className="btn" href="/#menu">View finger buffet menus</Link>
         </div>
       </section>
     );
@@ -62,7 +62,7 @@ export default function CartClient() {
             Checkout
           </button>
           <p className="checkout-notice">
-            Online ordering isn&apos;t available yet — this is an estimate only. <Link className="link-arrow" href="/contact">Contact us</Link> with these details and we&apos;ll turn it into a proper quote.
+            Online ordering isn&apos;t available yet — this is an estimate only. <Link className="link-arrow" href="/#contact">Contact us</Link> with these details and we&apos;ll turn it into a proper quote.
           </p>
         </div>
       </div>

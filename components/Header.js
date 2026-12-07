@@ -2,20 +2,20 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useCart, useCartBump } from '@/context/CartContext';
 
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/menus', label: 'Menus' },
-  { href: '/finger-buffet-menus', label: 'Finger Buffet' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/#top', label: 'Home' },
+  { href: '/#food', label: 'Food' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#menu', label: 'Menu' },
+  { href: '/#gallery', label: 'Gallery' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
 export default function Header() {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const { itemCount } = useCart();
   const bump = useCartBump();
@@ -52,7 +52,7 @@ export default function Header() {
             <ul className="primary-grid">
               {links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className={pathname === l.href ? 'active' : ''} onClick={close}>
+                  <Link href={l.href} onClick={close}>
                     {l.label}
                     <span className="primary-grid-arrow">&rarr;</span>
                   </Link>
@@ -70,7 +70,7 @@ export default function Header() {
                 </span>
                 <span className="primary-grid-arrow">&rarr;</span>
               </Link>
-              <Link className="btn on-dark" href="/contact" onClick={close}>
+              <Link className="btn on-dark" href="/#contact" onClick={close}>
                 Book now
               </Link>
             </div>
@@ -83,7 +83,7 @@ export default function Header() {
               </svg>
               {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
             </Link>
-            <Link className="btn" href="/contact">
+            <Link className="btn" href="/#contact">
               Book now
             </Link>
             <button
