@@ -121,37 +121,41 @@ export default function HomePage() {
             <p>Cardiff Catering Company is a family-owned business dedicated to providing exceptional catering services in Cardiff and the surrounding areas. With over 10 years of experience in the industry, we are committed to creating delicious dishes using the freshest ingredients sourced locally.</p>
             <Link className="btn on-dark" href="/#contact">Book Now</Link>
           </Reveal>
-          <Reveal as="div" className="about-photos stagger">
-            <div className="photo p1">
-              <Image src="/gallery/chef-live-fire-grill.jpg" alt="Chef cooking over a live-fire grill" fill sizes="(max-width: 860px) 50vw, 22vw" />
-            </div>
-            <div className="photo p2">
-              <Image src="/photos/about-1.jpg" alt="Chef pouring sauce over plated roasted potatoes" fill sizes="(max-width: 860px) 50vw, 22vw" />
-            </div>
-            <div className="photo p3">
-              <Image src="/gallery/roast-pork-gravy.jpg" alt="Gravy poured over roast pork, sprouts and potatoes" fill sizes="(max-width: 860px) 50vw, 22vw" />
-            </div>
+          <Reveal as="div" className="about-photo">
+            <Image src="/gallery/chef-live-fire-grill.jpg" alt="Chef cooking over a live-fire grill" fill sizes="(max-width: 860px) 100vw, 40vw" />
           </Reveal>
         </div>
       </section>
 
-      <section id="kind">
+      <section>
         <div className="wrap">
-          <Reveal as="div" className="section-head">
-            <span className="kicker">Kind words</span>
-            <h2>What clients say</h2>
-          </Reveal>
-          <Reveal className="testimonial">
-            <p className="quote">&ldquo;Fantastic food, will definitely be ordering again.&rdquo;</p>
-            <p className="by">Almanita Weston</p>
+          <h3 style={{ marginBottom: 6 }}>Why Cardiff Catering Company</h3>
+          <Reveal as="ul" className="ledger-list">
+            <li><span>Experience</span><span>10+ years</span></li>
+            <li><span>Ingredients</span><span>Local &amp; Welsh</span></li>
+            <li><span>Oven</span><span>Wood-fired</span></li>
+            <li><span>Diets</span><span>All catered for</span></li>
+            <li><span>Service</span><span>Event · corporate · private</span></li>
           </Reveal>
         </div>
+      </section>
+
+      <section id="kind" className="band-quote">
+        <Image src="/photos/home-band.png" alt="" fill sizes="100vw" style={{ objectPosition: 'center 55%' }} />
+        <Reveal as="div" className="band-quote-inner">
+          <span className="kicker">Kind words</span>
+          <h2>Served with pride. Remembered long after.</h2>
+          <div className="testimonial">
+            <p className="quote">&ldquo;Fantastic food, will definitely be ordering again.&rdquo;</p>
+            <p className="by">Almanita Weston</p>
+          </div>
+        </Reveal>
       </section>
 
       <section id="gallery">
         <div className="wrap">
           <Reveal as="div" className="section-head">
-            <span className="kicker">Our food</span>
+            <span className="kicker">Chef&rsquo;s gallery</span>
             <h2>An experience worth savouring</h2>
             <p>Beautifully prepared food, thoughtfully presented and made to bring people together.</p>
           </Reveal>
@@ -167,19 +171,6 @@ export default function HomePage() {
               Follow on Instagram
             </a>
           </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="wrap">
-          <h3 style={{ marginBottom: 6 }}>Why Cardiff Catering Company</h3>
-          <Reveal as="ul" className="ledger-list">
-            <li><span>Experience</span><span>10+ years</span></li>
-            <li><span>Ingredients</span><span>Local &amp; Welsh</span></li>
-            <li><span>Oven</span><span>Wood-fired</span></li>
-            <li><span>Diets</span><span>All catered for</span></li>
-            <li><span>Service</span><span>Event · corporate · private</span></li>
-          </Reveal>
         </div>
       </section>
 

@@ -7,7 +7,7 @@ import { useCart, useCartBump } from '@/context/CartContext';
 
 const links = [
   { href: '/#services', label: 'Services', desktopOnly: true },
-  { href: '/#gallery', label: 'Our food' },
+  { href: '/#gallery', label: 'Our food', mobileLabel: 'Chef’s gallery' },
   { href: '/#contact', label: 'Contact' },
 ];
 
@@ -103,7 +103,14 @@ export default function Header() {
               {links.map((l) => (
                 <li key={l.label} className={l.desktopOnly ? 'desktop-only' : undefined}>
                   <Link href={l.href} onClick={close}>
-                    {l.label}
+                    {l.mobileLabel ? (
+                      <>
+                        <span className="label-desktop">{l.label}</span>
+                        <span className="label-mobile">{l.mobileLabel}</span>
+                      </>
+                    ) : (
+                      l.label
+                    )}
                   </Link>
                 </li>
               ))}

@@ -119,6 +119,9 @@ img { max-width: 100%; display: block; }
   .hero-in { animation: none; opacity: 1; transform: none; }
 }
 
+/* Nav labels that differ on phones (see Header.js mobileLabel) */
+.label-mobile { display: none; }
+
 /* -------- Buttons -------- */
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
@@ -135,6 +138,11 @@ img { max-width: 100%; display: block; }
 }
 .btn:active { transform: scale(0.97); }
 .btn.on-dark { border-color: var(--gold); }
+/* Filled cream button: the second call to action next to a gold one */
+.btn.cream { background: var(--cream); border-color: var(--cream); color: var(--bg-deep); }
+@media (hover: hover) and (pointer: fine) {
+  .btn.cream:hover { background: transparent; color: var(--cream); }
+}
 @media (hover: hover) and (pointer: fine) {
   .btn.on-dark:hover { background: var(--gold); color: var(--bg-deep); }
 }
@@ -399,19 +407,12 @@ footer p { color: var(--text-mute); font-size: 0.92rem; }
 .crumb { color: var(--text-mute); margin-bottom: 8px; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; }
 .crumb a { border-bottom: 1px solid var(--gold); color: var(--gold); }
 
-.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: start; }
-/* About photos: 12-col x 12-row grid, square-ish container so every tile scales together */
-.about-photos {
-  display: grid; gap: 10px; aspect-ratio: 1 / 1.08;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(12, minmax(0, 1fr));
-}
-.about-photos .photo { position: relative; overflow: hidden; background: var(--grey); }
-.about-photos img { object-fit: cover; }
-/* Chef at the grill full-height on the left; the two pouring shots stacked on the right */
-.about-photos .p1 { grid-column: 1 / 7;  grid-row: 1 / 13; }
-.about-photos .p2 { grid-column: 7 / 13; grid-row: 1 / 7; }
-.about-photos .p3 { grid-column: 7 / 13; grid-row: 7 / 13; }
+.about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items: center; }
+/* Photo on the left, text on the right (text first in the markup, so it leads on phones) */
+@media (min-width: 861px) { .about-grid .about-photo { order: -1; } }
+/* About: the one chef-at-the-grill photo */
+.about-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--grey); }
+.about-photo img { object-fit: cover; }
 .ledger-list { border-top: 1px solid var(--line); }
 .ledger-list li { list-style: none; display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .ledger-list li span:last-child { color: var(--gold); font-weight: 500; }
@@ -428,6 +429,26 @@ footer p { color: var(--text-mute); font-size: 0.92rem; }
   font-size: clamp(1.8rem, 4.4vw, 3rem); color: var(--cream); margin: 0 0 22px;
 }
 .testimonial .by { margin: 0 auto; max-width: none; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.85rem; color: var(--gold); }
+
+/* Testimonial on the full-width "Served with pride" photo band */
+.band-quote {
+  position: relative; display: grid; place-items: center; min-height: 520px;
+  text-align: center; padding: clamp(72px, 10vw, 120px) 0; overflow: hidden;
+}
+.band-quote > img { object-fit: cover; filter: brightness(0.62) saturate(1.05); }
+.band-quote::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,8,8,0.4) 0%, rgba(8,8,8,0.62) 50%, rgba(8,8,8,0.4) 100%);
+}
+.band-quote-inner { position: relative; z-index: 1; padding: 0 22px; max-width: 900px; }
+.band-quote h2 { color: var(--cream); margin: 0 0 28px; text-shadow: 0 2px 20px rgba(0,0,0,0.6); }
+.band-quote .testimonial {
+  margin: 0 auto; max-width: 760px;
+  background: rgba(8,8,8,0.55); border-color: rgba(198,164,106,0.45);
+  padding: clamp(32px, 5vw, 52px) clamp(22px, 5vw, 52px);
+  backdrop-filter: blur(4px);
+}
+.band-quote .testimonial p.quote { font-size: clamp(1.5rem, 3.4vw, 2.4rem); }
 
 /* -------- FAQ -------- */
 .faq-item { border-bottom: 1px solid var(--line); padding: 20px 0; }
@@ -597,6 +618,8 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   .primary-cta .btn { width: 100%; justify-content: center; }
   nav.primary .primary-cta .btn { color: var(--bg-deep); }
   nav.primary .primary-grid li.desktop-only { display: none; }
+  .label-desktop { display: none; }
+  .label-mobile { display: inline; }
 
   .primary-services { display: block; padding: 20px 24px 0; }
   nav.primary .primary-services-head {
@@ -632,7 +655,6 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   .site-header .btn { padding: 10px 16px; font-size: 0.7rem; }
   .menu-tier { grid-template-columns: 1fr; }
   .buffet-gallery { grid-template-columns: 1fr 1fr; }
-  .about-photos { gap: 6px; }
   .cart-row {
     grid-template-columns: 1fr auto;
     row-gap: 12px;

@@ -147,7 +147,7 @@ export default function ScrollCookHero() {
                 {c.cta && (
                   <div className="cta-row">
                     <Link className="btn on-dark" href="#contact">Book your event</Link>
-                    <Link className="link-arrow" href="#menu" style={{ color: 'var(--cream)', borderColor: 'var(--gold)' }}>
+                    <Link className="btn cream" href="#menu">
                       View the finger buffet menus
                     </Link>
                   </div>
