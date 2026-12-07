@@ -52,11 +52,16 @@ export default function ScrollCookHero() {
     if (!section || !video) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Below 900px the blurred backdrop video isn't shown at all (see .cook-video-bg
+    // in globals.css) — skip loading/driving it there so a phone isn't decoding two
+    // full video streams at once, which was starving the visible one and making it
+    // look choppy/low quality.
+    const useBgVideo = window.matchMedia('(min-width: 900px)').matches;
     captionRefs.current[0]?.classList.add('on');
 
     if (reduceMotion) {
       video.play().catch(() => {});
-      bgVideo?.play().catch(() => {});
+      if (useBgVideo) bgVideo?.play().catch(() => {});
       return;
     }
 
@@ -69,7 +74,7 @@ export default function ScrollCookHero() {
     function onMeta() {
       duration = video.duration || 0;
       video.play().then(() => video.pause()).catch(() => {});
-      bgVideo?.play().then(() => bgVideo.pause()).catch(() => {});
+      if (useBgVideo) bgVideo?.play().then(() => bgVideo.pause()).catch(() => {});
     }
     if (video.readyState >= 1) {
       onMeta();
@@ -88,7 +93,7 @@ export default function ScrollCookHero() {
         lastSeek = cur * duration;
         try {
           video.currentTime = lastSeek;
-          if (bgVideo) bgVideo.currentTime = lastSeek;
+          if (useBgVideo && bgVideo) bgVideo.currentTime = lastSeek;
         } catch {
           // seeking can throw if the video isn't ready yet; ignore and retry next frame
         }
@@ -121,7 +126,7 @@ export default function ScrollCookHero() {
           src="/videos/hero-cook.mp4"
           muted
           playsInline
-          preload="auto"
+          preload="none"
           aria-hidden="true"
           tabIndex={-1}
         />
