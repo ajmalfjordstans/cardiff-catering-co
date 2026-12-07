@@ -185,12 +185,12 @@ export default function HomePage() {
       </section>
 
       <section>
-        <div className="wrap">
-          <Reveal as="div" className="section-head">
+        <div className="wrap" style={{ textAlign: 'center' }}>
+          <Reveal as="div" className="section-head" style={{ margin: '0 auto 36px' }}>
             <span className="kicker">Questions</span>
             <h2>Frequently asked</h2>
           </Reveal>
-          <Reveal style={{ maxWidth: 720 }}>
+          <Reveal style={{ maxWidth: 720, margin: '0 auto' }}>
             <details className="faq-item" open>
               <summary>Do you offer vegetarian/vegan options?</summary>
               <p>Yes, we offer a variety of vegetarian and vegan options to accommodate all dietary preferences.</p>
