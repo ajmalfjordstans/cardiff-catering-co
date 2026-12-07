@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
@@ -37,12 +38,16 @@ const CAPTIONS = [
   },
 ];
 
+// Scroll progress over which the end frame (gravy pour) fades in over the video.
+const END_FADE = [0.9, 0.97];
+
 export default function ScrollCookHero() {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
   const bgVideoRef = useRef(null);
   const progRef = useRef(null);
   const hintRef = useRef(null);
+  const endRef = useRef(null);
   const captionRefs = useRef([]);
 
   useEffect(() => {
@@ -100,6 +105,8 @@ export default function ScrollCookHero() {
       }
 
       if (progRef.current) progRef.current.style.height = `${cur * 100}%`;
+      // Last frame: the gravy-pouring photo fades in over the end of the video.
+      if (endRef.current) endRef.current.style.opacity = Math.min(1, Math.max(0, (cur - END_FADE[0]) / (END_FADE[1] - END_FADE[0])));
       if (hintRef.current) hintRef.current.style.opacity = tgt < 0.03 ? 1 : 0;
       captionRefs.current.forEach((el, i) => {
         if (!el) return;
@@ -166,6 +173,9 @@ export default function ScrollCookHero() {
               preload="auto"
               aria-hidden="true"
             />
+            <div className="cook-end-frame" ref={endRef} aria-hidden="true">
+              <Image src="/gallery/roast-pork-gravy.jpg" alt="" fill quality={90} sizes="(max-width: 899px) 100vw, 400px" />
+            </div>
           </div>
         </div>
         <div className="cook-prog" aria-hidden="true"><i ref={progRef} /></div>
