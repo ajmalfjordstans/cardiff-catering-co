@@ -1,31 +1,36 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, useCallback } from 'react';
+import { BOARDS } from '@/lib/boards';
 
 const STORAGE_KEY = 'cardiff_catering_cart';
+
+// One cart line per menu + sandwich choice, so the same menu with different sandwiches
+// stays as separate lines.
+export const lineKey = (boardId, sandwiches = []) => [boardId, ...sandwiches].join('|');
+const withKey = (i) => ({ ...i, sandwiches: i.sandwiches || [], key: i.key || lineKey(i.boardId, i.sandwiches) });
 
 function reducer(state, action) {
   switch (action.type) {
     case 'LOAD':
-      return action.items;
+      return Array.isArray(action.items) ? action.items.map(withKey) : [];
 
     case 'ADD': {
-      const existing = state.find((i) => i.boardId === action.item.boardId);
+      const item = withKey(action.item);
+      const existing = state.find((i) => i.key === item.key);
       if (existing) {
-        return state.map((i) =>
-          i.boardId === action.item.boardId ? { ...i, heads: i.heads + action.item.heads } : i
-        );
+        return state.map((i) => (i.key === item.key ? { ...i, heads: i.heads + item.heads } : i));
       }
-      return [...state, action.item];
+      return [...state, item];
     }
 
     case 'SET_HEADS':
       return state
-        .map((i) => (i.boardId === action.boardId ? { ...i, heads: action.heads } : i))
+        .map((i) => (i.key === action.key ? { ...i, heads: action.heads } : i))
         .filter((i) => i.heads > 0);
 
     case 'REMOVE':
-      return state.filter((i) => i.boardId !== action.boardId);
+      return state.filter((i) => i.key !== action.key);
 
     case 'CLEAR':
       return [];
@@ -66,15 +71,19 @@ export function CartProvider({ children }) {
   }, [items, hydrated]);
 
   const addItem = useCallback((item) => dispatch({ type: 'ADD', item }), []);
-  const setHeads = useCallback((boardId, heads) => dispatch({ type: 'SET_HEADS', boardId, heads }), []);
-  const removeItem = useCallback((boardId) => dispatch({ type: 'REMOVE', boardId }), []);
+  const setHeads = useCallback((key, heads) => dispatch({ type: 'SET_HEADS', key, heads }), []);
+  const removeItem = useCallback((key) => dispatch({ type: 'REMOVE', key }), []);
   const clearCart = useCallback(() => dispatch({ type: 'CLEAR' }), []);
 
   const itemCount = useMemo(() => items.reduce((s, i) => s + i.heads, 0), [items]);
+  const subtotal = useMemo(
+    () => items.reduce((s, i) => s + (BOARDS[i.boardId]?.pricePerHead || 0) * i.heads, 0),
+    [items]
+  );
 
   const value = useMemo(
-    () => ({ items, addItem, setHeads, removeItem, clearCart, itemCount, hydrated }),
-    [items, addItem, setHeads, removeItem, clearCart, itemCount, hydrated]
+    () => ({ items, addItem, setHeads, removeItem, clearCart, itemCount, subtotal, hydrated }),
+    [items, addItem, setHeads, removeItem, clearCart, itemCount, subtotal, hydrated]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

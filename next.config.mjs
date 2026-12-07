@@ -10,7 +10,7 @@ const OLD_URLS = [
   ['/contact', '/#contact'],
   ['/menus', '/#menu'],
   ['/finger-buffet-menus', '/#menu'],
-  ['/product/:path*', '/#menu'],
+  // /product/<id>/<slug> are real pages again (the three finger buffet menus).
 ];
 
 const nextConfig = {

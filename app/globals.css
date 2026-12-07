@@ -67,6 +67,9 @@ img { max-width: 100%; display: block; }
   font-size: 1.1rem;
   color: var(--text);
 }
+.dietary { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+.dietary h3 { margin: 0 0 14px; }
+.dietary .btn { margin-top: 22px; }
 
 /* -------- Motion: reduced-motion default -------- */
 @media (prefers-reduced-motion: reduce) {
@@ -301,13 +304,15 @@ footer p { color: var(--text-mute); font-size: 0.92rem; }
 .menu-tier .items { font-size: 1rem; color: var(--text); max-width: 56ch; }
 .menu-tier .items .sep { color: var(--gold); margin: 0 6px; }
 
-/* Compact bar: label on the left, guests + add to order on the right */
+/* Compact bar: price on the left, link to the menu page on the right */
 .price-tag {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 12px 16px; margin-top: 22px; padding: 14px 16px;
   background: var(--gold); color: var(--bg-deep);
 }
-.price-main { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(8,8,8,0.75); }
+.price-main { display: flex; flex-direction: column; line-height: 1; }
+.price-tag b { font-family: var(--font-display-stack); font-weight: 600; font-size: 1.9rem; }
+.price-main span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(8,8,8,0.65); margin-top: 4px; }
 .price-tag .btn {
   padding: 10px 14px; font-size: 0.7rem; letter-spacing: 0.12em;
   background: var(--bg-deep); border-color: var(--bg-deep); color: var(--cream);
@@ -343,11 +348,14 @@ footer p { color: var(--text-mute); font-size: 0.92rem; }
 /* -------- Cart page -------- */
 .cart-list { border-top: 1px solid var(--line); margin-bottom: 28px; }
 .cart-row {
-  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 18px;
+  display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 18px;
   padding: 18px 0; border-bottom: 1px solid var(--line);
 }
 .cart-row-name { font-weight: 500; color: var(--cream); margin: 0; }
+.cart-row-name a { color: inherit; }
 .cart-row-price { font-size: 0.85rem; color: var(--gold); margin: 2px 0 0; }
+.cart-row-extra { font-size: 0.85rem; color: var(--text); margin: 4px 0 0; }
+.cart-row-total { font-family: var(--font-display-stack); font-weight: 600; font-size: 1.3rem; color: var(--cream); min-width: 72px; text-align: right; margin: 0; }
 .cart-remove {
   background: none; border: none; color: var(--text-mute);
   font-size: 0.85rem;
@@ -629,7 +637,8 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
     grid-template-columns: 1fr auto;
     row-gap: 12px;
   }
-  .cart-row-info { grid-column: 1 / -1; grid-row: 1; }
+  .cart-row-info { grid-column: 1 / 2; grid-row: 1; }
+  .cart-row-total { grid-column: 2 / 3; grid-row: 1; align-self: start; }
   .cart-row .stepper { grid-column: 1 / 2; grid-row: 2; justify-self: start; }
   .cart-remove { grid-column: 2 / 3; grid-row: 2; justify-self: end; }
 }
@@ -919,9 +928,10 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   .dish-row { grid-template-columns: 1fr 1fr; gap: 56px; }
   .dish-row:nth-child(even) .dish-photo { order: 2; }
 }
-.dish-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--grey); }
+.dish-photo { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--grey); }
 .dish-photo img { object-fit: cover; }
 .dish-row h3 { font-size: 2.2rem; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.dish-row h3 a { color: inherit; }
 
 /* -------- Gallery: a bounded grid, not a ragged masonry --------
    Individual photos can be any aspect ratio (object-fit: cover crops
@@ -952,3 +962,29 @@ dialog.lightbox .lightbox-close {
   padding: 8px 16px; text-transform: uppercase;
   letter-spacing: 0.14em; font-size: 0.75rem; cursor: pointer;
 }
+
+/* -------- Finger buffet menu pages (/product/<id>/<slug>) -------- */
+.menu-page-grid { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 860px) { .menu-page-grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; } }
+.menu-page-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--grey); }
+.menu-page-photo img { object-fit: cover; }
+.menu-page h1 { margin-bottom: 6px; }
+.menu-page-price { color: var(--gold); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.14em; margin: 0 0 26px; }
+.menu-page-price b { font-family: var(--font-display-stack); font-weight: 600; font-size: 2.4rem; letter-spacing: 0; text-transform: none; margin-right: 6px; }
+.menu-page-order { background: var(--gold); color: var(--bg-deep); padding: 18px; display: grid; gap: 16px; }
+.menu-page-order .add-to-order .btn { flex: 1; justify-content: center; background: var(--bg-deep); border-color: var(--bg-deep); color: var(--cream); }
+@media (hover: hover) and (pointer: fine) {
+  .menu-page-order .add-to-order .btn:hover { background: transparent; color: var(--bg-deep); }
+}
+.menu-page-order .add-to-order .btn.added { background: transparent; color: var(--bg-deep); }
+.sandwich-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.sandwich-picks label {
+  display: block; margin-bottom: 6px; font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em; color: rgba(8,8,8,0.75);
+}
+.sandwich-picks select {
+  width: 100%; padding: 10px 12px; font: inherit; font-size: 0.95rem;
+  background: var(--cream); color: var(--bg-deep); border: 1px solid var(--bg-deep); border-radius: 0;
+}
+.menu-page-items { margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.menu-page-items li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--cream); }

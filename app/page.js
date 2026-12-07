@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import ScrollCookHero from '@/components/ScrollCookHero';
-import AddToOrder from '@/components/AddToOrder';
+import { BOARDS, BOARD_ORDER, boardPath, shortMoney } from '@/lib/boards';
 import GalleryLightbox from '@/components/GalleryLightbox';
 import EnquiryForm from '@/components/EnquiryForm';
 import { SITE_URL, ASSET_URL } from '@/lib/site';
@@ -26,6 +26,7 @@ const JSON_LD = {
       email: 'info@cardiffcatering.co.uk',
       address: { '@type': 'PostalAddress', addressLocality: 'Cardiff', addressRegion: 'Wales', addressCountry: 'GB' },
       areaServed: { '@type': 'City', name: 'Cardiff' },
+      priceRange: '£8.50–£12.50 per head',
       sameAs: ['https://www.instagram.com/chef_jackjones/'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -34,9 +35,13 @@ const JSON_LD = {
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Event catering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Corporate catering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Private chef hire' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu 1' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu 2' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Finger buffet menu 3' } },
+          ...BOARD_ORDER.map((id) => ({
+            '@type': 'Offer',
+            url: `${SITE_URL}${boardPath(BOARDS[id])}`,
+            price: BOARDS[id].pricePerHead.toFixed(2),
+            priceCurrency: 'GBP',
+            itemOffered: { '@type': 'Product', name: BOARDS[id].name, image: `${ASSET_URL}${BOARDS[id].photo.src}` },
+          })),
         ],
       },
     },
@@ -230,46 +235,50 @@ export default function HomePage() {
 
           <div className="dish-rows">
             <Reveal as="div" className="dish-row">
-              <div className="dish-photo"><Image src="/gallery/prawn-avocado-toast.jpg" alt="Prawns with avocado and pink sauce on toast" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <Link className="dish-photo" href={boardPath(BOARDS['board-1'])}><Image src={BOARDS['board-1'].photo.src} alt={BOARDS['board-1'].photo.alt} fill sizes="(max-width: 800px) 100vw, 50vw" /></Link>
               <div>
                 <span className="tier-no">Board No. 1</span>
-                <h3>Finger buffet menu 1</h3>
+                <h3><Link href={boardPath(BOARDS['board-1'])}>Finger buffet menu 1</Link></h3>
                 <p className="items">Selection of 3 types of sandwich<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli<span className="sep">·</span>fruit platter.</p>
                 <div className="price-tag">
-                  <span className="price-main">Guests</span>
-                  <AddToOrder boardId="board-1" name="Finger buffet menu 1" />
+                  <div className="price-main"><b>{shortMoney(BOARDS['board-1'].pricePerHead)}</b><span>per head</span></div>
+                  <Link className="btn" href={boardPath(BOARDS['board-1'])}>Choose sandwiches &amp; order</Link>
                 </div>
               </div>
             </Reveal>
 
             <Reveal as="div" className="dish-row">
-              <div className="dish-photo"><Image src="/gallery/green-risotto.jpg" alt="Green risotto with tenderstem broccoli" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <Link className="dish-photo" href={boardPath(BOARDS['board-2'])}><Image src={BOARDS['board-2'].photo.src} alt={BOARDS['board-2'].photo.alt} fill sizes="(max-width: 800px) 100vw, 50vw" /></Link>
               <div>
                 <span className="tier-no">Board No. 2</span>
-                <h3>Finger buffet menu 2</h3>
+                <h3><Link href={boardPath(BOARDS['board-2'])}>Finger buffet menu 2</Link></h3>
                 <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter.</p>
                 <div className="price-tag">
-                  <span className="price-main">Guests</span>
-                  <AddToOrder boardId="board-2" name="Finger buffet menu 2" />
+                  <div className="price-main"><b>{shortMoney(BOARDS['board-2'].pricePerHead)}</b><span>per head</span></div>
+                  <Link className="btn" href={boardPath(BOARDS['board-2'])}>Choose sandwiches &amp; order</Link>
                 </div>
               </div>
             </Reveal>
 
             <Reveal as="div" className="dish-row">
-              <div className="dish-photo"><Image src="/gallery/pavlova-berries.jpg" alt="Pavlova with berries and edible flowers" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <Link className="dish-photo" href={boardPath(BOARDS['board-3'])}><Image src={BOARDS['board-3'].photo.src} alt={BOARDS['board-3'].photo.alt} fill sizes="(max-width: 800px) 100vw, 50vw" /></Link>
               <div>
                 <span className="tier-no">Board No. 3</span>
-                <h3>Finger buffet menu 3</h3>
+                <h3><Link href={boardPath(BOARDS['board-3'])}>Finger buffet menu 3</Link></h3>
                 <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>tandoori or peri peri chicken platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>cheese and pineapple skewers<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter<span className="sep">·</span>mini desserts platter.</p>
                 <div className="price-tag">
-                  <span className="price-main">Guests</span>
-                  <AddToOrder boardId="board-3" name="Finger buffet menu 3" />
+                  <div className="price-main"><b>{shortMoney(BOARDS['board-3'].pricePerHead)}</b><span>per head</span></div>
+                  <Link className="btn" href={boardPath(BOARDS['board-3'])}>Choose sandwiches &amp; order</Link>
                 </div>
               </div>
             </Reveal>
           </div>
 
-          <p style={{ marginTop: 28 }} className="tagline">We are delighted to cater to specific dietary needs and preferences, including vegetarian, vegan, gluten-free, and allergies. Please inform us of any requirements when booking, and we will create a menu tailored to your needs.</p>
+          <Reveal as="div" className="dietary">
+            <h3>Dietary requirements</h3>
+            <p className="tagline">We are delighted to cater to specific dietary needs and preferences, including vegetarian, vegan, gluten-free, and allergies. Please inform us of any requirements when booking, and we will create a menu tailored to your needs.</p>
+            <Link className="btn" href="/#contact">Discuss your needs</Link>
+          </Reveal>
         </div>
       </section>
 

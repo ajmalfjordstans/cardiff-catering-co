@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
+import { BOARDS, boardPath, money } from '@/lib/boards';
 
 function tomorrow() {
   const d = new Date();
@@ -11,7 +12,7 @@ function tomorrow() {
 }
 
 export default function CartClient() {
-  const { items, setHeads, removeItem, clearCart, itemCount, hydrated } = useCart();
+  const { items, setHeads, removeItem, clearCart, itemCount, subtotal, hydrated } = useCart();
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState('');
 
@@ -32,7 +33,7 @@ export default function CartClient() {
           venue: data.get('venue'),
           notes: data.get('notes'),
           website: data.get('website'),
-          items: items.map((i) => ({ boardId: i.boardId, heads: i.heads })),
+          items: items.map((i) => ({ boardId: i.boardId, heads: i.heads, sandwiches: i.sandwiches })),
         }),
       });
       const json = await res.json().catch(() => ({}));
@@ -51,7 +52,7 @@ export default function CartClient() {
         <div className="wrap cart-empty" role="status">
           <span className="kicker">Order sent</span>
           <h2>Thank you — we&apos;ve got your order</h2>
-          <p>We&apos;ve emailed you a copy and will be in touch shortly to confirm availability and pricing. Nothing has been charged.</p>
+          <p>We&apos;ve emailed you a copy and will be in touch shortly to confirm availability and the final price. Nothing has been charged.</p>
           <Link className="btn" href="/">Back to home</Link>
         </div>
       </section>
@@ -75,28 +76,40 @@ export default function CartClient() {
     <section>
       <div className="wrap" style={{ maxWidth: 720 }}>
         <div className="cart-list">
-          {items.map((item) => (
-            <div className="cart-row" key={item.boardId}>
+          {items.map((item) => {
+            const board = BOARDS[item.boardId];
+            if (!board) return null;
+            return (
+            <div className="cart-row" key={item.key}>
               <div className="cart-row-info">
-                <p className="cart-row-name">{item.name}</p>
-                <p className="cart-row-price">{item.heads} {item.heads === 1 ? 'guest' : 'guests'}</p>
+                <p className="cart-row-name"><Link href={boardPath(board)}>{board.name}</Link></p>
+                <p className="cart-row-price">{money(board.pricePerHead)} per head</p>
+                {item.sandwiches?.length > 0 && (
+                  <p className="cart-row-extra">Sandwiches: {item.sandwiches.join(', ')}</p>
+                )}
               </div>
               <div className="stepper" role="group" aria-label={`Heads for ${item.name}`}>
-                <button type="button" onClick={() => setHeads(item.boardId, item.heads - 1)} aria-label="Decrease heads">&minus;</button>
+                <button type="button" onClick={() => setHeads(item.key, item.heads - 1)} aria-label="Decrease heads">&minus;</button>
                 <span>{item.heads}</span>
-                <button type="button" onClick={() => setHeads(item.boardId, item.heads + 1)} aria-label="Increase heads">+</button>
+                <button type="button" onClick={() => setHeads(item.key, item.heads + 1)} aria-label="Increase heads">+</button>
               </div>
-              <button type="button" className="cart-remove" onClick={() => removeItem(item.boardId)} aria-label={`Remove ${item.name}`}>
+              <p className="cart-row-total">{money(board.pricePerHead * item.heads)}</p>
+              <button type="button" className="cart-remove" onClick={() => removeItem(item.key)} aria-label={`Remove ${item.name}`}>
                 Remove
               </button>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="cart-summary">
           <div>
             <span>Guests, total</span>
             <span>{itemCount}</span>
+          </div>
+          <div className="cart-summary-total">
+            <span>Estimated total</span>
+            <span>{money(subtotal)}</span>
           </div>
         </div>
 
@@ -138,10 +151,10 @@ export default function CartClient() {
             <p className="enquiry-error" role="alert">{error}</p>
           )}
           <button className="btn" type="submit" disabled={status === 'sending' || !hydrated}>
-            {status === 'sending' ? 'Sending…' : 'Send order request'}
+            {status === 'sending' ? 'Sending…' : `Send order · ${money(subtotal)}`}
           </button>
           <p className="checkout-notice">
-            No payment is taken online. We&apos;ll confirm availability and pricing by email or phone before your event.
+            No payment is taken online. We&apos;ll confirm availability and the final price by email or phone before your event.
           </p>
         </form>
       </div>

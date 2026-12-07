@@ -1,9 +1,8 @@
-import { BOARDS } from '@/lib/boards';
+import { BOARDS, SANDWICH_OPTIONS, SANDWICH_PICKS, money } from '@/lib/boards';
 import { mailConfig, EMAIL_RE, esc, clean, layout } from '@/lib/mail';
 
 export const runtime = 'nodejs';
 
-const money = (n) => `£${n.toFixed(2)}`;
 const PHONE_RE = /^[+()\d\s-]{7,20}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -41,7 +40,11 @@ export async function POST(request) {
       const board = BOARDS[i?.boardId];
       const heads = Math.floor(Number(i?.heads));
       if (!board || !Number.isFinite(heads) || heads < 1 || heads > 2000) return null;
-      return { name: board.name, pricePerHead: board.pricePerHead, heads, total: board.pricePerHead * heads };
+      // Sandwich choices must be from the list; anything else is dropped.
+      const sandwiches = (Array.isArray(i.sandwiches) ? i.sandwiches : [])
+        .slice(0, SANDWICH_PICKS)
+        .filter((s) => SANDWICH_OPTIONS.includes(s));
+      return { name: board.name, pricePerHead: board.pricePerHead, heads, total: board.pricePerHead * heads, sandwiches };
     })
     .filter(Boolean);
 
@@ -61,10 +64,14 @@ export async function POST(request) {
   const when = prettyDate(date);
   const firstName = name.split(/\s+/)[0];
 
+  const sandwichHtml = (l) =>
+    l.sandwiches.length ? `<br><span style="color:#9a927f;font-size:13px">Sandwiches: ${esc(l.sandwiches.join(', '))}</span>` : '';
+  const sandwichText = (l) => (l.sandwiches.length ? `\n  Sandwiches: ${l.sandwiches.join(', ')}` : '');
+
   const rowsHtml = lines
     .map(
       (l) => `<tr>
-      <td style="padding:8px 0;border-bottom:1px solid #2a251e">${esc(l.name)}<br><span style="color:#9a927f;font-size:13px">${l.heads} × ${money(l.pricePerHead)} per head</span></td>
+      <td style="padding:8px 0;border-bottom:1px solid #2a251e">${esc(l.name)}<br><span style="color:#9a927f;font-size:13px">${l.heads} × ${money(l.pricePerHead)} per head</span>${sandwichHtml(l)}</td>
       <td style="padding:8px 0;border-bottom:1px solid #2a251e;text-align:right;white-space:nowrap">${money(l.total)}</td>
     </tr>`
     )
@@ -74,23 +81,7 @@ export async function POST(request) {
     <tr><td style="padding:10px 0 0;color:#9a927f">Heads, total</td><td style="padding:10px 0 0;text-align:right">${heads}</td></tr>
     <tr><td style="padding:4px 0 0;color:#F1EBDD"><strong>Estimated total</strong></td><td style="padding:4px 0 0;text-align:right;color:#C6A46A"><strong>${money(total)}</strong></td></tr>
   </table>`;
-  const linesText = lines.map((l) => `- ${l.name}: ${l.heads} × ${money(l.pricePerHead)} = ${money(l.total)}`).join('\n');
-
-  // Customer copy: what they ordered, without prices (pricing is confirmed with the quote).
-  const guests = (n) => `${n} ${n === 1 ? 'guest' : 'guests'}`;
-  const customerRowsHtml = lines
-    .map(
-      (l) => `<tr>
-      <td style="padding:8px 0;border-bottom:1px solid #2a251e">${esc(l.name)}</td>
-      <td style="padding:8px 0;border-bottom:1px solid #2a251e;text-align:right;white-space:nowrap">${guests(l.heads)}</td>
-    </tr>`
-    )
-    .join('');
-  const customerTableHtml = `<table style="width:100%;font-family:Arial,sans-serif;font-size:15px;color:#d9d1bf;border-collapse:collapse">
-    ${customerRowsHtml}
-    <tr><td style="padding:10px 0 0;color:#F1EBDD"><strong>Guests, total</strong></td><td style="padding:10px 0 0;text-align:right;color:#C6A46A"><strong>${heads}</strong></td></tr>
-  </table>`;
-  const customerLinesText = lines.map((l) => `- ${l.name}: ${guests(l.heads)}`).join('\n');
+  const linesText = lines.map((l) => `- ${l.name}: ${l.heads} × ${money(l.pricePerHead)} = ${money(l.total)}${sandwichText(l)}`).join('\n');
 
   const { transporter, from, to } = mail;
   try {
@@ -126,15 +117,15 @@ export async function POST(request) {
       subject: 'We’ve received your order — Cardiff Catering Company',
       text:
         `Hi ${firstName},\n\nThank you for your order for ${when}. We've received it and will get back to you ` +
-        `as soon as possible to confirm availability and pricing. Nothing has been charged.\n\n` +
-        `${customerLinesText}\n\nGuests, total: ${heads}\n\n` +
+        `as soon as possible to confirm availability and the final price. Nothing has been charged.\n\n` +
+        `${linesText}\n\nHeads, total: ${heads}\nEstimated total: ${money(total)}\n\n` +
         `If anything is urgent, call us on 07340 345288.\n\nCardiff Catering Company\n`,
       html: layout(`
   <h2 style="margin:0 0 16px;font-weight:normal;font-size:24px;color:#F1EBDD">Thank you, ${esc(firstName)}</h2>
   <p style="margin:0 0 18px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#d9d1bf">
-    We’ve received your order for <strong style="color:#F1EBDD">${esc(when)}</strong> and will get back to you as soon as possible to confirm availability and pricing. Nothing has been charged.
+    We’ve received your order for <strong style="color:#F1EBDD">${esc(when)}</strong> and will get back to you as soon as possible to confirm availability and the final price. Nothing has been charged.
   </p>
-  ${customerTableHtml}
+  ${tableHtml}
   <p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#d9d1bf">
     If anything is urgent, call us on <a style="color:#C6A46A" href="tel:+447340345288">07340 345288</a>.
   </p>`),
