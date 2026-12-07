@@ -13,7 +13,7 @@ export default function CartPage() {
         <div className="wrap">
           <div className="crumb"><Link href="/#menu">Finger buffet</Link> / Your order</div>
           <h1>Your order</h1>
-          <p style={{ color: '#D8DED7', maxWidth: '60ch' }}>
+          <p style={{ color: 'var(--text)', maxWidth: '60ch' }}>
             A running estimate of what you&apos;ve added — not a booking yet.
           </p>
         </div>

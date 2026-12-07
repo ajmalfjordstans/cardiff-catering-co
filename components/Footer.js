@@ -6,7 +6,7 @@ export default function Footer() {
     <footer>
       <div className="wrap">
         <div>
-          <Image src="/logo.svg" alt="Cardiff Catering Co." width={120} height={40} style={{ filter: 'brightness(2.4)' }} />
+          <Image src="/logo.svg" alt="Cardiff Catering Co." width={120} height={40} />
           <p style={{ marginTop: 14 }}>Family-owned catering, serving Cardiff and the surrounding areas for over 10 years.</p>
         </div>
         <div>

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 60" width="360" height="60" role="img" aria-label="Cardiff Catering Co.">
   <g transform="translate(0,6)">
     <path d="M24 2 C15 2 9 9 9 18 c0 7 4 13 10 17 l0 10 c0 2 2 4 5 4 s5 -2 5 -4 l0 -10 c6 -4 10 -10 10 -17 C39 9 33 2 24 2 Z"
-          fill="none" stroke="#6E1F23" stroke-width="2.6"/>
-    <path d="M24 10 L24 32 M17 16 c3 2 11 2 14 0 M16 23 c4 2 12 2 16 0" stroke="#6E1F23" stroke-width="2" fill="none" stroke-linecap="round"/>
+          fill="none" stroke="#C6A46A" stroke-width="2.6"/>
+    <path d="M24 10 L24 32 M17 16 c3 2 11 2 14 0 M16 23 c4 2 12 2 16 0" stroke="#C6A46A" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
-  <text x="56" y="26" font-family="'Big Shoulders Display', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="0.5" fill="#241E1A" text-transform="uppercase">CARDIFF CATERING</text>
-  <text x="56" y="48" font-family="'Big Shoulders Display', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="0.5" fill="#6E1F23">CO.</text>
+  <text x="56" y="26" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="25" letter-spacing="1.5" fill="#F1EBDD">CARDIFF CATERING</text>
+  <text x="56" y="48" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="25" letter-spacing="1.5" fill="#C6A46A">CO.</text>
 </svg>

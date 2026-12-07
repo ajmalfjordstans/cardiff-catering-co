@@ -40,6 +40,7 @@ const CAPTIONS = [
 export default function ScrollCookHero() {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
+  const bgVideoRef = useRef(null);
   const progRef = useRef(null);
   const hintRef = useRef(null);
   const captionRefs = useRef([]);
@@ -47,6 +48,7 @@ export default function ScrollCookHero() {
   useEffect(() => {
     const section = sectionRef.current;
     const video = videoRef.current;
+    const bgVideo = bgVideoRef.current;
     if (!section || !video) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,6 +56,7 @@ export default function ScrollCookHero() {
 
     if (reduceMotion) {
       video.play().catch(() => {});
+      bgVideo?.play().catch(() => {});
       return;
     }
 
@@ -66,6 +69,7 @@ export default function ScrollCookHero() {
     function onMeta() {
       duration = video.duration || 0;
       video.play().then(() => video.pause()).catch(() => {});
+      bgVideo?.play().then(() => bgVideo.pause()).catch(() => {});
     }
     if (video.readyState >= 1) {
       onMeta();
@@ -84,6 +88,7 @@ export default function ScrollCookHero() {
         lastSeek = cur * duration;
         try {
           video.currentTime = lastSeek;
+          if (bgVideo) bgVideo.currentTime = lastSeek;
         } catch {
           // seeking can throw if the video isn't ready yet; ignore and retry next frame
         }
@@ -111,36 +116,52 @@ export default function ScrollCookHero() {
     <section id="cook" className="cook-hero" aria-label="Cardiff Catering Co., scroll to play" ref={sectionRef}>
       <div className="cook-pin">
         <video
-          ref={videoRef}
-          className="cook-video"
+          ref={bgVideoRef}
+          className="cook-video-bg"
           src="/videos/hero-cook.mp4"
           muted
           playsInline
           preload="auto"
           aria-hidden="true"
+          tabIndex={-1}
         />
         <div className="cook-scrim" />
-        {CAPTIONS.map((c, i) => (
-          <div
-            key={c.heading}
-            ref={(el) => {
-              captionRefs.current[i] = el;
-            }}
-            className={`sc${i === 0 ? ' on' : ''}`}
-          >
-            {c.eyebrow && <span className="eyebrow">{c.eyebrow}</span>}
-            <h1 className={i === 0 ? undefined : 'cook-h2'}>{c.heading}</h1>
-            {c.body && <p className="tagline">{c.body}</p>}
-            {c.cta && (
-              <div className="cta-row">
-                <Link className="btn on-dark" href="#contact">Book your event</Link>
-                <Link className="link-arrow" href="#menu" style={{ color: 'var(--cream-white)', borderColor: 'var(--brass)' }}>
-                  View the finger buffet menus
-                </Link>
+        <div className="cook-stage">
+          <div className="cook-captions">
+            {CAPTIONS.map((c, i) => (
+              <div
+                key={c.heading}
+                ref={(el) => {
+                  captionRefs.current[i] = el;
+                }}
+                className={`sc${i === 0 ? ' on' : ''}`}
+              >
+                {c.eyebrow && <span className="eyebrow">{c.eyebrow}</span>}
+                <h1 className={i === 0 ? undefined : 'cook-h2'}>{c.heading}</h1>
+                {c.body && <p className="tagline">{c.body}</p>}
+                {c.cta && (
+                  <div className="cta-row">
+                    <Link className="btn on-dark" href="#contact">Book your event</Link>
+                    <Link className="link-arrow" href="#menu" style={{ color: 'var(--cream)', borderColor: 'var(--gold)' }}>
+                      View the finger buffet menus
+                    </Link>
+                  </div>
+                )}
               </div>
-            )}
+            ))}
           </div>
-        ))}
+          <div className="cook-video-box">
+            <video
+              ref={videoRef}
+              className="cook-video"
+              src="/videos/hero-cook.mp4"
+              muted
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
         <div className="cook-prog" aria-hidden="true"><i ref={progRef} /></div>
         <div className="cook-hint" ref={hintRef}>Scroll</div>
       </div>

@@ -5,16 +5,14 @@ import ScrollCookHero from '@/components/ScrollCookHero';
 import AddToOrder from '@/components/AddToOrder';
 import GalleryLightbox from '@/components/GalleryLightbox';
 
-/* home-2/3/4.png and home-band.png have a solid black band baked into the top of the
-   file, invisible only when cropped via object-fit: cover in a fixed-height container
-   (hero/mosaic). Shown at their natural aspect ratio in an uncropped masonry grid, that
-   band is visible, so the gallery sticks to the cleanly-shot photos instead. */
 const GALLERY_PHOTOS = [
-  { src: '/photos/buffet-3.jpg', alt: 'Tiered stand of petit fours and desserts', width: 1000, height: 1329 },
-  { src: '/photos/about-1.jpg', alt: 'Chef plating roasted potatoes and sausages', width: 1290, height: 882 },
-  { src: '/photos/buffet-1.jpg', alt: 'Tray of finger sandwiches', width: 1000, height: 1307 },
-  { src: '/photos/about-2.jpg', alt: 'Fresh scallops served on the half shell', width: 1290, height: 1706 },
-  { src: '/photos/buffet-2.jpg', alt: 'Platters of sausage rolls, spring rolls and samosas', width: 1000, height: 1343 },
+  { src: '/gallery/chef-live-fire-grill.jpg', alt: 'The chef tending a live-fire grill with hanging tomahawk steaks', width: 726, height: 1100 },
+  { src: '/gallery/pavlova-berries.jpg', alt: 'Pavlova with berries and edible flowers', width: 888, height: 1100 },
+  { src: '/gallery/mushrooms-on-toast.jpg', alt: 'Roasted mushrooms on toast with a pansy', width: 882, height: 1100 },
+  { src: '/gallery/prawn-avocado-toast.jpg', alt: 'Prawns with avocado and pink sauce on toast', width: 894, height: 1100 },
+  { src: '/gallery/roast-pork-gravy.jpg', alt: 'Gravy poured over roast pork, sprouts and potatoes', width: 884, height: 1100 },
+  { src: '/gallery/green-risotto.jpg', alt: 'Green risotto with tenderstem broccoli', width: 895, height: 1100 },
+  { src: '/gallery/waffle-stack-bacon.jpg', alt: 'Waffle stack with bacon and honey', width: 854, height: 1100 },
 ];
 
 export default function HomePage() {

@@ -17,6 +17,7 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { itemCount } = useCart();
   const bump = useCartBump();
 
@@ -27,16 +28,22 @@ export default function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 40);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   function close() {
     setOpen(false);
   }
 
   return (
     <>
-      <div className="topstrip">
-        <div className="wrap">Croeso — welcome to Cardiff Catering Co.</div>
-      </div>
-      <header className="site-header">
+      <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
         <div className="wrap">
           <Link className="brand" href="/">
             <Image src="/logo.svg" alt="Cardiff Catering Co." width={160} height={46} priority />
