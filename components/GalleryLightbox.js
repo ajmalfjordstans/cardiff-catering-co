@@ -23,15 +23,14 @@ export default function GalleryLightbox({ photos }) {
     <>
       <div className="gallery-grid">
         {photos.map((p) => (
-          <button key={p.src} type="button" className="photo" aria-label={`View ${p.alt}`} onClick={() => open(p)}>
-            <Image
-              src={p.src}
-              alt={p.alt}
-              fill
-              sizes="(max-width: 860px) 50vw, 25vw"
-            />
+          <button key={p.src} type="button" className={`photo ${p.area}`} aria-label={`View ${p.alt}`} onClick={() => open(p)}>
+            <Image src={p.src} alt={p.alt} fill sizes="(max-width: 860px) 70vw, 45vw" />
           </button>
         ))}
+        <div className="gallery-logo">
+          <Image src="/logo-crest.svg" alt="" width={120} height={120} aria-hidden="true" />
+          <span>Cardiff Catering Company</span>
+        </div>
       </div>
       <dialog ref={dialogRef} className="lightbox" aria-label="Image viewer" onClick={(e) => e.target === dialogRef.current && close()}>
         <button type="button" className="lightbox-close" onClick={close}>Close</button>

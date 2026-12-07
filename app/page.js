@@ -4,15 +4,26 @@ import Reveal from '@/components/Reveal';
 import ScrollCookHero from '@/components/ScrollCookHero';
 import AddToOrder from '@/components/AddToOrder';
 import GalleryLightbox from '@/components/GalleryLightbox';
+import ServiceSelect from '@/components/ServiceSelect';
+
+// Only photos not used anywhere above the gallery. `area` places each tile in the collage.
+// Dish photos after the hero: clustered collage round a big centre tile (lamb). `area` places each tile.
+const FOOD_PHOTOS = [
+  { src: '/gallery/lamb-tenderstem.jpg', area: 'f-a', alt: 'Roast lamb with tenderstem broccoli and jus', caption: 'Roast lamb, tenderstem & jus' },
+  { src: '/gallery/pasta-pansy.jpg', area: 'f-c', alt: 'Tagliatelle with herbs and an edible pansy', caption: 'Herb tagliatelle' },
+  { src: '/gallery/meringue-strawberry.jpg', area: 'f-b', alt: 'Meringue with strawberry, cream and chocolate sticks', caption: 'Strawberry meringue' },
+  { src: '/gallery/eggs-hollandaise.jpg', area: 'f-d', alt: 'Poached eggs with hollandaise and edible flowers', caption: 'Eggs with hollandaise' },
+  { src: '/gallery/seared-steak-grill.jpg', area: 'f-e', alt: 'Seared steak slices fresh off the grill', caption: 'Seared steak off the grill' },
+  { src: '/gallery/ragu-parmesan.jpg', area: 'f-f', alt: 'Pasta ragu topped with parmesan and micro herbs', caption: 'Ragù with parmesan' },
+];
 
 const GALLERY_PHOTOS = [
-  { src: '/gallery/chef-live-fire-grill.jpg', alt: 'The chef tending a live-fire grill with hanging tomahawk steaks', width: 726, height: 1100 },
-  { src: '/gallery/pavlova-berries.jpg', alt: 'Pavlova with berries and edible flowers', width: 888, height: 1100 },
-  { src: '/gallery/mushrooms-on-toast.jpg', alt: 'Roasted mushrooms on toast with a pansy', width: 882, height: 1100 },
-  { src: '/gallery/prawn-avocado-toast.jpg', alt: 'Prawns with avocado and pink sauce on toast', width: 894, height: 1100 },
-  { src: '/gallery/roast-pork-gravy.jpg', alt: 'Gravy poured over roast pork, sprouts and potatoes', width: 884, height: 1100 },
-  { src: '/gallery/green-risotto.jpg', alt: 'Green risotto with tenderstem broccoli', width: 895, height: 1100 },
-  { src: '/gallery/waffle-stack-bacon.jpg', alt: 'Waffle stack with bacon and honey', width: 854, height: 1100 },
+  { src: '/photos/home-4.png', alt: 'Roast beef plated with carrots and tenderstem broccoli', area: 'g-a' },
+  { src: '/gallery/mushrooms-on-toast.jpg', alt: 'Roasted mushrooms on toast with a pansy', area: 'g-b' },
+  { src: '/gallery/waffle-stack-bacon.jpg', alt: 'Waffle stack with bacon and honey', area: 'g-c' },
+  { src: '/photos/home-3.png', alt: 'Hot buffet trays of rice and tomato sauce', area: 'g-d' },
+  { src: '/photos/buffet-1.jpg', alt: 'Sandwich platters with crisps', area: 'g-e' },
+  { src: '/photos/buffet-2.jpg', alt: 'Finger buffet spread with spring rolls and sandwiches', area: 'g-f' },
 ];
 
 export default function HomePage() {
@@ -27,6 +38,14 @@ export default function HomePage() {
             <span className="kicker">Our food</span>
             <h2>An experience worth savouring</h2>
             <p>Beautifully prepared food, thoughtfully presented and made to bring people together.</p>
+          </Reveal>
+          <Reveal as="div" className="food-plates stagger">
+            {FOOD_PHOTOS.map((f) => (
+              <figure key={f.src} className={`photo ${f.area}`}>
+                <Image src={f.src} alt={f.alt} fill sizes="(max-width: 700px) 60vw, 35vw" />
+                <figcaption>{f.caption}</figcaption>
+              </figure>
+            ))}
           </Reveal>
         </div>
       </section>
@@ -43,22 +62,22 @@ export default function HomePage() {
             <h2>Catering, your way</h2>
           </Reveal>
           <Reveal as="div" className="svc-rows">
-            <Link href="/#contact">
+            <Link href="/?service=event-catering#contact">
               <h3>Event catering</h3>
               <p>Bespoke catering for weddings, birthdays and celebrations, built around fresh, local ingredients.</p>
-              <span className="link-arrow enquire-link">Enquire</span>
+              <span className="enquire-btn">Enquire</span>
               <Image className="svc-photo" src="/photos/home-4.png" alt="" width={150} height={105} />
             </Link>
-            <Link href="/#contact">
+            <Link href="/?service=corporate-catering#contact">
               <h3>Corporate catering</h3>
               <p>Tailored menus for meetings, conferences and corporate breakfasts, delivered on time, every time.</p>
-              <span className="link-arrow enquire-link">Enquire</span>
+              <span className="enquire-btn">Enquire</span>
               <Image className="svc-photo" src="/photos/about-1.jpg" alt="" width={150} height={105} />
             </Link>
-            <Link href="/#contact">
+            <Link href="/?service=private-chef-hire#contact">
               <h3>Private chef hire</h3>
               <p>A personalised dining experience in your own home, with an exceptional chef at the stove.</p>
-              <span className="link-arrow">Enquire</span>
+              <span className="enquire-btn">Enquire</span>
               <Image className="svc-photo" src="/photos/home-3.png" alt="" width={150} height={105} />
             </Link>
           </Reveal>
@@ -75,11 +94,17 @@ export default function HomePage() {
             <Link className="btn on-dark" href="/#contact">Talk to us</Link>
           </Reveal>
           <Reveal as="div" className="about-photos stagger">
-            <div className="photo">
-              <Image src="/photos/about-1.jpg" alt="Chef plating roasted potatoes and sausages" fill sizes="(max-width: 860px) 50vw, 25vw" />
+            <div className="photo p1">
+              <Image src="/photos/about-1.jpg" alt="Chef plating roasted potatoes and sausages" fill sizes="(max-width: 860px) 60vw, 28vw" />
             </div>
-            <div className="photo">
-              <Image src="/photos/about-2.jpg" alt="Fresh scallops served on the half shell" fill sizes="(max-width: 860px) 50vw, 25vw" />
+            <div className="photo p2">
+              <Image src="/gallery/chef-live-fire-grill.jpg" alt="Chef cooking over a live-fire grill" fill sizes="(max-width: 860px) 45vw, 20vw" />
+            </div>
+            <div className="photo p3">
+              <Image src="/photos/buffet-3.jpg" alt="Afternoon tea stand with cakes and pastries" fill sizes="(max-width: 860px) 60vw, 28vw" />
+            </div>
+            <div className="photo p4">
+              <Image src="/gallery/roast-pork-gravy.jpg" alt="Gravy poured over roast pork, sprouts and potatoes" fill sizes="(max-width: 860px) 45vw, 20vw" />
             </div>
           </Reveal>
         </div>
@@ -113,9 +138,8 @@ export default function HomePage() {
                 <span className="tier-no">Board No. 1</span>
                 <h3>Finger buffet menu one</h3>
                 <p className="items">Selection of 3 types of sandwich<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli<span className="sep">·</span>fruit platter.</p>
-                <div className="price-tag" style={{ display: 'inline-block' }}>
-                  <b>£8.50</b>
-                  <span>Per head</span>
+                <div className="price-tag">
+                  <div className="price-main"><b>£8.50</b><span>per head</span></div>
                   <AddToOrder boardId="board-1" name="Finger buffet menu one" pricePerHead={8.5} />
                 </div>
               </div>
@@ -127,9 +151,8 @@ export default function HomePage() {
                 <span className="tier-no">Board No. 2</span>
                 <h3>Finger buffet menu two</h3>
                 <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter.</p>
-                <div className="price-tag" style={{ display: 'inline-block' }}>
-                  <b>£10.00</b>
-                  <span>Per head</span>
+                <div className="price-tag">
+                  <div className="price-main"><b>£10.00</b><span>per head</span></div>
                   <AddToOrder boardId="board-2" name="Finger buffet menu two" pricePerHead={10} />
                 </div>
               </div>
@@ -141,9 +164,8 @@ export default function HomePage() {
                 <span className="tier-no">Board No. 3</span>
                 <h3>Finger buffet menu three</h3>
                 <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>tandoori or peri peri chicken platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>cheese and pineapple skewers<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter<span className="sep">·</span>mini desserts platter.</p>
-                <div className="price-tag" style={{ display: 'inline-block' }}>
-                  <b>£12.50</b>
-                  <span>Per head</span>
+                <div className="price-tag">
+                  <div className="price-main"><b>£12.50</b><span>per head</span></div>
                   <AddToOrder boardId="board-3" name="Finger buffet menu three" pricePerHead={12.5} />
                 </div>
               </div>
@@ -161,6 +183,17 @@ export default function HomePage() {
             <h2>The kitchen&apos;s work</h2>
           </Reveal>
           <GalleryLightbox photos={GALLERY_PHOTOS} />
+          <div className="insta-cta">
+            <p>View more of our gallery on Instagram.</p>
+            <a className="btn on-dark" href="https://www.instagram.com/chef_jackjones/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+              </svg>
+              Follow on Instagram
+            </a>
+          </div>
         </div>
       </section>
 
@@ -172,7 +205,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal className="testimonial">
             <p className="quote">&ldquo;Fantastic food, will definitely be ordering again.&rdquo;</p>
-            <p className="by">— Almanita Weston</p>
+            <p className="by">Almanita Weston</p>
           </Reveal>
         </div>
       </section>
@@ -217,6 +250,7 @@ export default function HomePage() {
                 <label htmlFor="email">Email address *</label>
                 <input id="email" name="email" type="email" required />
               </div>
+              <ServiceSelect />
               <div>
                 <label htmlFor="message">Message *</label>
                 <textarea id="message" name="message" rows={6} required />
@@ -230,7 +264,10 @@ export default function HomePage() {
               <div className="contact-card">
                 <h3>Cardiff Catering Co.</h3>
                 <p>Serving Cardiff and the surrounding areas.</p>
-                <p>Cardiff, Wales, UK</p>
+                <div className="contact-actions">
+                  <a className="btn" href="tel:+447340345288">Call 07340 345288</a>
+                  <a className="btn on-dark ghost" href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a>
+                </div>
               </div>
               <div className="contact-card">
                 <h3>Prefer to plan ahead?</h3>

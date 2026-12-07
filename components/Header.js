@@ -6,13 +6,17 @@ import { useEffect, useRef, useState } from 'react';
 import { useCart, useCartBump } from '@/context/CartContext';
 
 const links = [
-  { href: '/#top', label: 'Home' },
-  { href: '/#food', label: 'Food' },
-  { href: '/#services', label: 'Services' },
+  { href: '/#services', label: 'Services', desktopOnly: true },
   { href: '/#menu', label: 'Menu' },
   { href: '/#gallery', label: 'Gallery' },
-  { href: '/#about', label: 'About' },
+  { href: '/#menu', label: 'Order now' },
   { href: '/#contact', label: 'Contact' },
+];
+
+const services = [
+  { slug: 'event-catering', label: 'Event catering' },
+  { slug: 'corporate-catering', label: 'Corporate catering' },
+  { slug: 'private-chef-hire', label: 'Private chef hire' },
 ];
 
 export default function Header() {
@@ -58,6 +62,11 @@ export default function Header() {
         <div className="wrap">
           <Link className="brand" href="/">
             <Image src="/logo-crest.svg" alt="Cardiff Catering Co." width={120} height={120} priority />
+            <span className="brand-text" aria-hidden="true">
+              <span className="brand-name">Cardiff</span>
+              <span className="brand-sub brand-sub-full">Catering Company</span>
+              <span className="brand-sub brand-sub-short">Catering Co.</span>
+            </span>
           </Link>
           <div className={`nav-backdrop${open ? ' open' : ''}`} onClick={close} />
           <nav className={`primary${open ? ' open' : ''}`}>
@@ -71,9 +80,25 @@ export default function Header() {
                 &times;
               </button>
             </div>
+            <div className="primary-services">
+              <Link href="/#services" className="primary-services-head" onClick={close}>
+                Services
+                <span className="primary-grid-arrow">&rarr;</span>
+              </Link>
+              <ul>
+                {services.map((sv) => (
+                  <li key={sv.slug}>
+                    <Link href={`/?service=${sv.slug}#contact`} onClick={close}>
+                      {sv.label}
+                      <span className="primary-grid-arrow">&rarr;</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <ul className="primary-grid">
               {links.map((l) => (
-                <li key={l.href}>
+                <li key={l.label} className={l.desktopOnly ? 'desktop-only' : undefined}>
                   <Link href={l.href} onClick={close}>
                     {l.label}
                     <span className="primary-grid-arrow">&rarr;</span>
@@ -92,6 +117,10 @@ export default function Header() {
                 </span>
                 <span className="primary-grid-arrow">&rarr;</span>
               </Link>
+              <div className="primary-contact">
+                <a href="tel:+447340345288">Call 07340 345288</a>
+                <a href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a>
+              </div>
               <Link className="btn on-dark" href="/#contact" onClick={close}>
                 Book now
               </Link>

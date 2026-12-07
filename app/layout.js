@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import BackToTop from '@/components/BackToTop';
 import { CartProvider } from '@/context/CartContext';
 import './globals.css';
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }) {
           <Header />
           {children}
           <Footer />
+          <BackToTop />
         </CartProvider>
       </body>
     </html>

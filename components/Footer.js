@@ -11,7 +11,6 @@ export default function Footer() {
         </div>
         <div>
           <h3>Explore</h3>
-          <p><Link href="/#food">Our food</Link></p>
           <p><Link href="/#services">Our services</Link></p>
           <p><Link href="/#menu">Finger buffet menu</Link></p>
           <p><Link href="/#gallery">Gallery</Link></p>
@@ -19,6 +18,8 @@ export default function Footer() {
         </div>
         <div>
           <h3>Get in touch</h3>
+          <p><a href="tel:+447340345288">07340 345288</a></p>
+          <p><a href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a></p>
           <p><Link href="/#contact">Contact form</Link></p>
           <p>Cardiff, Wales, UK</p>
         </div>
