@@ -10,6 +10,8 @@
   --bg-deep: #080808;   /* header / inputs / footer / dialog */
   --grey: #201d19;      /* panel / placeholder fill on dark ground */
   --gold: #C6A46A;
+  --yellow: #F2C14E;      /* filled buttons (Enquire, Book, Add to order…) */
+  --yellow-hover: #F7D877;
   --bronze: #8D704B;
   --cream: #F1EBDD;
   --text: #d9d1bf;      /* paragraph colour */
@@ -125,26 +127,26 @@ img { max-width: 100%; display: block; }
 /* -------- Buttons -------- */
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
-  background: var(--gold); color: var(--bg-deep);
+  background: var(--yellow); color: var(--bg-deep);
   font-family: var(--font-serif-stack);
   font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
   padding: 13px 26px; font-size: 0.8rem;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--yellow);
   cursor: pointer; white-space: nowrap;
   transition: background var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover { background: transparent; color: var(--gold); }
+  .btn:hover { background: transparent; color: var(--yellow); }
 }
 .btn:active { transform: scale(0.97); }
-.btn.on-dark { border-color: var(--gold); }
+.btn.on-dark { border-color: var(--yellow); }
 /* Filled cream button: the second call to action next to a gold one */
 .btn.cream { background: var(--cream); border-color: var(--cream); color: var(--bg-deep); }
 @media (hover: hover) and (pointer: fine) {
   .btn.cream:hover { background: transparent; color: var(--cream); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .btn.on-dark:hover { background: var(--gold); color: var(--bg-deep); }
+  .btn.on-dark:hover { background: var(--yellow-hover); border-color: var(--yellow-hover); color: var(--bg-deep); }
 }
 .link-arrow {
   border-bottom: 1px solid var(--gold);
@@ -157,13 +159,13 @@ img { max-width: 100%; display: block; }
 .enquire-btn {
   justify-self: start; display: inline-flex; align-items: center;
   margin-top: 10px; padding: 11px 24px;
-  background: #F2C14E; color: var(--bg-deep);
+  background: var(--yellow); color: var(--bg-deep);
   font-family: var(--font-serif-stack); font-weight: 500;
   font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
   transition: background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .enquire-btn:hover { background: #F7D877; }
+  .enquire-btn:hover { background: var(--yellow-hover); }
 }
 .enquire-btn:active { transform: scale(0.97); }
 
@@ -314,9 +316,9 @@ footer p { color: var(--text-mute); font-size: 0.92rem; }
 
 /* Compact bar: price on the left, link to the menu page on the right */
 .price-tag {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
   gap: 12px 16px; margin-top: 22px; padding: 14px 16px;
-  background: var(--gold); color: var(--bg-deep);
+  background: var(--yellow); color: var(--bg-deep);
 }
 .price-main { display: flex; flex-direction: column; line-height: 1; }
 .price-tag b { font-family: var(--font-display-stack); font-weight: 600; font-size: 1.9rem; }
@@ -325,6 +327,8 @@ footer p { color: var(--text-mute); font-size: 0.92rem; }
   padding: 10px 14px; font-size: 0.7rem; letter-spacing: 0.12em;
   background: var(--bg-deep); border-color: var(--bg-deep); color: var(--cream);
   justify-content: center;
+  /* stays on the price's line; wraps its own text on narrow phones */
+  white-space: normal; text-align: center; min-width: 0;
 }
 @media (hover: hover) and (pointer: fine) {
   .price-tag .btn:hover { background: transparent; color: var(--bg-deep); }
@@ -500,9 +504,9 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 .contact-card p { font-size: 0.95rem; }
 .contact-actions { display: grid; gap: 10px; margin-top: 18px; }
 .contact-actions .btn { justify-content: center; white-space: normal; text-align: center; }
-.btn.ghost { background: transparent; color: var(--gold); text-transform: none; letter-spacing: 0.04em; font-size: 0.9rem; }
+.btn.ghost { background: transparent; color: var(--gold); border-color: var(--gold); text-transform: none; letter-spacing: 0.04em; font-size: 0.9rem; }
 @media (hover: hover) and (pointer: fine) {
-  .btn.ghost:hover { background: var(--gold); color: var(--bg-deep); }
+  .btn.ghost:hover { background: var(--yellow); color: var(--bg-deep); }
 }
 
 /* -------- Back to top -------- */
@@ -516,7 +520,7 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
 .to-top:active { transform: scale(0.94); }
 @media (hover: hover) and (pointer: fine) {
-  .to-top:hover { background: var(--gold); color: var(--bg-deep); }
+  .to-top:hover { background: var(--yellow); color: var(--bg-deep); }
 }
 
 /* -------- Mobile nav: right-hand drawer -------- */
@@ -997,10 +1001,12 @@ dialog.lightbox .lightbox-close {
 @media (min-width: 860px) { .menu-page-grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; } }
 .menu-page-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--grey); }
 .menu-page-photo img { object-fit: cover; }
+/* Phones: go straight to the price, sandwich choices and order button */
+@media (max-width: 859px) { .menu-page-photo { display: none; } .menu-page { padding-top: 110px; } }
 .menu-page h1 { margin-bottom: 6px; }
 .menu-page-price { color: var(--gold); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.14em; margin: 0 0 26px; }
 .menu-page-price b { font-family: var(--font-display-stack); font-weight: 600; font-size: 2.4rem; letter-spacing: 0; text-transform: none; margin-right: 6px; }
-.menu-page-order { background: var(--gold); color: var(--bg-deep); padding: 18px; display: grid; gap: 16px; }
+.menu-page-order { background: var(--yellow); color: var(--bg-deep); padding: 18px; display: grid; gap: 16px; }
 .menu-page-order .add-to-order .btn { flex: 1; justify-content: center; background: var(--bg-deep); border-color: var(--bg-deep); color: var(--cream); }
 @media (hover: hover) and (pointer: fine) {
   .menu-page-order .add-to-order .btn:hover { background: transparent; color: var(--bg-deep); }
