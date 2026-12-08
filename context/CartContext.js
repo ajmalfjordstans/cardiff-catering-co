@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, useCallback } from 'react';
-import { BOARDS } from '@/lib/boards';
+import { BOARDS, linePricePerHead } from '@/lib/boards';
 
 const STORAGE_KEY = 'cardiff_catering_cart';
 
@@ -77,7 +77,7 @@ export function CartProvider({ children }) {
 
   const itemCount = useMemo(() => items.reduce((s, i) => s + i.heads, 0), [items]);
   const subtotal = useMemo(
-    () => items.reduce((s, i) => s + (BOARDS[i.boardId]?.pricePerHead || 0) * i.heads, 0),
+    () => items.reduce((s, i) => s + (linePricePerHead(BOARDS[i.boardId], i.sandwiches) || 0) * i.heads, 0),
     [items]
   );
 

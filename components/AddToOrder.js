@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 import { useCart } from '@/context/CartContext';
-import { BOARDS, SANDWICH_OPTIONS, SANDWICH_PICKS } from '@/lib/boards';
+import { BOARDS, SANDWICH_CHOICES, SANDWICH_PICKS, WRAP_UPGRADE, WRAP_UPGRADE_EXTRA, hasWrapUpgrade, linePricePerHead, shortMoney } from '@/lib/boards';
 
 // Guests stepper + "Add to order". With `withSandwiches`, also the old site's three
 // "Sandwich selection" dropdowns, carried into the cart and the order email.
@@ -11,7 +11,7 @@ export default function AddToOrder({ boardId, withSandwiches = false }) {
   const { addItem } = useCart();
   const uid = useId();
   const [heads, setHeads] = useState(10);
-  const [sandwiches, setSandwiches] = useState(() => Array(SANDWICH_PICKS).fill(SANDWICH_OPTIONS[0]));
+  const [sandwiches, setSandwiches] = useState(() => Array(SANDWICH_PICKS).fill(SANDWICH_CHOICES[0]));
   const [justAdded, setJustAdded] = useState(false);
   const timer = useRef(null);
 
@@ -30,21 +30,33 @@ export default function AddToOrder({ boardId, withSandwiches = false }) {
     timer.current = setTimeout(() => setJustAdded(false), 1400);
   }
 
+  const wrap = withSandwiches && hasWrapUpgrade(sandwiches);
+  const perHead = linePricePerHead(board, withSandwiches ? sandwiches : []);
+
   return (
     <>
       {withSandwiches && (
-        <div className="sandwich-picks">
-          {sandwiches.map((value, i) => (
-            <div key={i}>
-              <label htmlFor={`${uid}-s${i}`}>Sandwich selection{i ? ` ${i + 1}` : ''}</label>
-              <select id={`${uid}-s${i}`} value={value} onChange={(e) => pick(i, e.target.value)}>
-                {SANDWICH_OPTIONS.map((o) => (
-                  <option key={o} value={o}>{o}</option>
-                ))}
-              </select>
-            </div>
-          ))}
-        </div>
+        <>
+          <div className="sandwich-picks">
+            {sandwiches.map((value, i) => (
+              <div key={i}>
+                <label htmlFor={`${uid}-s${i}`}>Sandwich selection{i ? ` ${i + 1}` : ''}</label>
+                <select id={`${uid}-s${i}`} value={value} onChange={(e) => pick(i, e.target.value)}>
+                  {SANDWICH_CHOICES.map((o) => (
+                    <option key={o} value={o}>
+                      {o === WRAP_UPGRADE ? `${o} (+${shortMoney(WRAP_UPGRADE_EXTRA)}/head)` : o}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ))}
+          </div>
+          <p className="sandwich-note">
+            {wrap
+              ? `Includes ${WRAP_UPGRADE.toLowerCase()} upgrade (+${shortMoney(WRAP_UPGRADE_EXTRA)}/head) — ${shortMoney(perHead)} per head.`
+              : `Optional: swap a sandwich choice for ${WRAP_UPGRADE.toLowerCase()}s (+${shortMoney(WRAP_UPGRADE_EXTRA)}/head).`}
+          </p>
+        </>
       )}
       <div className="add-to-order">
         <div className="stepper" role="group" aria-label={`Number of guests for ${board.name}`}>

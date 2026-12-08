@@ -21,6 +21,7 @@ export default function EnquiryForm() {
         body: JSON.stringify({
           name: data.get('name'),
           email: data.get('email'),
+          phone: data.get('phone'),
           service: data.get('service'),
           message: data.get('message'),
           copy: data.get('copy') === 'on',
@@ -58,6 +59,10 @@ export default function EnquiryForm() {
       <div>
         <label htmlFor="email">Email address *</label>
         <input id="email" name="email" type="email" autoComplete="email" maxLength={200} required />
+      </div>
+      <div>
+        <label htmlFor="phone">Phone number *</label>
+        <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} required />
       </div>
       <ServiceSelect />
       <div>

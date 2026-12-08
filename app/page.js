@@ -26,7 +26,7 @@ const JSON_LD = {
       email: 'info@cardiffcatering.co.uk',
       address: { '@type': 'PostalAddress', addressLocality: 'Cardiff', addressRegion: 'Wales', addressCountry: 'GB' },
       areaServed: { '@type': 'City', name: 'Cardiff' },
-      priceRange: '£8.50–£12.50 per head',
+      priceRange: '£10–£15 per head',
       sameAs: ['https://www.instagram.com/chef_jackjones/'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -249,44 +249,29 @@ export default function HomePage() {
           </Reveal>
 
           <div className="dish-rows">
-            <Reveal as="div" className="dish-row">
-              <Link className="dish-photo" href={boardPath(BOARDS['board-1'])}><Image src={BOARDS['board-1'].cover.src} alt={BOARDS['board-1'].cover.alt} fill quality={90} sizes="(max-width: 800px) 100vw, 50vw" /></Link>
-              <div>
-                <span className="tier-no">Board No. 1</span>
-                <h3><Link href={boardPath(BOARDS['board-1'])}>Finger buffet menu 1</Link></h3>
-                <p className="items">Selection of 3 types of sandwich<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli<span className="sep">·</span>fruit platter.</p>
-                <div className="price-tag">
-                  <div className="price-main"><b>{shortMoney(BOARDS['board-1'].pricePerHead)}</b><span>per head</span></div>
-                  <Link className="btn" href={boardPath(BOARDS['board-1'])}>Choose sandwiches &amp; order</Link>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal as="div" className="dish-row">
-              <Link className="dish-photo" href={boardPath(BOARDS['board-2'])}><Image src={BOARDS['board-2'].cover.src} alt={BOARDS['board-2'].cover.alt} fill quality={90} sizes="(max-width: 800px) 100vw, 50vw" /></Link>
-              <div>
-                <span className="tier-no">Board No. 2</span>
-                <h3><Link href={boardPath(BOARDS['board-2'])}>Finger buffet menu 2</Link></h3>
-                <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter.</p>
-                <div className="price-tag">
-                  <div className="price-main"><b>{shortMoney(BOARDS['board-2'].pricePerHead)}</b><span>per head</span></div>
-                  <Link className="btn" href={boardPath(BOARDS['board-2'])}>Choose sandwiches &amp; order</Link>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal as="div" className="dish-row">
-              <Link className="dish-photo" href={boardPath(BOARDS['board-3'])}><Image src={BOARDS['board-3'].cover.src} alt={BOARDS['board-3'].cover.alt} fill quality={90} sizes="(max-width: 800px) 100vw, 50vw" /></Link>
-              <div>
-                <span className="tier-no">Board No. 3</span>
-                <h3><Link href={boardPath(BOARDS['board-3'])}>Finger buffet menu 3</Link></h3>
-                <p className="items">Selection of sandwiches<span className="sep">·</span>sausage rolls<span className="sep">·</span>crisp selection<span className="sep">·</span>mini pizza platter<span className="sep">·</span>tandoori or peri peri chicken platter<span className="sep">·</span>mixed chicken bites platter with sweet chilli dip<span className="sep">·</span>cheese and pineapple skewers<span className="sep">·</span>mixed Indian platter with mango chutney dip<span className="sep">·</span>mixed Chinese platter<span className="sep">·</span>fruit platter<span className="sep">·</span>mini desserts platter.</p>
-                <div className="price-tag">
-                  <div className="price-main"><b>{shortMoney(BOARDS['board-3'].pricePerHead)}</b><span>per head</span></div>
-                  <Link className="btn" href={boardPath(BOARDS['board-3'])}>Choose sandwiches &amp; order</Link>
-                </div>
-              </div>
-            </Reveal>
+            {BOARD_ORDER.map((id) => {
+              const b = BOARDS[id];
+              return (
+                <Reveal as="div" className="dish-row" key={b.id}>
+                  <Link className="dish-photo" href={boardPath(b)}>
+                    <Image src={b.cover.src} alt={b.cover.alt} fill quality={90} sizes="(max-width: 800px) 100vw, 50vw" />
+                  </Link>
+                  <div>
+                    <span className="tier-no">Board No. {b.no}</span>
+                    <h3><Link href={boardPath(b)}>{b.name}</Link></h3>
+                    <p className="items">
+                      {b.items.map((it, i, arr) => (
+                        <span key={it}>{it}{i < arr.length - 1 && <span className="sep">·</span>}</span>
+                      ))}
+                    </p>
+                    <div className="price-tag">
+                      <div className="price-main"><b>{shortMoney(b.pricePerHead)}</b><span>per head</span></div>
+                      <Link className="btn" href={boardPath(b)}>Choose sandwiches &amp; order</Link>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
 
           <Reveal as="div" className="dietary">

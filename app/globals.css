@@ -137,10 +137,10 @@ img { max-width: 100%; display: block; }
 }
 .btn:active { transform: scale(0.97); }
 .btn.on-dark { border-color: var(--yellow); }
-/* Filled cream button: the second call to action next to a gold one */
-.btn.cream { background: var(--cream); border-color: var(--cream); color: var(--bg-deep); }
+/* Outlined cream button: transparent background, cream border + text */
+.btn.cream { background: transparent; border-color: var(--cream); color: var(--cream); }
 @media (hover: hover) and (pointer: fine) {
-  .btn.cream:hover { background: transparent; color: var(--cream); }
+  .btn.cream:hover { background: var(--cream); color: var(--bg-deep); }
 }
 @media (hover: hover) and (pointer: fine) {
   .btn.on-dark:hover { background: var(--yellow-hover); border-color: var(--yellow-hover); color: var(--bg-deep); }
@@ -274,7 +274,7 @@ nav.primary ul.nav-dropdown a:hover, nav.primary ul.nav-dropdown a:focus-visible
 
 /* -------- Sections -------- */
 section { padding: 88px 0; }
-.section-head { max-width: 640px; margin-bottom: 36px; }
+.section-head { max-width: 640px; margin-bottom: 24px; }
 .kicker {
   display: block;
   font-family: var(--font-serif-stack); font-size: 0.78rem;
@@ -323,6 +323,13 @@ footer a:hover { color: var(--gold); }
 footer p { color: var(--text-mute); font-size: 0.92rem; }
 .foot-bottom { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 .foot-bottom small { color: var(--text-mute); font-size: 0.8rem; }
+footer a, footer p { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 860px) {
+  footer { padding: 50px 0 32px; }
+  footer .wrap { grid-template-columns: 1fr; gap: 32px; }
+  footer p { font-size: 1rem; line-height: 1.6; }
+  .foot-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
 
 /* -------- Menu board (finger buffet tiers) -------- */
 .menu-tier {
@@ -336,8 +343,8 @@ footer p { color: var(--text-mute); font-size: 0.92rem; }
   letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; display: block;
 }
 .menu-tier h2 { font-size: 1.9rem; margin-bottom: 14px; }
-.menu-tier .items { font-size: 1rem; color: var(--text); max-width: 56ch; }
-.menu-tier .items .sep { color: var(--gold); margin: 0 6px; }
+.menu-tier .items, .dish-row .items { font-size: 1rem; color: var(--text); max-width: 56ch; }
+.menu-tier .items .sep, .dish-row .items .sep { color: var(--gold); margin: 0 6px; }
 
 /* Compact bar: price on the left, link to the menu page on the right */
 .price-tag {
@@ -620,8 +627,8 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   }
   nav.primary .primary-grid li { border: 1px solid var(--line); margin: -1px 0 0 -1px; }
   nav.primary .primary-grid a {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-    height: 92px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    height: 64px; padding: 14px;
     font-size: 0.85rem;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream);
     border-bottom: none;
@@ -664,7 +671,7 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   }
   nav.primary .primary-services a:active { background: var(--gold); color: var(--bg-deep); }
   nav.primary .primary-grid { padding-top: 12px; flex: 0 0 auto; }
-  nav.primary .primary-grid a { height: 72px; }
+  nav.primary .primary-grid a { height: 56px; }
 
   .primary-contact { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
   nav.primary .primary-contact a {
@@ -785,7 +792,7 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 .food-plates {
   /* Whole cluster fits in 80% of the screen height; width scales with it so tiles keep their shape */
   --h: 80vh;
-  display: grid; gap: 10px; margin: 36px auto 0;
+  display: grid; gap: 10px; margin: 0 auto;
   height: var(--h); width: min(100%, calc(var(--h) * 1.67));
   grid-template-columns: repeat(16, minmax(0, 1fr));
   grid-template-rows: repeat(12, minmax(0, 1fr));
@@ -826,7 +833,7 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
   letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); line-height: 1.4;
 }
 @media (max-width: 700px) {
-  .food-plates { gap: 5px; margin-top: 24px; width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 1fr)); }
+  .food-plates { gap: 5px; width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 1fr)); }
   /* Too small to read at phone size: show 8 of the 11 */
   .food-plates .f-j, .food-plates .f-k, .food-plates .f-m { display: none; }
   /* Phone: three flush bands — big tile + two stacked, logo between two photos, then mirrored */
@@ -1044,5 +1051,6 @@ dialog.lightbox .lightbox-close {
   width: 100%; padding: 10px 12px; font: inherit; font-size: 0.95rem;
   background: var(--cream); color: var(--bg-deep); border: 1px solid var(--bg-deep); border-radius: 0;
 }
+.sandwich-note { margin: 0; font-size: 0.85rem; line-height: 1.4; color: rgba(8,8,8,0.82); }
 .menu-page-items { margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .menu-page-items li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--cream); }

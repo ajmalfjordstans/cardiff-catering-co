@@ -1,4 +1,4 @@
-import { BOARDS, SANDWICH_OPTIONS, SANDWICH_PICKS, money } from '@/lib/boards';
+import { BOARDS, SANDWICH_CHOICES, SANDWICH_PICKS, WRAP_UPGRADE, WRAP_UPGRADE_EXTRA, hasWrapUpgrade, linePricePerHead, money } from '@/lib/boards';
 import { mailConfig, EMAIL_RE, esc, clean, layout } from '@/lib/mail';
 
 export const runtime = 'nodejs';
@@ -40,11 +40,13 @@ export async function POST(request) {
       const board = BOARDS[i?.boardId];
       const heads = Math.floor(Number(i?.heads));
       if (!board || !Number.isFinite(heads) || heads < 1 || heads > 2000) return null;
-      // Sandwich choices must be from the list; anything else is dropped.
+      // Sandwich choices must be from the list (incl. the paid wrap upgrade); anything else is dropped.
       const sandwiches = (Array.isArray(i.sandwiches) ? i.sandwiches : [])
         .slice(0, SANDWICH_PICKS)
-        .filter((s) => SANDWICH_OPTIONS.includes(s));
-      return { name: board.name, pricePerHead: board.pricePerHead, heads, total: board.pricePerHead * heads, sandwiches };
+        .filter((s) => SANDWICH_CHOICES.includes(s));
+      const wrap = hasWrapUpgrade(sandwiches);
+      const pricePerHead = linePricePerHead(board, sandwiches);
+      return { name: board.name, pricePerHead, heads, total: pricePerHead * heads, sandwiches, wrap };
     })
     .filter(Boolean);
 
@@ -64,9 +66,20 @@ export async function POST(request) {
   const when = prettyDate(date);
   const firstName = name.split(/\s+/)[0];
 
-  const sandwichHtml = (l) =>
-    l.sandwiches.length ? `<br><span style="color:#9a927f;font-size:13px">Sandwiches: ${esc(l.sandwiches.join(', '))}</span>` : '';
-  const sandwichText = (l) => (l.sandwiches.length ? `\n  Sandwiches: ${l.sandwiches.join(', ')}` : '');
+  const sandwichHtml = (l) => {
+    const sandwiches = l.sandwiches.filter((s) => s !== WRAP_UPGRADE);
+    const parts = [];
+    if (sandwiches.length) parts.push(`Sandwiches: ${esc(sandwiches.join(', '))}`);
+    if (l.wrap) parts.push(`Upgrade: ${esc(WRAP_UPGRADE)} (+${money(WRAP_UPGRADE_EXTRA)}/head)`);
+    return parts.length ? `<br><span style="color:#9a927f;font-size:13px">${parts.join(' · ')}</span>` : '';
+  };
+  const sandwichText = (l) => {
+    const sandwiches = l.sandwiches.filter((s) => s !== WRAP_UPGRADE);
+    const parts = [];
+    if (sandwiches.length) parts.push(`Sandwiches: ${sandwiches.join(', ')}`);
+    if (l.wrap) parts.push(`Upgrade: ${WRAP_UPGRADE} (+${money(WRAP_UPGRADE_EXTRA)}/head)`);
+    return parts.length ? `\n  ${parts.join('\n  ')}` : '';
+  };
 
   const rowsHtml = lines
     .map(

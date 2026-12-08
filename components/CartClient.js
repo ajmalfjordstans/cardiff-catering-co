@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
-import { BOARDS, boardPath, money } from '@/lib/boards';
+import { BOARDS, boardPath, money, linePricePerHead, WRAP_UPGRADE, WRAP_UPGRADE_EXTRA, hasWrapUpgrade } from '@/lib/boards';
 
 function tomorrow() {
   const d = new Date();
@@ -79,13 +79,19 @@ export default function CartClient() {
           {items.map((item) => {
             const board = BOARDS[item.boardId];
             if (!board) return null;
+            const perHead = linePricePerHead(board, item.sandwiches);
+            const wrap = hasWrapUpgrade(item.sandwiches);
+            const sandwichList = item.sandwiches?.filter((s) => s !== WRAP_UPGRADE) || [];
             return (
             <div className="cart-row" key={item.key}>
               <div className="cart-row-info">
                 <p className="cart-row-name"><Link href={boardPath(board)}>{board.name}</Link></p>
-                <p className="cart-row-price">{money(board.pricePerHead)} per head</p>
-                {item.sandwiches?.length > 0 && (
-                  <p className="cart-row-extra">Sandwiches: {item.sandwiches.join(', ')}</p>
+                <p className="cart-row-price">{money(perHead)} per head</p>
+                {sandwichList.length > 0 && (
+                  <p className="cart-row-extra">Sandwiches: {sandwichList.join(', ')}</p>
+                )}
+                {wrap && (
+                  <p className="cart-row-extra">Upgrade: {WRAP_UPGRADE} (+{money(WRAP_UPGRADE_EXTRA)}/head)</p>
                 )}
               </div>
               <div className="stepper" role="group" aria-label={`Heads for ${item.name}`}>
@@ -93,7 +99,7 @@ export default function CartClient() {
                 <span>{item.heads}</span>
                 <button type="button" onClick={() => setHeads(item.key, item.heads + 1)} aria-label="Increase heads">+</button>
               </div>
-              <p className="cart-row-total">{money(board.pricePerHead * item.heads)}</p>
+              <p className="cart-row-total">{money(perHead * item.heads)}</p>
               <button type="button" className="cart-remove" onClick={() => removeItem(item.key)} aria-label={`Remove ${item.name}`}>
                 Remove
               </button>

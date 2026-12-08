@@ -22,12 +22,13 @@ export async function POST(request) {
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 200);
+  const phone = clean(body.phone, 30);
   const message = clean(body.message, 5000);
   const serviceValue = clean(body.service, 60);
   const wantsCopy = body.copy === true;
   const service = SERVICES.find((s) => s.value === serviceValue)?.label;
 
-  if (!name || !message || !service || !EMAIL_RE.test(email)) {
+  if (!name || !phone || !message || !service || !EMAIL_RE.test(email)) {
     return Response.json({ ok: false, error: 'Please fill in every field with a valid email address.' }, { status: 400 });
   }
 
@@ -43,12 +44,13 @@ export async function POST(request) {
       to: MAIL_TO,
       replyTo: { name, address: email },
       subject: `New enquiry: ${service} from ${name}`,
-      text: `New enquiry from the website\n\nName: ${name}\nEmail: ${email}\nService: ${service}\n\nMessage:\n${message}\n`,
+      text: `New enquiry from the website\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${message}\n`,
       html: layout(`
   <h2 style="margin:0 0 16px;font-weight:normal;font-size:24px;color:#F1EBDD">New enquiry: ${esc(service)}</h2>
   <table style="font-family:Arial,sans-serif;font-size:15px;color:#d9d1bf;border-collapse:collapse">
     <tr><td style="padding:4px 16px 4px 0;color:#9a927f">Name</td><td>${esc(name)}</td></tr>
     <tr><td style="padding:4px 16px 4px 0;color:#9a927f">Email</td><td><a style="color:#C6A46A" href="mailto:${esc(email)}">${esc(email)}</a></td></tr>
+    <tr><td style="padding:4px 16px 4px 0;color:#9a927f">Phone</td><td><a style="color:#C6A46A" href="tel:${esc(phone)}">${esc(phone)}</a></td></tr>
     <tr><td style="padding:4px 16px 4px 0;color:#9a927f">Service</td><td>${esc(service)}</td></tr>
   </table>
   <p style="margin:18px 0 6px;font-family:Arial,sans-serif;font-size:13px;color:#9a927f">Message</p>
@@ -58,7 +60,9 @@ export async function POST(request) {
 
     // 2. Confirmation to the customer (with their message if they ticked "Send me a copy").
     const copyHtml = wantsCopy
-      ? `<p style="margin:20px 0 6px;font-family:Arial,sans-serif;font-size:13px;color:#9a927f">Your message</p>
+      ? `<p style="margin:20px 0 6px;font-family:Arial,sans-serif;font-size:13px;color:#9a927f">Your details</p>
+  <p style="margin:0 0 4px;font-family:Arial,sans-serif;font-size:15px;color:#d9d1bf">Phone: <a style="color:#C6A46A" href="tel:${esc(phone)}">${esc(phone)}</a></p>
+  <p style="margin:18px 0 6px;font-family:Arial,sans-serif;font-size:13px;color:#9a927f">Your message</p>
   <p style="margin:0;padding:14px;background:#201d19;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#d9d1bf">${messageHtml}</p>`
       : '';
     await transporter.sendMail({
@@ -69,7 +73,7 @@ export async function POST(request) {
       text:
         `Hi ${firstName},\n\nThank you for getting in touch about ${service.toLowerCase()}. ` +
         `We've received your enquiry and will get back to you as soon as possible.\n\n` +
-        (wantsCopy ? `Your message:\n${message}\n\n` : '') +
+        (wantsCopy ? `Your details:\nPhone: ${phone}\n\nYour message:\n${message}\n\n` : '') +
         `If anything is urgent, call us on 07340 345288.\n\nCardiff Catering Company\n`,
       html: layout(`
   <h2 style="margin:0 0 16px;font-weight:normal;font-size:24px;color:#F1EBDD">Thank you, ${esc(firstName)}</h2>
