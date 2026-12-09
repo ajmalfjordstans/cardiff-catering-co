@@ -306,13 +306,17 @@ export default function HomePage() {
 
       <section id="contact">
         <div className="wrap">
-          <Reveal as="div" className="section-head">
-            <h2>Contact us</h2>
-            <p>Have a question or ready to book our services? Fill out the form below and we&apos;ll get back to you as soon as possible.</p>
-          </Reveal>
+
           <div className="contact-grid">
-            <EnquiryForm />
+            <Reveal as="div" className="section-head">
+              <h2>Contact us</h2>
+              <p>Have a question or ready to book our services? Fill out the form below and we&apos;ll get back to you as soon as possible.</p>
+              <EnquiryForm />
+            </Reveal>
             <Reveal>
+              <Reveal as="div" className="about-photo">
+                <Image src="/gallery/chef-live-fire-grill.jpg" alt="Chef cooking over a live-fire grill" fill sizes="(max-width: 860px) 100vw, 40vw" />
+              </Reveal>
               <div className="contact-card">
                 <h3>Cardiff Catering Company</h3>
                 <p>Serving Cardiff and the surrounding areas.</p>
@@ -321,9 +325,42 @@ export default function HomePage() {
                   <a className="btn on-dark ghost" href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a>
                 </div>
               </div>
-              <div className="contact-card">
+            </Reveal>
+          </div>
+          <div className="contact-bottom">
+            <Reveal as="div" className="contact-card contact-plan-card">
+              <div>
                 <h3>Prefer to plan ahead?</h3>
                 <p>Browse our <Link href="/#menu" className="link-arrow">finger buffet menus</Link> or see the <Link href="/#gallery" className="link-arrow">Chef&rsquo;s Gallery</Link> before you get in touch.</p>
+              </div>
+              <div className="contact-actions">
+                <Link className="btn" href="/#menu">Finger buffet menus</Link>
+                <Link className="btn on-dark ghost" href="/#gallery">Chef&rsquo;s Gallery</Link>
+              </div>
+            </Reveal>
+            <Reveal as="div" className="contact-card contact-map-card">
+              <div className="contact-map-head">
+                <div>
+                  <h3>Find us</h3>
+                  <p>1 Caldicot Road, Cardiff, CF5 5EH</p>
+                </div>
+                <a
+                  className="link-arrow"
+                  href="https://maps.apple.com/place?address=1+Caldicot+Road%2C+Cardiff%2C+CF5+5EH%2C+Wales&coordinate=51.473585%2C-3.245611&name=1+Caldicot+Road"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open in Apple Maps
+                </a>
+              </div>
+              <div className="contact-map">
+                <iframe
+                  title="Map showing 1 Caldicot Road, Cardiff, CF5 5EH"
+                  src="https://maps.google.com/maps?q=1+Caldicot+Road,+Cardiff,+CF5+5EH&ll=51.473585,-3.245611&z=16&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
               </div>
             </Reveal>
           </div>
