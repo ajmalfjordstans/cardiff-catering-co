@@ -315,7 +315,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal>
               <Reveal as="div" className="about-photo">
-                <Image src="/gallery/chef-live-fire-grill.jpg" alt="Chef cooking over a live-fire grill" fill sizes="(max-width: 860px) 100vw, 40vw" />
+                <Image src="/photos/about-1.jpg" alt="Chef cooking over a live-fire grill" fill sizes="(max-width: 860px) 100vw, 40vw" />
               </Reveal>
               <div className="contact-card">
                 <h3>Cardiff Catering Company</h3>
