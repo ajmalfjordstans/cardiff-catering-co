@@ -24,12 +24,34 @@ export default function Footer() {
           <p><a href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a></p>
           <p><Link href="/#contact">Contact form</Link></p>
           <p>Cardiff, Wales, UK</p>
+          <p>
+            <a
+              className="foot-social"
+              href="https://www.instagram.com/chef_jackjones/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+              </svg>
+              <span>@chef_jackjones</span>
+            </a>
+          </p>
         </div>
       </div>
       <div className="wrap foot-bottom">
         <small>&copy; {new Date().getFullYear()} Cardiff Catering Company. All rights reserved.</small>
-     <small></small>
-        <small>Powered by shopcube</small>
+        <a
+          className="foot-powered"
+          href="https://shopcube.co.uk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Powered by</span>
+          <Image src="/shopcube-logo.webp" alt="ShopCube" width={321} height={72} />
+        </a>
       </div>
     </footer>
   );
