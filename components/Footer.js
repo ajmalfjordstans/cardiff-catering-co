@@ -43,6 +43,11 @@ export default function Footer() {
       </div>
       <div className="wrap foot-bottom">
         <small>&copy; {new Date().getFullYear()} Cardiff Catering Company. All rights reserved.</small>
+        <small>
+          <Link href="/cookies">Cookie policy</Link>
+          {' · '}
+          <button type="button" className="foot-cookie" data-cookie-settings="">Cookie settings</button>
+        </small>
         <a
           className="foot-powered"
           href="https://shopcube.co.uk"

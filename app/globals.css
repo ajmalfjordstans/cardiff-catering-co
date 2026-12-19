@@ -1079,3 +1079,12 @@ dialog.lightbox .lightbox-close {
 .sandwich-note { margin: 0; font-size: 0.85rem; line-height: 1.4; color: rgba(8,8,8,0.82); }
 .menu-page-items { margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .menu-page-items li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--cream); }
+
+/* -------- Cookie policy -------- */
+.foot-cookie { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.foot-cookie:hover { text-decoration: underline; }
+.legal { max-width: 760px; }
+.legal h2 { font-size: 1.5rem; margin: 32px 0 10px; }
+.legal p, .legal li { margin-bottom: 10px; }
+.legal ul { padding-left: 20px; }
+.legal a, .legal button { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

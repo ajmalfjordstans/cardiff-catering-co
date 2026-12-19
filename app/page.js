@@ -354,12 +354,11 @@ export default function HomePage() {
                 </a>
               </div>
               <div className="contact-map">
-                <iframe
+                {/* Loads only once "maps and videos" is allowed in the cookie banner (app/layout.js). */}
+                <shopcube-embed
                   title="Map showing 1 Caldicot Road, Cardiff, CF5 5EH"
                   src="https://maps.google.com/maps?q=1+Caldicot+Road,+Cardiff,+CF5+5EH&ll=51.473585,-3.245611&z=16&output=embed"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
+                  provider="Google Maps"
                 />
               </div>
             </Reveal>
