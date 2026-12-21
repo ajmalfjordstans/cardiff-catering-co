@@ -1,7 +1,9 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import BackToTop from '@/components/BackToTop';
+import CookieBanner from '@/components/CookieBanner';
 import { CartProvider } from '@/context/CartContext';
+import { CookieConsentProvider } from '@/context/CookieConsentContext';
 import { SITE_URL, ASSET_URL } from '@/lib/site';
 import './globals.css';
 
@@ -65,25 +67,17 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap"
           rel="stylesheet"
         />
-        {/* The cookie banner: asks before the Google map loads. When the cookie policy (app/cookies)
-            changes, change data-version too, and visitors are asked again. */}
-        <script
-          async
-          src="https://store.shopcube.co.uk/sc-assets/cookie-consent.js"
-          data-cookie-consent=""
-          data-categories="media"
-          data-policy="/cookies"
-          data-version="2026-12-19"
-          data-color="#080808"
-        />
       </head>
       <body>
-        <CartProvider>
-          <Header />
-          {children}
-          <Footer />
-          <BackToTop />
-        </CartProvider>
+        <CookieConsentProvider>
+          <CartProvider>
+            <Header />
+            {children}
+            <Footer />
+            <BackToTop />
+            <CookieBanner />
+          </CartProvider>
+        </CookieConsentProvider>
       </body>
     </html>
   );

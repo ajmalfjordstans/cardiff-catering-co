@@ -5,6 +5,7 @@ import ScrollCookHero from '@/components/ScrollCookHero';
 import { BOARDS, BOARD_ORDER, boardPath, shortMoney } from '@/lib/boards';
 import GalleryLightbox from '@/components/GalleryLightbox';
 import EnquiryForm from '@/components/EnquiryForm';
+import ConsentMap from '@/components/ConsentMap';
 import { SITE_URL, ASSET_URL } from '@/lib/site';
 
 // Only photos not used anywhere above the gallery. `area` places each tile in the collage.
@@ -354,8 +355,8 @@ export default function HomePage() {
                 </a>
               </div>
               <div className="contact-map">
-                {/* Loads only once "maps and videos" is allowed in the cookie banner (app/layout.js). */}
-                <shopcube-embed
+                {/* Loads only once "maps and videos" is allowed in the cookie banner. */}
+                <ConsentMap
                   title="Map showing 1 Caldicot Road, Cardiff, CF5 5EH"
                   src="https://maps.google.com/maps?q=1+Caldicot+Road,+Cardiff,+CF5+5EH&ll=51.473585,-3.245611&z=16&output=embed"
                   provider="Google Maps"

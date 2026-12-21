@@ -9,6 +9,6 @@ export default function sitemap() {
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'monthly', priority: 1 },
     ...SERVICE_ORDER.map((slug) => ({ url: `${SITE_URL}/${slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 })),
     ...BOARD_ORDER.map((id) => ({ url: `${SITE_URL}${boardPath(BOARDS[id])}`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 })),
-    { url: `${SITE_URL}/cookies`, lastModified: new Date('2026-12-19'), changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${SITE_URL}/cookies`, lastModified: new Date('2026-12-21'), changeFrequency: 'yearly', priority: 0.2 },
   ];
 }
