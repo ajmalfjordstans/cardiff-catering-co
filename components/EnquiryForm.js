@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import PhoneInput from '@/components/PhoneInput';
 import Reveal from '@/components/Reveal';
 import ServiceSelect from '@/components/ServiceSelect';
 
@@ -62,7 +63,7 @@ export default function EnquiryForm() {
       </div>
       <div>
         <label htmlFor="phone">Phone number *</label>
-        <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} required />
+        <PhoneInput id="phone" />
       </div>
       <ServiceSelect />
       <div>

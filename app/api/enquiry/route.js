@@ -1,5 +1,6 @@
 import { SERVICES } from '@/lib/services';
 import { mailConfig, EMAIL_RE, esc, clean, layout } from '@/lib/mail';
+import { UK_PHONE_HINT, UK_PHONE_RE, trimUkPhone } from '@/lib/phone';
 
 export const runtime = 'nodejs';
 
@@ -22,7 +23,7 @@ export async function POST(request) {
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 200);
-  const phone = clean(body.phone, 30);
+  const phone = trimUkPhone(clean(body.phone, 30));
   const message = clean(body.message, 5000);
   const serviceValue = clean(body.service, 60);
   const wantsCopy = body.copy === true;
@@ -30,6 +31,10 @@ export async function POST(request) {
 
   if (!name || !phone || !message || !service || !EMAIL_RE.test(email)) {
     return Response.json({ ok: false, error: 'Please fill in every field with a valid email address.' }, { status: 400 });
+  }
+
+  if (!UK_PHONE_RE.test(phone)) {
+    return Response.json({ ok: false, error: UK_PHONE_HINT }, { status: 400 });
   }
 
   const { transporter, from: MAIL_FROM, to: MAIL_TO } = mail;

@@ -11,7 +11,7 @@ export default function AddToOrder({ boardId, withSandwiches = false }) {
   const { addItem } = useCart();
   const uid = useId();
   const [heads, setHeads] = useState(10);
-  const [sandwiches, setSandwiches] = useState(() => Array(SANDWICH_PICKS).fill(SANDWICH_CHOICES[0]));
+  const [sandwiches, setSandwiches] = useState(() => Array(SANDWICH_PICKS).fill(''));
   const [justAdded, setJustAdded] = useState(false);
   const timer = useRef(null);
 
@@ -23,7 +23,9 @@ export default function AddToOrder({ boardId, withSandwiches = false }) {
     setSandwiches((list) => list.map((s, i) => (i === index ? value : s)));
   }
 
-  function handleAdd() {
+  // Submitting the form means every dropdown has a choice (they are `required`).
+  function handleAdd(e) {
+    e.preventDefault();
     addItem({ boardId, name: board.name, heads, sandwiches: withSandwiches ? sandwiches : [] });
     setJustAdded(true);
     if (timer.current) clearTimeout(timer.current);
@@ -34,14 +36,15 @@ export default function AddToOrder({ boardId, withSandwiches = false }) {
   const perHead = linePricePerHead(board, withSandwiches ? sandwiches : []);
 
   return (
-    <>
+    <form className="order-form" onSubmit={handleAdd}>
       {withSandwiches && (
         <>
           <div className="sandwich-picks">
             {sandwiches.map((value, i) => (
               <div key={i}>
                 <label htmlFor={`${uid}-s${i}`}>Sandwich selection{i ? ` ${i + 1}` : ''}</label>
-                <select id={`${uid}-s${i}`} value={value} onChange={(e) => pick(i, e.target.value)}>
+                <select id={`${uid}-s${i}`} required value={value} onChange={(e) => pick(i, e.target.value)}>
+                  <option value="" disabled>Select item</option>
                   {SANDWICH_CHOICES.map((o) => (
                     <option key={o} value={o}>
                       {o === WRAP_UPGRADE ? `${o} (+${shortMoney(WRAP_UPGRADE_EXTRA)}/head)` : o}
@@ -68,10 +71,10 @@ export default function AddToOrder({ boardId, withSandwiches = false }) {
             +
           </button>
         </div>
-        <button type="button" className={`btn${justAdded ? ' added' : ''}`} onClick={handleAdd}>
+        <button type="submit" className={`btn${justAdded ? ' added' : ''}`}>
           {justAdded ? 'Added' : 'Add to order'}
         </button>
       </div>
-    </>
+    </form>
   );
 }

@@ -1,9 +1,9 @@
 import { BOARDS, SANDWICH_CHOICES, SANDWICH_PICKS, WRAP_UPGRADE, WRAP_UPGRADE_EXTRA, hasWrapUpgrade, linePricePerHead, money } from '@/lib/boards';
 import { mailConfig, EMAIL_RE, esc, clean, layout } from '@/lib/mail';
+import { UK_PHONE_HINT, UK_PHONE_RE, trimUkPhone } from '@/lib/phone';
 
 export const runtime = 'nodejs';
 
-const PHONE_RE = /^[+()\d\s-]{7,20}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function prettyDate(iso) {
@@ -29,7 +29,7 @@ export async function POST(request) {
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 200);
-  const phone = clean(body.phone, 30);
+  const phone = trimUkPhone(clean(body.phone, 30));
   const date = clean(body.date, 10);
   const venue = clean(body.venue, 300);
   const notes = clean(body.notes, 3000);
@@ -51,8 +51,11 @@ export async function POST(request) {
     .filter(Boolean);
 
   const today = new Date().toISOString().slice(0, 10);
-  if (!name || !EMAIL_RE.test(email) || !PHONE_RE.test(phone) || !DATE_RE.test(date) || !venue) {
+  if (!name || !EMAIL_RE.test(email) || !phone || !DATE_RE.test(date) || !venue) {
     return Response.json({ ok: false, error: 'Please fill in every required field.' }, { status: 400 });
+  }
+  if (!UK_PHONE_RE.test(phone)) {
+    return Response.json({ ok: false, error: UK_PHONE_HINT }, { status: 400 });
   }
   if (date < today) {
     return Response.json({ ok: false, error: 'Please choose an event date in the future.' }, { status: 400 });

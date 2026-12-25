@@ -1062,6 +1062,7 @@ dialog.lightbox .lightbox-close {
 .menu-page-price { color: var(--gold); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.14em; margin: 0 0 26px; }
 .menu-page-price b { font-family: var(--font-display-stack); font-weight: 600; font-size: 2.4rem; letter-spacing: 0; text-transform: none; margin-right: 6px; }
 .menu-page-order { background: var(--yellow); color: var(--bg-deep); padding: 18px; display: grid; gap: 16px; }
+.order-form { display: grid; gap: 16px; }
 .menu-page-order .add-to-order .btn { flex: 1; justify-content: center; background: var(--bg-deep); border-color: var(--bg-deep); color: var(--cream); }
 @media (hover: hover) and (pointer: fine) {
   .menu-page-order .add-to-order .btn:hover { background: transparent; color: var(--bg-deep); }

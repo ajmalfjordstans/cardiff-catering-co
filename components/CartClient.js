@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import PhoneInput from '@/components/PhoneInput';
 import { useCart } from '@/context/CartContext';
 import { BOARDS, boardPath, money, linePricePerHead, WRAP_UPGRADE, WRAP_UPGRADE_EXTRA, hasWrapUpgrade } from '@/lib/boards';
 
@@ -15,6 +16,13 @@ export default function CartClient() {
   const { items, setHeads, removeItem, clearCart, itemCount, subtotal, hydrated } = useCart();
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState('');
+  const sentRef = useRef(null);
+
+  // The thank-you message is much shorter than the form it replaces, which would
+  // otherwise leave the page down at the footer.
+  useEffect(() => {
+    if (status === 'sent') sentRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }, [status]);
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -48,7 +56,7 @@ export default function CartClient() {
 
   if (status === 'sent') {
     return (
-      <section>
+      <section ref={sentRef} style={{ scrollMarginTop: 90 }}>
         <div className="wrap cart-empty" role="status">
           <span className="kicker">Order sent</span>
           <h2>Thank you — we&apos;ve got your order</h2>
@@ -128,7 +136,7 @@ export default function CartClient() {
             </div>
             <div>
               <label htmlFor="co-phone">Phone *</label>
-              <input id="co-phone" name="phone" type="tel" autoComplete="tel" maxLength={20} pattern="[+()\d\s\-]{7,20}" required />
+              <PhoneInput id="co-phone" />
             </div>
           </div>
           <div className="checkout-pair">
