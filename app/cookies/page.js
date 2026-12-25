@@ -38,7 +38,7 @@ export default function CookiesPage() {
           <h2>Your browser</h2>
           <p>You can also delete or block cookies and site data in your browser’s settings. If you block necessary items, parts of the website may stop working.</p>
           <h2>Contact</h2>
-          <p>Cardiff Catering Company, 1 Caldicot Road, Cardiff, CF5 5EH. Email <a href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a> or call <a href="tel:+447340345288">07340 345288</a>.</p>
+          <p>Cardiff Catering Company, 1 Caldicot Road, Cardiff, CF5 5EH. Email <a href="mailto:info@cardiffcateringcompany.co.uk">info@cardiffcateringcompany.co.uk</a> or call <a href="tel:+447340345288">07340 345288</a>.</p>
           </div>
         </div>
       </section>

@@ -24,7 +24,7 @@ const JSON_LD = {
       logo: `${ASSET_URL}/logo-crest.svg`,
       image: `${ASSET_URL}/opengraph-image.jpg`,
       telephone: '+447340345288',
-      email: 'info@cardiffcatering.co.uk',
+      email: 'info@cardiffcateringcompany.co.uk',
       address: { '@type': 'PostalAddress', addressLocality: 'Cardiff', addressRegion: 'Wales', addressCountry: 'GB' },
       areaServed: { '@type': 'City', name: 'Cardiff' },
       priceRange: '£10–£15 per head',
@@ -323,7 +323,7 @@ export default function HomePage() {
                 <p>Serving Cardiff and the surrounding areas.</p>
                 <div className="contact-actions">
                   <a className="btn" href="tel:+447340345288">Call 07340 345288</a>
-                  <a className="btn on-dark ghost" href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a>
+                  <a className="btn on-dark ghost" href="mailto:info@cardiffcateringcompany.co.uk">info@cardiffcateringcompany.co.uk</a>
                 </div>
               </div>
             </Reveal>

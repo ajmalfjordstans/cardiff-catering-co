@@ -134,7 +134,7 @@ export default function Header() {
               </Link>
               <div className="primary-contact">
                 <a href="tel:+447340345288">Call 07340 345288</a>
-                <a href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a>
+                <a href="mailto:info@cardiffcateringcompany.co.uk">info@cardiffcateringcompany.co.uk</a>
               </div>
             </div>
           </nav>

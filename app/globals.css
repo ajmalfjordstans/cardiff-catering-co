@@ -555,6 +555,8 @@ form.enquiry .btn[disabled] { opacity: 0.6; cursor: wait; }
 .contact-actions { display: grid; gap: 10px; margin-top: 18px; }
 .contact-actions .btn { justify-content: center; white-space: normal; text-align: center; }
 .btn.ghost { background: transparent; color: var(--gold); border-color: var(--gold); text-transform: none; letter-spacing: 0.04em; font-size: 0.9rem; }
+/* The email address is one long word: keep it on one line inside the card on narrow phones */
+.contact-actions .btn[href^="mailto:"] { padding-inline: 10px; font-size: min(0.9rem, 3.4vw); }
 @media (hover: hover) and (pointer: fine) {
   .btn.ghost:hover { background: var(--yellow); color: var(--bg-deep); }
 }

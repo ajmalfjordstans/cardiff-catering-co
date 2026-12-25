@@ -21,7 +21,7 @@ export default function Footer() {
         <div>
           <h3>Get in touch</h3>
           <p><a href="tel:+447340345288">07340 345288</a></p>
-          <p><a href="mailto:info@cardiffcatering.co.uk">info@cardiffcatering.co.uk</a></p>
+          <p><a href="mailto:info@cardiffcateringcompany.co.uk">info@cardiffcateringcompany.co.uk</a></p>
           <p><Link href="/#contact">Contact form</Link></p>
           <p>Cardiff, Wales, UK</p>
           <p>
